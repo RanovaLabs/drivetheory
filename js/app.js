@@ -9,7 +9,7 @@
 })();
 /* Translations (js/i18n.js): loaded only when a language other than English is chosen, before the page is parsed */
 (function () { let L = '', c = false; try { L = (JSON.parse(localStorage.getItem('dt-settings')) || {}).lang || ''; c = /[?&]i18ncollect/.test(location.search) || !!localStorage.getItem('dt-i18n-collect'); } catch (e) { /* none */ }
-  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=1"><\/script>'); })();
+  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=10"><\/script>'); })();
 /* AI tutor panel (js/tutor.js) and read-aloud buttons (js/speak.js), loaded after the page so it can see which lesson this is */
 document.addEventListener('DOMContentLoaded', function () { const b = location.pathname.indexOf('/lessons/') >= 0 ? '../' : ''; ['tutor.js?v=2', 'speak.js?v=5'].concat(b && !/(mock|hazard-practice|signs-quiz|privacy)\.html$/.test(location.pathname) ? ['showme-map.js?v=4', 'showme.js?v=5'] : []).forEach((f) => { const s = document.createElement('script'); s.src = b + 'js/' + f; s.async = false; document.body.append(s); }); });
 /* In the iOS / Android app (Capacitor) only: a bottom tab bar instead of the top links, and room for the notch. */

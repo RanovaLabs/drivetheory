@@ -1,6 +1,6 @@
 /* Translations. The language comes from dt-settings.lang ('' = English, no work done). Its strings are in
  * js/i18n/<lang>.js: window.I18N_DATA = { name, dir, strings: { English: translation }, patterns: [[English with
- * {0}, translation with {0}]] }. Keys are the element's inner HTML (or plain text) with spaces collapsed.
+ * {0}, translation with {0}]] }. {0} matches a number; {t0} matches any text, which is itself translated. Keys are the element's inner HTML (or plain text) with spaces collapsed.
  * Page text is translated as it appears, including text the scripts add later, so modules need no changes.
  * With "Show English too" (dt-settings.langBoth, on by default) longer text keeps the English, because the test
  * itself is in English, and shows the translation under it; buttons, menus and short labels are just translated.
@@ -16,7 +16,7 @@
 
   const INLINE = new Set(['B', 'I', 'EM', 'STRONG', 'A', 'SPAN', 'SMALL', 'BR', 'SUP', 'SUB', 'KBD', 'ABBR', 'U', 'MARK', 'WBR', 'Q', 'S']);
   const SKIP = new Set(['SCRIPT', 'STYLE', 'CANVAS', 'svg', 'SVG', 'TEXTAREA', 'INPUT', 'NOSCRIPT', 'CODE', 'PRE', 'TITLE', 'HEAD']);
-  const SHORT = 'button,select,option,nav,.topbar,.tabbar,.crumbs,.pill,th,summary,.btn,.chip,.tab,.hud,.badge,.toast,legend,.speak';
+  const SHORT = 'button,select,option,nav,.topbar,.tabbar,.crumbs,.pill,th,summary,.btn,.chip,.tab,.hud,.badge,.toast,legend,.speak,.mock-bar,.case-tag';
   const norm = (s) => s.replace(/\s+/g, ' ').replace(/&nbsp;/g, ' ').trim();
   const esc = (s) => s.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
   let strings = {}, pats = [], dir = 'ltr', busy = false;
@@ -26,8 +26,9 @@
     if (Object.prototype.hasOwnProperty.call(strings, k)) return strings[k];
     for (const p of pats) {
       const m = p.re.exec(k);
-      if (m) return p.tr.replace(/\{(\d)\}/g, (_, i) => { const g = m[+i + 1] || ''; const t = look(g.trim()); return t != null ? t : g; });
+      if (m) return p.tr.replace(/\{t?(\d)\}/g, (_, i) => { const g = (m[+i + 1] || '').trim(); const t = look(g); return t != null ? t : g; });
     }
+    if (/&amp;/.test(k)) return look(k.replace(/&amp;/g, '&'));
     return null;
   }
   I.t = (s) => { const t = look(norm(String(s))); return t != null ? t : s; };
@@ -40,10 +41,13 @@
   }
   const isLeaf = (el) => { for (const c of el.childNodes) { if (c.nodeType === 1 && (!INLINE.has(c.tagName) || c.classList.contains('i18n-tr') || !isLeaf(c))) return false; } return true; };
   const isShort = (el, en) => !I.both || (el.closest && el.closest(SHORT)) || en.split(' ').length <= 3;
-  const trSpan = (tr) => '<span class="i18n-tr" lang="' + lang + '" dir="' + dir + '">' + tr + '</span>';
+  // The English above already shows the step's tag chip and the "See it in 3D" link, so the copy under it drops them.
+  const TAG = /^<span class="tag">[^<]*<\/span>/, SEE3D = /\s*<a [^>]*class="see3d"[^>]*>[\s\S]*?<\/a>/g;
+  const trSpan = (tr) => '<span class="i18n-tr" lang="' + lang + '" dir="' + dir + '">' + tr.replace(TAG, '').replace(SEE3D, '') + '</span>';
+  const done = (el) => el && el.__i18n && el.innerHTML === el.__i18n.out;
 
   function leaf(el) {
-    if (el.__i18n && el.innerHTML === el.__i18n.out) return true;
+    if (done(el)) return true;
     const h = norm(el.innerHTML);
     if (!h || !/[A-Za-z]/.test(h)) return true;
     let tr = look(h), html = true;
@@ -58,7 +62,7 @@
   }
   function text(n) {
     if (n.__i18nOut === n.nodeValue) return;
-    const p = n.parentNode; if (!p || (p.closest && p.closest('.i18n-tr'))) return;
+    const p = n.parentNode; if (!p || done(p) || (p.closest && p.closest('.i18n-tr'))) return;
     const k = norm(n.nodeValue); if (!k || !/[A-Za-z]/.test(k)) return;
     const tr = look(k);
     if (tr == null) { rec(k); return; }
@@ -66,7 +70,7 @@
     busy = true;
     if (n.__i18nSpan) { n.__i18nSpan.remove(); n.__i18nSpan = null; }
     if (isShort(p, k)) { n.nodeValue = n.nodeValue.replace(/\S[\s\S]*\S|\S/, tr.replace(/<[^>]+>/g, '').replace(/\$/g, '$$$$')); n.__i18nOut = n.nodeValue; } else {
-      const s = document.createElement('span'); s.className = 'i18n-tr'; s.lang = lang; s.dir = dir; s.innerHTML = tr; p.insertBefore(s, n.nextSibling); n.__i18nSpan = s; n.__i18nOut = n.nodeValue;
+      const s = document.createElement('span'); s.className = 'i18n-tr'; s.lang = lang; s.dir = dir; s.innerHTML = tr.replace(TAG, '').replace(SEE3D, ''); p.insertBefore(s, n.nextSibling); n.__i18nSpan = s; n.__i18nOut = n.nodeValue;
     }
     busy = false;
   }
@@ -90,7 +94,16 @@
   function start() {
     const D = window.I18N_DATA || {};
     strings = {}; for (const k in (D.strings || {})) strings[norm(k)] = D.strings[k];
-    pats = (D.patterns || []).map(([en, tr]) => ({ re: new RegExp('^' + esc(norm(en)).replace(/\\?\{(\d)\\?\}/g, '([\\d.,½–-]+)') + '$'), tr }));
+    // Scene captions show a step without its tag chip ("M", "Look"…), so each tagged step also answers untagged.
+    // They also show it as plain text, without the <b> marks, so every key with markup answers as plain text too.
+    for (const k of Object.keys(strings)) {
+      if (!/</.test(k)) continue;
+      const tr = strings[k].replace(TAG, '');
+      for (const u of [norm(k.replace(TAG, '')), norm(k.replace(TAG, '').replace(SEE3D, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'))]) if (u && !(u in strings)) strings[u] = tr;
+    }
+    // Lesson quizzes number their questions ("5. Where…"); the mock test and reviews show the same question unnumbered.
+    for (const k of Object.keys(strings)) { const m = /^\d{1,2}\. (.+)$/.exec(k); if (m && !(m[1] in strings)) strings[m[1]] = strings[k].replace(/^\d{1,2}\. /, ''); }
+    pats = (D.patterns || []).map(([en, tr]) => ({ re: new RegExp('^' + esc(norm(en)).replace(/\\?\{(\d)\\?\}/g, '([\\d.,½–-]+)').replace(/\\?\{t(\d)\\?\}/g, '(.+?)') + '$'), tr }));
     dir = D.dir || 'ltr';
     if (lang && !D.strings) { I.lang = ''; return; }
     proc(document.body);
@@ -99,13 +112,13 @@
       for (const m of ms) {
         if (m.type === 'characterData') { text(m.target); continue; }
         const t = m.target;
-        if (t.nodeType === 1 && (t.classList.contains('i18n-tr') || (t.closest && t.closest('.i18n-tr,[data-noi18n]')))) continue;
+        if (t.nodeType === 1 && (done(t) || t.classList.contains('i18n-tr') || (t.closest && t.closest('.i18n-tr,[data-noi18n]')))) continue;
         if (t.nodeType === 1 && t !== document.body && isLeaf(t) && !SKIP.has(t.tagName)) { proc(t); continue; }
         m.addedNodes.forEach(proc);
       }
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   const base = location.pathname.indexOf('/lessons/') >= 0 ? '../' : '';
-  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=1"><\/script>');
+  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=7"><\/script>');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
