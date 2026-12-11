@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drive Theory 3D — UK driving theory with 3D animations</title>
+<link rel="stylesheet" href="css/style.css?v=32">
+<script src="js/app.js?v=19"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="logo" href="index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
+  <nav><a href="#lessons">Lessons</a><a href="#practice">Practice</a><a href="#progress">Progress</a><a href="#areas">Theory test topics</a><a href="#sources">Sources</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Learn UK driving theory by watching it happen</h1>
+    <p class="lead">Each lesson explains one part of the Highway Code in plain English, then shows it in a 3D animation you can pause, replay and look around. Short quizzes at the end check you've got it. UK rules: we drive on the left, and distances are in miles, yards and feet.</p>
+  </section>
+  <div id="today"></div>
+
+  <h2 id="lessons">Lessons</h2>
+  <p class="section-note" id="lessonNote">Work through the lessons in order, or jump to the topic you need.</p>
+  <div class="grid" id="lessonGrid"></div>
+
+  <h2 id="practice">Practice for the test</h2>
+  <p class="section-note">When you have worked through the lessons, practise both parts of the theory test.</p>
+  <div class="grid">
+    <a class="card" href="lessons/mock.html"><div class="ico">📝</div><h3>Mock theory test</h3><p>50 questions in 57 minutes, pass mark 43, with a video case study. Or a quick 10-question round, a case study on its own, or a round of your past mistakes.</p><div class="meta"><span class="pill ready">Multiple choice</span><span class="pill">All 14 topics</span></div></a>
+    <a class="card" href="lessons/hazard-practice.html"><div class="ico">🎬</div><h3>Hazard perception practice</h3><p>3D clips from the driver’s seat. Click when a hazard starts to develop and score up to 5 points per hazard.</p><div class="meta"><span class="pill ready">14 clips, 15 hazards</span><span class="pill">Scored like the test</span></div></a>
+    <a class="card" href="lessons/signs-quiz.html"><div class="ico">🚸</div><h3>Road signs quiz</h3><p>What does this sign mean? 38 common UK signs: orders, warnings and information, with the reason behind each shape.</p><div class="meta"><span class="pill ready">38 signs</span><span class="pill">Instant answers</span></div></a>
+  </div>
+
+  <h2 id="progress">Your progress</h2>
+  <p class="section-note">Saved on this device only. Lesson quizzes, practice rounds and mock tests all count.</p>
+  <div id="prog" class="prog"></div>
+
+  <h2 id="areas">The 14 theory test topic areas</h2>
+  <p class="section-note">The DVSA car theory test draws its questions from these areas. Each one lists the lessons that cover it.</p>
+  <div class="topics" id="areaGrid"></div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="sources">The lessons summarise, in our own words, the official sources the theory and practical tests are based on. Always check the originals:</p>
+  <ul class="sources">
+    <li><a href="https://www.gov.uk/guidance/the-highway-code" target="_blank" rel="noopener">The Highway Code</a> (gov.uk) — rule numbers are shown on each lesson.</li>
+    <li><a href="https://www.gov.uk/government/publications/know-your-traffic-signs" target="_blank" rel="noopener">Know Your Traffic Signs</a> (Department for Transport).</li>
+    <li><em>The Official DVSA Guide to Driving — the essential skills</em> (DVSA / TSO) — the routines behind each skill.</li>
+    <li><a href="https://www.gov.uk/theory-test/revision-and-practice" target="_blank" rel="noopener">Theory test revision and practice</a> and <a href="https://www.gov.uk/take-practice-theory-test" target="_blank" rel="noopener">official practice test</a> (gov.uk).</li>
+  </ul>
+  <p class="section-note">This is a study aid, not an official DVSA product. If anything here differs from the Highway Code, the Highway Code is right.</p>
+</main>
+<footer><div class="wrap">Drive Theory 3D — a private study project. 3D scenes drawn with three.js. <a href="lessons/privacy.html">Privacy</a></div></footer>
+<script src="js/progress.js?v=106"></script>
+<script src="js/topics.js?v=106"></script>
+<script src="js/hazclips-meta.js?v=106"></script>
+<script>
+const g = document.getElementById('lessonGrid');
+const nReady = LESSONS.filter(L => L.status === 'ready').length;
+document.getElementById('lessonNote').textContent = (nReady === LESSONS.length ? 'All ' + nReady + ' lessons are ready.' : nReady + ' of ' + LESSONS.length + ' lessons are ready.') + ' Work through them in order, or jump to the topic you need.';
+for (const L of LESSONS) {
+  const a = document.createElement(L.status === 'ready' ? 'a' : 'div');
+  a.className = 'card' + (L.status === 'ready' ? '' : ' soon');
+  if (L.status === 'ready') a.href = 'lessons/' + L.id + '.html';
+  const done = PROG.lessons()[L.id];
+  a.innerHTML = `<div class="ico">${L.icon}</div><h3>${L.title}</h3><p>${L.blurb}</p>
+    <div class="meta">${done ? `<span class="pill done">✓ Quiz ${done.best} / ${done.total}</span>` : L.status === 'ready' ? '<span class="pill ready">3D lesson ready</span>' : '<span class="pill soon">Coming soon</span>'}<span class="pill">${L.hc}</span></div>`;
+  g.append(a);
+}
+/* progress summary */
+(function () {
+  const ls = PROG.lessons(), nDone = LESSONS.filter(L => ls[L.id]).length, st = PROG.stats(), mock = PROG.get('dt-mock-best', null), signs = PROG.get('dt-signs-best', null);
+  const hp = PROG.get('dt-hp-best', {}), hpN = Object.keys(hp).length, hpPts = Object.values(hp).reduce((a, b) => a + b, 0), nm = PROG.mistakes().length;
+  const title = (id) => id === 'signs' ? 'Road signs quiz' : (LESSONS.find(L => L.id === id) || { title: id }).title;
+  const href = (id) => id === 'signs' ? 'lessons/signs-quiz.html' : 'lessons/' + id + '.html';
+  const weak = Object.entries(st).filter(([, s]) => s[1] >= 3).map(([id, s]) => ({ id, ok: s[0], n: s[1], p: s[0] / s[1] })).filter(x => x.p < 0.85).sort((a, b) => a.p - b.p).slice(0, 4);
+  const tile = (big, label, sub, href) => `<a class="prog-tile" ${href ? `href="${href}"` : ''}><div class="big">${big}</div><div>${label}</div>${sub ? `<small>${sub}</small>` : ''}</a>`;
+  const el = document.getElementById('prog'); const any = nDone || Object.keys(st).length || mock || hpN || signs;
+  el.innerHTML = `<div class="prog-tiles">
+    ${tile(nDone + ' / ' + LESSONS.length, 'Lesson quizzes done', nDone < LESSONS.length ? 'Next: ' + (LESSONS.find(L => !ls[L.id]) || {}).title : 'All done', nDone < LESSONS.length ? href((LESSONS.find(L => !ls[L.id]) || {}).id) : '')}
+    ${tile(mock ? mock.score + ' / 50' : '–', 'Best mock test', mock ? (mock.score >= 43 ? 'A pass (43 needed)' : '43 needed to pass') : 'Not taken yet', 'lessons/mock.html')}
+    ${tile(hpN ? hpPts + ' / ' + (hpN + (hp.country !== undefined ? 1 : 0)) * 5 : '–', 'Hazard clips (best)', hpN ? hpN + ' of ' + HP_COUNT + ' clips tried' : 'Not tried yet', 'lessons/hazard-practice.html')}
+    ${tile(signs ? signs.score + ' / 20' : '–', 'Road signs quiz (best)', signs ? signs.date : 'Not tried yet', 'lessons/signs-quiz.html')}
+    ${tile(nm, 'Questions to review', nm ? 'Practise them in the mock test page' : 'Nothing to review', nm ? 'lessons/mock.html' : '')}
+  </div>
+  ${weak.length ? `<h3>Topics to work on</h3><ul class="prog-weak">${weak.map(w => `<li><a href="${href(w.id)}">${title(w.id)}</a> — ${w.ok} of ${w.n} right (${Math.round(w.p * 100)}%)</li>`).join('')}</ul>` : any ? '<p class="section-note">No weak topics yet: keep going.</p>' : ''}
+  ${any ? '<p class="prog-actions"><button class="btn small" id="shareProg">Share my progress</button> <button class="btn sec small" id="resetProg">Clear my progress</button></p><div id="shareBox" class="share-box" hidden></div>' : ''}`;
+  const sp = document.getElementById('shareProg');
+  if (sp) sp.onclick = () => {
+    const box = document.getElementById('shareBox'), text = PROG.summary();
+    const C = window.Capacitor, native = C && C.isNativePlatform && C.isNativePlatform() && ((C.Plugins && C.Plugins.Share) || (C.registerPlugin && C.registerPlugin('Share')));
+    const canShare = native || !!navigator.share;
+    box.hidden = false;
+    box.innerHTML = `<p class="section-note">For a parent, carer or driving instructor. It only includes what is shown below, nothing else from this device.</p><pre></pre>
+      <p>${canShare ? '<button class="btn small" id="shSend">Share…</button> ' : ''}<button class="btn sec small" id="shCopy">Copy text</button> <button class="btn sec small" id="shClose">Close</button></p>`;
+    box.querySelector('pre').textContent = text;
+    const send = document.getElementById('shSend');
+    if (send) send.onclick = async () => { try { if (native) await native.share({ title: 'My theory test progress', text, dialogTitle: 'Share my progress' }); else await navigator.share({ title: 'My theory test progress', text }); } catch (e) { /* cancelled */ } };
+    document.getElementById('shCopy').onclick = async (e) => {
+      try { await navigator.clipboard.writeText(text); } catch (err) { const r = document.createRange(); r.selectNodeContents(box.querySelector('pre')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+      e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy text', 1500);
+    };
+    document.getElementById('shClose').onclick = () => { box.hidden = true; };
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  const r = document.getElementById('resetProg'); if (r) r.onclick = () => { if (confirm('Clear all your saved scores and progress on this device?')) { PROG.reset(); location.reload(); } };
+})();
+/* today panel, readiness meter and settings */
+(function () {
+  const S = PROG.settings(), n = PROG.todayCount(), goal = S.goal, due = PROG.dueList().length, streak = PROG.streak(), dt = PROG.daysToTest(), R = PROG.readiness();
+  const pct = Math.min(100, Math.round(n / goal * 100)), rd = Math.round(R.overall * 100);
+  const col = (p) => p >= 80 ? 'var(--ok)' : p >= 55 ? 'var(--amber)' : 'var(--bad)';
+  const when = dt === null ? '' : dt > 1 ? dt + ' days to your test' : dt === 1 ? 'Your test is tomorrow' : dt === 0 ? 'Your test is today: good luck!' : '';
+  const label = due ? 'questions due for review' : 'due for review: today’s session uses new questions';
+  document.getElementById('today').innerHTML = `<section class="today" aria-label="Today">
+    <div class="t-main"><div><h2>Today</h2><span class="section-note">${when || 'Set your test date below to see a countdown.'}</span></div>
+      <a class="btn" href="lessons/mock.html?mode=daily">${n ? 'Carry on today’s session' : 'Start today’s session'}</a></div>
+    <div class="t-stat"><div class="big">${n} / ${goal}</div><small>${n >= goal ? 'goal done today: extra practice still counts' : 'questions today'}</small><div class="goalbar"><i style="width:${pct}%"></i></div></div>
+    <div class="t-stat"><div class="big">${streak} ${streak === 1 ? 'day' : 'days'}</div><small>streak (days with your goal met)</small></div>
+    <div class="t-stat"><div class="big">${due}</div><small>${label}</small></div>
+    <div class="t-stat"><div class="big" style="color:${col(rd)}">${rd}%</div><small>test readiness</small></div>
+  </section>`;
+  function predHtml() {
+    const F = PROG.predict(), pc = (x) => Math.round(x * 100), word = (x) => x >= 0.8 ? 'likely' : x >= 0.5 ? 'about even' : x >= 0.2 ? 'not yet likely' : 'unlikely';
+    const part = (name, d, need, max, link, missing) => d
+      ? `<div class="pred-part"><div class="big" style="color:${col(pc(d.chance))}">${pc(d.chance)}%</div><b>${name}</b><small>chance of ${need}+ out of ${max} today (${word(d.chance)}). Expected about ${d.expect} / ${max}.</small></div>`
+      : `<div class="pred-part"><div class="big muted">–</div><b>${name}</b><small>${missing} <a href="${link}">Start</a></small></div>`;
+    return `<div class="pred"><h3>Pass prediction</h3>
+      <div class="pred-grid">
+        ${part('Multiple choice', F.mc, 43, 50, 'lessons/mock.html?mode=daily', `Answer at least 40 questions first (${F.answered} so far).`)}
+        ${part('Hazard perception', F.hp, 44, 75, 'lessons/hazard-practice.html', `Score at least 5 hazards first (${F.hazards} so far).`)}
+        ${F.both !== null ? `<div class="pred-part both"><div class="big" style="color:${col(pc(F.both))}">${pc(F.both)}%</div><b>Both parts</b><small>you need to pass both on the day</small></div>` : ''}
+      </div>
+      <p class="section-note">An estimate from your recent answers, not a promise. The pass mark is 43 of 50 (86%), so readiness in the low 80s is still borderline. Topics you haven’t practised count as a coin toss, so it rises as you cover all 14. It gets more reliable after a full mock test and all 14 hazard clips.</p></div>`;
+  }
+  const prog = document.getElementById('prog');
+  const rw = document.createElement('div'); rw.className = 'ready-wrap'; rw.id = 'readiness';
+  rw.innerHTML = `<div class="ready-top"><div class="ready-dial" style="--p:${rd};--rc:${col(rd)}"><b>${rd}%</b></div>
+    <div><h3 style="margin:0">Test readiness</h3><p class="section-note" style="margin:4px 0 0">Your recent accuracy in each of the 14 theory test topics, counted fully once you have answered ${15} questions in a topic. Aim for 80% or more in every topic.</p></div></div>
+${predHtml()}
+    <ul class="ready-areas">${R.areas.map(a => { const p = Math.round(a.score * 100), first = a.lessons.slice().sort((x, y) => PROG.lessonScore(x) - PROG.lessonScore(y))[0]; return `<li><a href="${first ? 'lessons/' + first + '.html' : '#areas'}">${a.n}. ${a.name}</a> <small>${a.answered ? Math.round(a.acc * 100) + '% of ' + a.answered : 'not started'}</small><div class="bar"><i style="width:${p}%;background:${col(p)}"></i></div></li>`; }).join('')}</ul>`;
+  prog.before(rw);
+  const B = PROG.badges(), nb = B.filter(b => b.got).length; PROG.newBadges(); // shown here, so no toast for these
+  const bw = document.createElement('div'); bw.className = 'badges'; bw.id = 'badges';
+  bw.innerHTML = `<h3>Badges <small>${nb} of ${B.length}</small></h3><ul>${B.map(b => `<li class="${b.got ? 'got' : ''}" title="${b.how}"><span class="bi">${b.icon}</span><b>${b.name}</b><small>${b.got ? 'Earned' : b.how}</small></li>`).join('')}</ul>`;
+  prog.after(bw);
+  const st = document.createElement('div'); st.className = 'settings'; st.id = 'settings';
+  const isApp = document.documentElement.classList.contains('app');
+  st.innerHTML = `<label>Test date<input type="date" id="setDate" value="${S.testDate}"></label>
+    <label>Daily goal<select id="setGoal">${[10, 20, 30, 50].map(g => `<option value="${g}" ${g === goal ? 'selected' : ''}>${g} questions a day</option>`).join('')}</select></label>
+    <label>Read-aloud buttons<select id="setSpeak">${[['on', 'On (🔊 on every question)'], ['off', 'Off']].map(([v, t]) => `<option value="${v}" ${v === (S.speak || 'on') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Reading speed<select id="setRate">${[['0.8', 'Slower'], ['1', 'Normal'], ['1.2', 'Faster']].map(([v, t]) => `<option value="${v}" ${v === String(S.speakRate || 1) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Easier reading<select id="setEasy">${[['', 'Off'], ['on', 'On: bigger text, more spacing'], ['font', 'On, with a clearer font']].map(([v, t]) => `<option value="${v}" ${v === (S.easyRead || '') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Language<select id="setLang" data-noi18n>${[['', 'English'], ['cy', 'Cymraeg (Welsh)']].map(([v, t]) => `<option value="${v}" ${v === (S.lang || '') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    ${S.lang ? `<label>Show English too<select id="setBoth">${[['on', 'Yes: English with the translation under it'], ['off', 'No: translation only']].map(([v, t]) => `<option value="${v}" ${v === (S.langBoth === false ? 'off' : 'on') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
+    <p class="note">The theory test in England, Scotland and Wales is in English or Welsh only (with a British Sign Language video if you need it). Translations help you learn; keep English on so the test wording is familiar.</p>
+    <label>Theme<select id="setTheme">${[['auto', 'Match my device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => `<option value="${v}" ${v === S.theme ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    ${isApp ? `<label>Daily reminder<select id="setRemind"><option value="">Off</option>${['07:30', '08:00', '12:30', '17:00', '18:00', '19:00', '20:00', '21:00'].map(t => `<option ${t === S.remind ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
+    <p class="note">Settings are saved on this device only.</p>`;
+  (document.getElementById('badges') || prog).after(st);
+  const h = document.createElement('h3'); h.textContent = 'Settings'; st.before(h);
+  const on = (id, k, f) => { const e = document.getElementById(id); if (e) e.onchange = () => { PROG.setSetting(k, f ? f(e.value) : e.value); if (k === 'theme' || k === 'easyRead') DT_THEME.apply(); else if (k === 'remind' && window.DT_REMIND) DT_REMIND.schedule(); else location.reload(); }; };
+  const rl = (id, f) => { const e = document.getElementById(id); if (e) e.onchange = () => { f(e.value); location.reload(); }; };
+  rl('setLang', (v) => PROG.setSetting('lang', v)); rl('setBoth', (v) => PROG.setSetting('langBoth', v !== 'off'));
+  on('setSpeak', 'speak'); on('setRate', 'speakRate'); on('setDate', 'testDate'); on('setGoal', 'goal', Number); on('setTheme', 'theme'); on('setEasy', 'easyRead'); on('setRemind', 'remind');
+})();
+const ag = document.getElementById('areaGrid');
+AREAS.forEach((name, i) => {
+  const n = i + 1, ls = LESSONS.filter(L => L.area.includes(n));
+  const d = document.createElement('div'); d.className = 'topic';
+  d.innerHTML = `<h3><span class="n">${n}</span>${name}</h3><ul>${ls.map(L => L.status === 'ready'
+    ? `<li><a href="lessons/${L.id}.html">${L.title}</a></li>` : `<li class="soon">${L.title} — coming soon</li>`).join('')}</ul>`;
+  ag.append(d);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+/* Lesson catalogue. status: 'ready' (built) or 'soon' (placeholder). area: theory test topic numbers it covers. */
+window.LESSONS = [
+  { id: 'roundabouts', icon: '🔄', title: 'Roundabouts', status: 'ready', area: [10, 11], hc: 'Rules 184–190',
+    blurb: 'Lanes and signals for left, ahead and right; giving way to traffic from the right.' },
+  { id: 'junctions', icon: '⊥', title: 'Junctions & box junctions', status: 'ready', area: [10, 11, 6], hc: 'Rules 170–183',
+    blurb: 'Give way and STOP lines, emerging, turning right across traffic, yellow box junctions.' },
+  { id: 'crossings', icon: '🚶', title: 'Pedestrian crossings', status: 'ready', area: [6, 10], hc: 'Rules 191–199',
+    blurb: 'Zebra, pelican and puffin crossings: when you must stop and when you may go.' },
+  { id: 'stopping', icon: '🛑', title: 'Stopping distances & the 2-second rule', status: 'ready', area: [4, 8], hc: 'Rule 126',
+    blurb: 'Thinking plus braking distance at 20–70 mph, in the dry, wet and ice.' },
+  { id: 'motorways', icon: '🛣️', title: 'Motorways', status: 'ready', area: [9], hc: 'Rules 253–273',
+    blurb: 'Joining from a slip road, lane discipline and overtaking, leaving at the countdown markers.' },
+  { id: 'msm', icon: '🪞', title: 'Mirrors, signal, manoeuvre', status: 'ready', area: [1, 10], hc: 'Rules 159–161', blurb: 'The routine behind every change of speed or direction.' },
+  { id: 'overtaking', icon: '⏩', title: 'Overtaking on ordinary roads', status: 'ready', area: [4, 10], hc: 'Rules 162–169', blurb: 'When it is safe, when it is not allowed, and being overtaken.' },
+  { id: 'lights', icon: '🚦', title: 'Traffic lights & signals', status: 'ready', area: [11], hc: 'Rules 175–178', blurb: 'The UK light sequence, filter arrows and advanced stop lines.' },
+  { id: 'signs', icon: '⚠️', title: 'Road signs & markings', status: 'ready', area: [11], hc: 'Know your traffic signs', blurb: 'Circles give orders, triangles warn, rectangles inform.' },
+  { id: 'speed', icon: '⏱️', title: 'Speed limits', status: 'ready', area: [10], hc: 'Rules 124–125', blurb: 'National limits for cars, street lights and 30 mph, 20 mph zones.' },
+  { id: 'hazards', icon: '👀', title: 'Hazard perception', status: 'ready', area: [1, 5], hc: 'Rules 204–225', blurb: 'Spotting developing hazards early, like the hazard perception test.' },
+  { id: 'vulnerable', icon: '🚲', title: 'Cyclists, horses & motorcyclists', status: 'ready', area: [6, 7], hc: 'Rules H1–H3, 211–215', blurb: 'Hierarchy of road users, passing distances and speeds.' },
+  { id: 'large', icon: '🚛', title: 'Large vehicles, buses & trams', status: 'ready', area: [7], hc: 'Rules 221–224', blurb: 'Blind spots, long vehicles turning, buses pulling out.' },
+  { id: 'emergency', icon: '🚑', title: 'Emergency vehicles', status: 'ready', area: [2, 10], hc: 'Rule 219', blurb: 'What to do when blue lights appear behind you.' },
+  { id: 'level', icon: '🚂', title: 'Level crossings & tramways', status: 'ready', area: [10], hc: 'Rules 291–299', blurb: 'Amber then flashing red: never zig-zag round barriers.' },
+  { id: 'parking', icon: '🅿️', title: 'Parking & manoeuvres', status: 'ready', area: [10], hc: 'Rules 238–252', blurb: 'Where you must not park, bay parking and parallel parking.' },
+  { id: 'handling', icon: '🛞', title: 'Vehicle handling', status: 'ready', area: [8, 4], hc: 'Rules 117–122, 155, 252', blurb: 'Skids, hills and engine braking, fords and floods, single-track roads.' },
+  { id: 'weather', icon: '🌧️', title: 'Bad weather & night driving', status: 'ready', area: [4, 8], hc: 'Rules 226–237', blurb: 'Rain, fog, ice and dazzle: lights and longer gaps.' },
+  { id: 'incidents', icon: '🔺', title: 'Breakdowns & incidents', status: 'ready', area: [13], hc: 'Rules 274–287', blurb: 'Hazard lights, warning triangles, smart motorways and first aid.' },
+  { id: 'vehicle', icon: '🔧', title: 'Your vehicle: safety checks', status: 'ready', area: [3], hc: 'Annex 6', blurb: 'Tyres, lights, fluids and the “show me, tell me” questions.' },
+  { id: 'documents', icon: '📄', title: 'Documents & the law', status: 'ready', area: [12], hc: 'Annex 3', blurb: 'Licence, insurance, MOT, tax and penalty points.' },
+  { id: 'loading', icon: '📦', title: 'Loading & towing', status: 'ready', area: [14], hc: 'Rules 98, 160', blurb: 'Safe loads, roof racks and towing a trailer.' },
+  { id: 'attitude', icon: '🤝', title: 'Attitude & alertness', status: 'ready', area: [1, 2], hc: 'Rules 144–150', blurb: 'Patience, courtesy, tiredness and distractions.' },
+];
+/* The 14 topic areas of the DVSA car theory test */
+window.AREAS = [
+  'Alertness', 'Attitude', 'Safety and your vehicle', 'Safety margins', 'Hazard awareness', 'Vulnerable road users', 'Other types of vehicle',
+  'Vehicle handling', 'Motorway rules', 'Rules of the road', 'Road and traffic signs', 'Documents', 'Incidents, accidents and emergencies', 'Vehicle loading',
+];

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Junctions &amp; box junctions — Drive Theory 3D</title>
+<link rel="stylesheet" href="../css/style.css?v=32">
+<script src="../js/app.js?v=19"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
+  <nav><a href="../index.html#lessons">All lessons</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="../index.html">Home</a> › Rules of the road › Junctions</div>
+  <section class="lesson-head">
+    <h1>Junctions &amp; box junctions</h1>
+    <p class="lead">Most crashes in towns happen at junctions. The routine is always the same — <b>Mirrors, Signal, Position, Speed, Look</b> — and the road markings tell you whether you may roll out when it's clear (give way) or must come to a complete stop (STOP).</p>
+    <span class="pill">Highway Code rules 170–183, H2</span><span class="pill">Theory test: Rules of the road · Road signs · Vulnerable road users</span>
+  </section>
+
+  <div class="keypoints">
+    <h3>The short version</h3>
+    <ul>
+      <li><b>Give way</b> (broken double white line, upside-down triangle): give way to traffic on the main road. You don't have to stop if you can see it's clear.</li>
+      <li><b>STOP</b> (solid white line, red octagon): you <b>must</b> stop at the line, even if the road is empty, then go when it's safe.</li>
+      <li><b>Turning right off a main road:</b> position just left of the centre line, wait at the turning point for oncoming traffic, and don't cut the corner.</li>
+      <li><b>People crossing:</b> give way to pedestrians crossing or waiting to cross the road you are turning into or out of (rule H2).</li>
+      <li><b>Yellow box junction:</b> don't enter the box unless your exit is clear. You may wait in it when turning right if only oncoming traffic, or other cars waiting to turn right, are stopping you.</li>
+    </ul>
+  </div>
+
+  <div id="player"></div>
+
+  <h2>The junction routine: M S P S L</h2>
+  <table class="data">
+    <tr><th>Step</th><th>What you do</th></tr>
+    <tr><td><b>M</b>irrors</td><td>Check the interior mirror and the door mirror on the side you're turning to. Know what's behind before you slow down or change direction.</td></tr>
+    <tr><td><b>S</b>ignal</td><td>Signal in good time so others understand what you'll do — but not so early it could be confused with an earlier turning.</td></tr>
+    <tr><td><b>P</b>osition</td><td>Turning left: keep to the left. Turning right: just left of the centre line (or the right-hand lane on a wider road).</td></tr>
+    <tr><td><b>S</b>peed</td><td>Slow down early, using the brakes and a suitable gear, so you could stop at the line if needed.</td></tr>
+    <tr><td><b>L</b>ook</td><td>Look right, left and right again, and keep looking as you go. Watch for cyclists, motorcyclists and pedestrians, who are easy to miss.</td></tr>
+  </table>
+  <div class="cols">
+    <div>
+      <h3>When you can't see</h3>
+      <p>If parked cars, hedges or bends block your view at a junction, creep forward slowly until you can see properly. Don't pull out on a guess. Watch especially for motorcyclists — they're small and can be travelling faster than you think.</p>
+    </div>
+    <div>
+      <h3>Box junctions</h3>
+      <p>Yellow criss-cross lines keep a junction clear so traffic from other directions can get through. If you stop in the box, you block everyone. In the animation, keeping the box clear lets the car in the side road turn right.</p>
+    </div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203" target="_blank" rel="noopener">The Highway Code — Using the road</a>, rules 170–183 (junctions) and 174 (box junctions).</li>
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/introduction" target="_blank" rel="noopener">The Highway Code — Introduction</a>, rule H2 (pedestrians at junctions).</li>
+    <li><em>The Official DVSA Guide to Driving — the essential skills</em>, section on junctions.</li>
+  </ul>
+  <div class="nextprev"><a href="roundabouts.html"><small>Previous</small>Roundabouts</a><a class="next" href="crossings.html"><small>Next lesson</small>Pedestrian crossings</a></div>
+</main>
+<footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
+<script src="../js/vendor/three.min.js?v=149"></script>
+<script src="../js/progress.js?v=106"></script>
+<script src="../js/engine.js?v=106"></script>
+<script src="../js/scenes/junctions.js?v=106"></script>
+<script src="../js/quizcore.js?v=106"></script>
+<script>
+const P = window.P = new DT.Player('#player'); P.setScenarios(SCENES);
+DT.quiz('#quiz', QUIZ_CORE.junctions);
+</script>
+</body>
+</html>

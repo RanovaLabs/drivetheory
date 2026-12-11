@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pedestrian crossings — Drive Theory 3D</title>
+<link rel="stylesheet" href="../css/style.css?v=32">
+<script src="../js/app.js?v=19"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
+  <nav><a href="../index.html#lessons">All lessons</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="../index.html">Home</a> › Vulnerable road users › Pedestrian crossings</div>
+  <section class="lesson-head">
+    <h1>Pedestrian crossings</h1>
+    <p class="lead">Every crossing has its own rules about when you must stop and when you may go. Learn to recognise each type from a distance, so you're already slowing when someone steps out.</p>
+    <span class="pill">Highway Code rules 191–199, H2</span><span class="pill">Theory test: Vulnerable road users · Rules of the road</span>
+  </section>
+
+  <div class="keypoints">
+    <h3>The short version</h3>
+    <ul>
+      <li><b>Zig-zag lines</b> on either side of any crossing: you <b>must not</b> park or overtake the leading vehicle there.</li>
+      <li><b>Zebra:</b> no lights for drivers. Give way to people waiting to cross, and you <b>must</b> give way once someone has stepped onto the crossing.</li>
+      <li><b>Pelican:</b> lights for traffic. After red comes <b>flashing amber</b>: give way to anyone still crossing, then go if it's clear.</li>
+      <li><b>Puffin and toucan:</b> sensors hold the red light while people are crossing. The sequence is the same as normal traffic lights — <b>no flashing amber</b>.</li>
+      <li>Never wave people across: another vehicle may not have seen them.</li>
+    </ul>
+  </div>
+
+  <div id="player"></div>
+
+  <h2>Spot the type of crossing</h2>
+  <table class="data">
+    <tr><th>Crossing</th><th>How to recognise it</th><th>What drivers do</th></tr>
+    <tr><td><b>Zebra</b></td><td>Black and white stripes, flashing amber Belisha beacons, broken give way line.</td><td>Slow down when people are waiting; stop and wait while anyone is on it.</td></tr>
+    <tr><td><b>Pelican</b></td><td>Traffic lights; red/green man on the <i>far</i> side of the road; two rows of studs.</td><td>Obey the lights. On flashing amber, give way to people crossing; go only when clear.</td></tr>
+    <tr><td><b>Puffin</b></td><td>Traffic lights; red/green man on the <i>near</i> side, above the button; sensors.</td><td>Obey the lights. Red lasts as long as people are crossing; then red and amber, then green.</td></tr>
+    <tr><td><b>Toucan</b></td><td>Like a puffin, with a green bicycle as well as a green man.</td><td>Cyclists ride across too. Same light sequence as a puffin.</td></tr>
+    <tr><td><b>Equestrian</b> (Pegasus)</td><td>Higher push buttons and a horse-and-rider signal.</td><td>Same as a toucan: watch for horses as well.</td></tr>
+  </table>
+  <div class="callout"><b>Staggered crossings:</b> if a crossing has a central island and the two halves are offset, each half is a separate crossing. If it goes straight across, it's one crossing even with an island — wait for everyone to clear it.</div>
+  <div class="callout red"><b>Remember:</b> on a zebra crossing, people may step out without looking — especially children and anyone with a hood or headphones. Keep your speed down near crossings and be ready to stop.</div>
+
+  <div id="quiz"></div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203" target="_blank" rel="noopener">The Highway Code — Using the road</a>, rules 191–199 (pedestrian crossings).</li>
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/rules-for-pedestrians-1-to-35" target="_blank" rel="noopener">The Highway Code — Rules for pedestrians</a>, rules 18–30 (how pedestrians use crossings).</li>
+    <li><em>The Official DVSA Guide to Driving — the essential skills</em>, section on pedestrian crossings.</li>
+  </ul>
+  <div class="nextprev"><a href="junctions.html"><small>Previous</small>Junctions</a><a class="next" href="stopping.html"><small>Next lesson</small>Stopping distances</a></div>
+</main>
+<footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
+<script src="../js/vendor/three.min.js?v=149"></script>
+<script src="../js/progress.js?v=106"></script>
+<script src="../js/engine.js?v=106"></script>
+<script src="../js/scenes/crossings.js?v=106"></script>
+<script src="../js/quizcore.js?v=106"></script>
+<script>
+const P = window.P = new DT.Player('#player'); P.setScenarios(SCENES);
+DT.quiz('#quiz', QUIZ_CORE.crossings);
+</script>
+</body>
+</html>

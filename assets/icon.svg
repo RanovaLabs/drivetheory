@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7be0"/><stop offset="1" stop-color="#16408a"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4250"/><stop offset="1" stop-color="#262b33"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <rect y="560" width="1024" height="464" fill="#2e8b57"/>
+  <polygon points="452,560 572,560 980,1024 44,1024" fill="url(#road)"/>
+  <g fill="#fff"><polygon points="506,600 518,600 524,660 500,660"/><polygon points="498,720 526,720 536,830 488,830"/><polygon points="484,900 540,900 552,1024 472,1024"/></g>
+  <g fill="#fff" opacity=".9"><polygon points="452,560 462,560 90,1024 60,1024"/><polygon points="562,560 572,560 964,1024 934,1024"/></g>
+  <rect x="332" y="150" width="360" height="360" rx="40" fill="#fff" stroke="#d0d6e0" stroke-width="8"/>
+  <path d="M432 210 H500 V390 H612 V450 H432 Z" fill="#d32f2f"/>
+</svg>

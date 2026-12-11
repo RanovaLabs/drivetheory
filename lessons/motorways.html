@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Motorways — Drive Theory 3D</title>
+<link rel="stylesheet" href="../css/style.css?v=32">
+<script src="../js/app.js?v=19"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
+  <nav><a href="../index.html#lessons">All lessons</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="../index.html">Home</a> › Motorway rules › Motorways</div>
+  <section class="lesson-head">
+    <h1>Motorways</h1>
+    <p class="lead">Motorways are statistically the safest roads, because everyone moves the same way at similar speeds. That only works if you join smoothly, keep to the left lane unless overtaking, and plan your exit early. Learners with an approved instructor in a dual-controlled car may now have motorway lessons.</p>
+    <span class="pill">Highway Code rules 253–273</span><span class="pill">Theory test: Motorway rules</span>
+  </section>
+
+  <div class="keypoints">
+    <h3>The short version</h3>
+    <ul>
+      <li><b>Joining:</b> build up speed on the slip road, give priority to traffic already on the motorway, and merge into a safe gap in lane 1.</li>
+      <li><b>Lane discipline:</b> keep to the left lane unless you are overtaking; move back when it's safe. Don't overtake on the left unless traffic is moving in queues and the right lane is slower.</li>
+      <li><b>Speed limit:</b> 70 mph for cars, unless signs show a lower limit. Obey variable limits and never drive in a lane showing a <b>red X</b>.</li>
+      <li><b>Leaving:</b> get into the left lane in good time, signal left at the <b>300-yard</b> countdown marker, and slow down on the slip road, not the motorway.</li>
+    </ul>
+  </div>
+
+  <div id="player"></div>
+
+  <h2>More motorway rules</h2>
+  <div class="cols">
+    <div>
+      <h3>Who can't use a motorway</h3>
+      <p>Pedestrians, cyclists, horse riders, motorcycles under 50cc, slow vehicles and agricultural vehicles must not use motorways. Learner drivers may only drive on a motorway with an approved driving instructor in a car with dual controls.</p>
+      <h3>Lanes</h3>
+      <p>On a motorway with three or more lanes, lorries over 7.5 tonnes, vehicles towing trailers and some other large vehicles must not use the right-hand lane. Never reverse, cross the central reservation or drive against the traffic.</p>
+    </div>
+    <div>
+      <h3>Signals and signs</h3>
+      <p>Overhead signals can show speed limits, lane closures and warnings. A <b>red X</b> means the lane is closed — you must not drive in it. Flashing amber lights warn of hazards ahead; flashing red lights above your lane mean you must not go beyond them in that lane.</p>
+      <h3>Stopping</h3>
+      <p>Only stop on the hard shoulder or in an emergency area in an emergency. On smart motorways without a hard shoulder, use an emergency area if you can. Never stop just to read a map or use your phone. (Breakdowns get their own lesson soon.)</p>
+    </div>
+  </div>
+  <table class="data">
+    <tr><th>Countdown marker</th><th>Distance to the start of the exit slip road</th></tr>
+    <tr><td>Three bars</td><td>300 yards — signal left about here</td></tr>
+    <tr><td>Two bars</td><td>200 yards</td></tr>
+    <tr><td>One bar</td><td>100 yards</td></tr>
+  </table>
+
+  <div id="quiz"></div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273" target="_blank" rel="noopener">The Highway Code — Motorways (rules 253 to 273)</a>.</li>
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/light-signals-controlling-traffic" target="_blank" rel="noopener">The Highway Code — Light signals controlling traffic</a> (motorway signals, red X).</li>
+    <li><em>The Official DVSA Guide to Driving — the essential skills</em>, section on motorway driving.</li>
+  </ul>
+  <div class="nextprev"><a href="stopping.html"><small>Previous</small>Stopping distances</a><a class="next" href="msm.html"><small>Next lesson</small>Mirrors, signal, manoeuvre</a></div>
+</main>
+<footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
+<script src="../js/vendor/three.min.js?v=149"></script>
+<script src="../js/progress.js?v=106"></script>
+<script src="../js/engine.js?v=106"></script>
+<script src="../js/scenes/motorways.js?v=106"></script>
+<script src="../js/quizcore.js?v=106"></script>
+<script>
+const P = window.P = new DT.Player('#player'); P.setScenarios(SCENES);
+DT.quiz('#quiz', QUIZ_CORE.motorways);
+</script>
+</body>
+</html>

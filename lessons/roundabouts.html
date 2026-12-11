@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roundabouts — Drive Theory 3D</title>
+<link rel="stylesheet" href="../css/style.css?v=32">
+<script src="../js/app.js?v=19"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
+  <nav><a href="../index.html#lessons">All lessons</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="../index.html">Home</a> › Rules of the road › Roundabouts</div>
+  <section class="lesson-head">
+    <h1>Roundabouts</h1>
+    <p class="lead">On a UK roundabout traffic goes <b>clockwise</b>, and you <b>give way to traffic coming from your right</b> — the traffic already on the roundabout. Which lane you use and when you signal depend on which exit you want.</p>
+    <span class="pill">Highway Code rules 184–190</span><span class="pill">Theory test: Rules of the road · Road and traffic signs</span>
+  </section>
+
+  <div class="keypoints">
+    <h3>The short version</h3>
+    <ul>
+      <li><b>On the approach</b> use mirrors–signal–manoeuvre, slow down, and look right early so you can keep moving if it's clear.</li>
+      <li><b>Give way</b> at the broken white double line to traffic on the roundabout, unless signs, road markings or traffic lights say otherwise.</li>
+      <li><b>Left (first exit):</b> signal left, approach in the left lane, stay left, keep signalling left as you leave.</li>
+      <li><b>Ahead:</b> no signal on the approach; normally use the left lane; signal left once you've passed the exit before the one you want.</li>
+      <li><b>Right (more than halfway round):</b> signal right, use the right lane, stay in the right lane until you need to change lanes to leave, then signal left after passing the exit before yours.</li>
+    </ul>
+  </div>
+
+  <div id="player"></div>
+
+  <h2>Reading the roundabout</h2>
+  <div class="cols">
+    <div>
+      <h3>Lanes and arrows</h3>
+      <p>Arrows painted on the approach tell you which lane leads where. In the animation the left lane shows <i>left and ahead</i>, and the right lane shows <i>right</i>. Lane markings and signs always win over the general advice, so look for them as early as you can and get into the right lane in good time.</p>
+      <p>Going ahead, the Highway Code says to use the appropriate lane — normally the left one. If the left lane is blocked or marked differently you may use the right lane, but stay in it until you leave.</p>
+    </div>
+    <div>
+      <h3>While you're on the roundabout</h3>
+      <p>Keep checking your mirrors and the traffic around you. Watch out for vehicles crossing in front of you to leave, especially lorries that may take up more than one lane, and for cyclists and horse riders who may stay in the left lane while signalling right — give them plenty of room.</p>
+      <p>Long vehicles can need the whole width of the road to get round, so don't try to pass them on the roundabout.</p>
+    </div>
+  </div>
+  <div class="callout"><b>Mini-roundabouts</b> (a white painted circle) follow the same rules: give way to traffic from the right and go round the painted circle, not over it, unless your vehicle is too big. U-turns at mini-roundabouts are best avoided. A dedicated mini-roundabout lesson is coming soon.</div>
+
+  <div id="quiz"></div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203" target="_blank" rel="noopener">The Highway Code — Using the road (rules 159 to 203)</a>, rules 184–190 on roundabouts.</li>
+    <li><em>The Official DVSA Guide to Driving — the essential skills</em>, section on roundabouts.</li>
+    <li><a href="https://www.gov.uk/government/publications/know-your-traffic-signs" target="_blank" rel="noopener">Know Your Traffic Signs</a> — roundabout and give way signs.</li>
+  </ul>
+  <div class="nextprev"><a href="../index.html"><small>Back to</small>All lessons</a><a class="next" href="junctions.html"><small>Next lesson</small>Junctions &amp; box junctions</a></div>
+</main>
+<footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
+<script src="../js/vendor/three.min.js?v=149"></script>
+<script src="../js/progress.js?v=106"></script>
+<script src="../js/engine.js?v=106"></script>
+<script src="../js/scenes/roundabouts.js?v=106"></script>
+<script src="../js/quizcore.js?v=106"></script>
+<script>
+const P = window.P = new DT.Player('#player'); P.setScenarios(SCENES);
+DT.quiz('#quiz', QUIZ_CORE.roundabouts);
+</script>
+</body>
+</html>

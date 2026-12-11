@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stopping distances — Drive Theory 3D</title>
+<link rel="stylesheet" href="../css/style.css?v=32">
+<script src="../js/app.js?v=19"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="logo" href="../index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
+  <nav><a href="../index.html#lessons">All lessons</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="../index.html">Home</a> › Safety margins › Stopping distances</div>
+  <section class="lesson-head">
+    <h1>Stopping distances &amp; the two-second rule</h1>
+    <p class="lead">Your stopping distance is the <b>thinking distance</b> (the car keeps going while you react) plus the <b>braking distance</b> (from pressing the brake to standing still). Double your speed and the braking part roughly quadruples — which is why speed matters so much.</p>
+    <span class="pill">Highway Code rule 126 (also 227, 230)</span><span class="pill">Theory test: Safety margins · Vehicle handling</span>
+  </section>
+
+  <div class="keypoints">
+    <h3>The short version</h3>
+    <ul>
+      <li>Drive so you can <b>stop well within the distance you can see to be clear</b>.</li>
+      <li>Thinking distance in feet is roughly the same number as your speed in mph (30 mph → 30 ft).</li>
+      <li>Leave at least a <b>two-second gap</b> on fast roads and in tunnels; <b>double it in the wet</b>, and allow up to <b>ten times</b> more on ice.</li>
+      <li>Tiredness, alcohol, drugs, distractions, poor tyres and brakes all make the real figures longer.</li>
+    </ul>
+  </div>
+
+  <div id="player"></div>
+
+  <h2>Typical stopping distances (dry road)</h2>
+  <p class="section-note">The Highway Code's figures for a well-maintained car on a dry road with an alert driver. Click a row to play it.</p>
+  <table class="data" id="tbl"><thead><tr><th>Speed</th><th>Thinking</th><th>Braking</th><th>Total stopping distance</th><th>Car lengths</th></tr></thead><tbody></tbody></table>
+  <div class="cols">
+    <div class="callout"><b>Learning trick:</b> the totals for 20–70 mph are 40, 75, 120, 175, 240 and 315 ft. In yards that's about 13, 25, 40, 58, 80 and 105 yards — roughly the length of a football pitch at 70 mph.</div>
+    <div class="callout red"><b>In the wet</b> stopping distances are at least double; <b>on ice</b> they can be ten times greater. Use the condition buttons above the animation to see the difference.</div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158" target="_blank" rel="noopener">The Highway Code — General rules</a>, rule 126 (stopping distances and the two-second gap) and the typical stopping distances diagram.</li>
+    <li><a href="https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237" target="_blank" rel="noopener">The Highway Code — Driving in adverse weather</a>, rules 227 (wet) and 230 (ice and snow).</li>
+    <li><em>The Official DVSA Guide to Driving — the essential skills</em>, section on safe separation distances.</li>
+  </ul>
+  <div class="nextprev"><a href="crossings.html"><small>Previous</small>Pedestrian crossings</a><a class="next" href="motorways.html"><small>Next lesson</small>Motorways</a></div>
+</main>
+<footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
+<script src="../js/vendor/three.min.js?v=149"></script>
+<script src="../js/progress.js?v=106"></script>
+<script src="../js/engine.js?v=106"></script>
+<script src="../js/scenes/stopping.js?v=106"></script>
+<script src="../js/quizcore.js?v=106"></script>
+<script>
+const P = window.P = new DT.Player('#player');
+let mph = 30, cond = 'dry', mode = 'stop';
+const tabs = [{ id: 'stop', title: 'Stopping distance', build: () => {} }, { id: 'two', title: 'Two-second rule', build: () => {} }];
+P.tabs.innerHTML = '';
+tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t.title; b.dataset.id = t.id; b.onclick = () => { mode = t.id; go(); }; P.tabs.append(b); });
+function opts() {
+  P.opts.innerHTML = '';
+  if (mode !== 'stop') return;
+  const lab = (s) => { const e = document.createElement('span'); e.className = 'lab'; e.textContent = s; P.opts.append(e); };
+  const btn = (txt, on, fn) => { const b = document.createElement('button'); b.textContent = txt; if (on) b.className = 'on'; b.onclick = fn; P.opts.append(b); };
+  lab('Speed:'); STOP_TABLE.forEach(r => btn(r.mph + ' mph', r.mph === mph, () => { mph = r.mph; go(); }));
+  const g = document.createElement('span'); g.className = 'gap'; P.opts.append(g);
+  lab('Road:'); [['dry', 'Dry'], ['wet', 'Wet'], ['ice', 'Icy']].forEach(([k, n]) => btn(n, k === cond, () => { cond = k; go(); }));
+}
+function go() {
+  opts();
+  P.load(mode === 'stop' ? DT.stoppingScene(mph, cond) : DT.twoSecondScene());
+  for (const b of P.tabs.children) b.classList.toggle('on', b.dataset.id === mode);
+  for (const tr of document.querySelectorAll('#tbl tbody tr')) tr.classList.toggle('hl', mode === 'stop' && +tr.dataset.mph === mph);
+}
+// "See it in 3D" from a question: pick the speed and road from its words
+window.SHOWME_HOOK = (text) => {
+  const m = text.match(/(\d+)\s*mph/), r = m && STOP_TABLE.find(x => x.mph === +m[1]);
+  if (r) return ['stop', r.mph, /\bwet|rain/i.test(text) ? 'wet' : /\bic[ey]|snow/i.test(text) ? 'ice' : 'dry'];
+  if (/two.second|following|gap|tailgat/i.test(text)) return ['two'];
+  if (/stopping distance|thinking distance|braking distance/i.test(text)) return ['stop', 30, /\bwet|rain/i.test(text) ? 'wet' : /\bic[ey]|snow/i.test(text) ? 'ice' : 'dry'];
+  return null;
+};
+window.SHOWME_SET = (d) => { mode = d[0]; if (d[1]) mph = d[1]; if (d[2]) cond = d[2]; go(); };
+const tb = document.querySelector('#tbl tbody');
+STOP_TABLE.forEach(r => {
+  const tot = r.think + r.brake, tr = document.createElement('tr'); tr.dataset.mph = r.mph; tr.style.cursor = 'pointer';
+  tr.innerHTML = `<td><b>${r.mph} mph</b></td><td>${r.think} ft</td><td>${r.brake} ft</td><td><b>${tot} ft</b> (${Math.round(tot / 3)} yards)</td><td>${Math.round(tot / 13)}</td>`;
+  tr.onclick = () => { mode = 'stop'; mph = r.mph; go(); document.getElementById('player').scrollIntoView({ behavior: 'smooth' }); };
+  tb.append(tr);
+});
+go();
+DT.quiz('#quiz', QUIZ_CORE.stopping);
+</script>
+</body>
+</html>
