@@ -12,7 +12,7 @@
   const lang = S.lang || '';
   const I = window.DT_I18N = { lang, both: S.langBoth !== false, collect, t: (s) => s };
   if (!lang && !collect) return;
-  if (lang) document.documentElement.classList.add('i18n');
+  if (lang) document.documentElement.classList.add('i18n', 'i18n-' + lang, I.both ? 'i18n-both' : 'i18n-only');
 
   const INLINE = new Set(['B', 'I', 'EM', 'STRONG', 'A', 'SPAN', 'SMALL', 'BR', 'SUP', 'SUB', 'KBD', 'ABBR', 'U', 'MARK', 'WBR', 'Q', 'S']);
   const SKIP = new Set(['SCRIPT', 'STYLE', 'CANVAS', 'svg', 'SVG', 'TEXTAREA', 'INPUT', 'NOSCRIPT', 'CODE', 'PRE', 'TITLE', 'HEAD']);
@@ -106,6 +106,14 @@
     pats = (D.patterns || []).map(([en, tr]) => ({ re: new RegExp('^' + esc(norm(en)).replace(/\\?\{(\d)\\?\}/g, '([\\d.,½–-]+)').replace(/\\?\{t(\d)\\?\}/g, '(.+?)') + '$'), tr }));
     dir = D.dir || 'ltr';
     if (lang && !D.strings) { I.lang = ''; return; }
+    // Native dialogs (confirm, alert, prompt) are outside the page, so code passes their text through t().
+    I.t = (s) => {
+      if (!lang) return s;
+      const k = norm(s), tr = look(k);
+      if (tr == null) { rec(k); return s; }
+      const p = tr.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+      return I.both ? s + '\n\n' + p : p;
+    };
     proc(document.body);
     new MutationObserver((ms) => {
       if (busy) return;
@@ -119,6 +127,6 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   const base = location.pathname.indexOf('/lessons/') >= 0 ? '../' : '';
-  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=7"><\/script>');
+  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=21"><\/script>');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

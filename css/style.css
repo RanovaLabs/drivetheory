@@ -316,4 +316,32 @@ html.easyread-font header{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI
 /* Translations (js/i18n.js): the translation shown under the English */
 .i18n-tr { display: block; font-size: .92em; font-weight: 400; font-style: normal; color: var(--ink2); margin-top: .2em; line-height: 1.45; }
 label > .i18n-tr, li > .i18n-tr, td > .i18n-tr { margin-top: .1em; }
+.badges li > .i18n-tr { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; margin-top: .45em; max-width: 100%; overflow-wrap: anywhere; }
+.badges li > .i18n-tr .bi { display: none; }
 .i18n-tr[dir="rtl"] { text-align: right; }
+/* Urdu is often drawn in Nastaliq (iOS does so by default), which needs taller lines. */
+html.i18n-ur .i18n-tr { line-height: 2; }
+html.i18n-ur.i18n-only main, html.i18n-ur.i18n-only .tabbar { line-height: 2; }
+/* Right-to-left languages, translation only: text is replaced in place in an LTR layout, so let each text block take
+   its direction from its own first letter. Arabic and Urdu paragraphs then run right to left with full stops at the
+   correct end, while buttons, arrows and English-only blocks keep their layout. */
+html.i18n-only:is(.i18n-ar, .i18n-ur) :is(main, footer) :is(p, li, h1, h2, h3, h4, td, th, dd, dt, label, figcaption, blockquote, .lead, .qt, .hint, .callout, .scen-sum, .section-note, .prog-tile > div) { unicode-bidi: plaintext; text-align: start; }
+html.i18n-only:is(.i18n-ar, .i18n-ur) main :is(small, .pill, .tag) { unicode-bidi: plaintext; }
+html.i18n-only:is(.i18n-ar, .i18n-ur) main .caption { unicode-bidi: plaintext; }
+/* Text lists run right to left too, so their bullets and numbers sit beside the start of each line. */
+html.i18n-only:is(.i18n-ar, .i18n-ur) main :is(ul:not([class]):not(.badges ul), ol:not([class]), .sources, .steps, .prog-weak) { direction: rtl; }
+html.i18n-only:is(.i18n-ar, .i18n-ur) main .topic ul { padding: 0 18px 0 0; }
+html.i18n-only:is(.i18n-ar, .i18n-ur) main .keypoints ul { padding: 0 20px 0 0; }
+html.i18n-only:is(.i18n-ar, .i18n-ur) main .steps { padding: 12px 34px 12px 12px; }
+/* account card (js/account.js) */
+.settings.account{display:block}
+.settings.account .note{margin:8px 0 0}
+.acct-who{margin:0}
+.acct-name{color:var(--muted2);font-size:.9rem}
+.acct-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.acct-g,.acct-a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:240px;height:44px;padding:0 18px;border-radius:22px;font:600 .95rem/1 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.acct-g{background:#fff;color:#1f1f1f;border:1px solid #747775}
+.acct-a{background:#000;color:#fff;border:1px solid #000}
+html.dark .acct-a{background:#fff;color:#000;border-color:#fff}
+html.dark .acct-g{background:#131314;color:#e3e3e3;border-color:#8e918f}
+.acct-del{display:block;background:none;border:0;padding:0;margin-top:12px;color:var(--brand);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer}

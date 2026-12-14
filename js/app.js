@@ -9,9 +9,11 @@
 })();
 /* Translations (js/i18n.js): loaded only when a language other than English is chosen, before the page is parsed */
 (function () { let L = '', c = false; try { L = (JSON.parse(localStorage.getItem('dt-settings')) || {}).lang || ''; c = /[?&]i18ncollect/.test(location.search) || !!localStorage.getItem('dt-i18n-collect'); } catch (e) { /* none */ }
-  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=10"><\/script>'); })();
+  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=20"><\/script>'); })();
+/* Accounts and progress sync (js/account.js): loaded before the page so the Progress page can show the account card */
+document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/account.js?v=4"><\/script>');
 /* AI tutor panel (js/tutor.js) and read-aloud buttons (js/speak.js), loaded after the page so it can see which lesson this is */
-document.addEventListener('DOMContentLoaded', function () { const b = location.pathname.indexOf('/lessons/') >= 0 ? '../' : ''; ['tutor.js?v=2', 'speak.js?v=5'].concat(b && !/(mock|hazard-practice|signs-quiz|privacy)\.html$/.test(location.pathname) ? ['showme-map.js?v=4', 'showme.js?v=5'] : []).forEach((f) => { const s = document.createElement('script'); s.src = b + 'js/' + f; s.async = false; document.body.append(s); }); });
+document.addEventListener('DOMContentLoaded', function () { const b = location.pathname.indexOf('/lessons/') >= 0 ? '../' : ''; ['tutor.js?v=3', 'speak.js?v=6'].concat(b && !/(mock|hazard-practice|signs-quiz|privacy)\.html$/.test(location.pathname) ? ['showme-map.js?v=4', 'showme.js?v=5'] : []).forEach((f) => { const s = document.createElement('script'); s.src = b + 'js/' + f; s.async = false; document.body.append(s); }); });
 /* In the iOS / Android app (Capacitor) only: a bottom tab bar instead of the top links, and room for the notch. */
 (function () {
 'use strict';
@@ -40,7 +42,7 @@ window.DT_REMIND = {
       await LN.cancel({ notifications: [{ id: ID }] });
       if (!S.remind) return;
       let p = await LN.checkPermissions(); if (p.display !== 'granted') p = await LN.requestPermissions();
-      if (p.display !== 'granted') { alert('Notifications are turned off for Drive Theory 3D. You can allow them in your phone’s Settings.'); return; }
+      if (p.display !== 'granted') { alert(((s) => (window.DT_I18N ? DT_I18N.t(s) : s))('Notifications are turned off for Drive Theory 3D. You can allow them in your phone’s Settings.')); return; }
       const [hour, minute] = S.remind.split(':').map(Number), goal = S.goal || 20;
       const due = window.PROG ? PROG.dueList().length : 0, st = window.PROG ? PROG.streak() : 0, dt = window.PROG ? PROG.daysToTest() : null;
       const body = (dt !== null && dt > 0 ? dt + (dt === 1 ? ' day' : ' days') + ' to your test. ' : '') + (due ? due + ' questions are due for review. ' : '') + (st ? 'Keep your ' + st + '-day streak going: ' : '') + goal + ' questions today.';

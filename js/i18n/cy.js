@@ -1,6 +1,6 @@
-/* Cymraeg strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4662 of 5190 translated. */
+/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4762 of 5289 translated. */
 window.I18N_DATA = {
-"name": "Cymraeg",
+"name": "Cymraeg (Welsh)",
 "dir": "ltr",
 "patterns": [
 [
@@ -610,6 +610,126 @@ window.I18N_DATA = {
 [
 "Answer at least {0} questions first ({1} so far).",
 "Atebwch o leiaf {0} cwestiwn yn gyntaf ({1} hyd yma)."
+],
+[
+"Pick what each sign means. You see the answer straight away. Your best: <b>{0} / {1}</b> ({t2}).",
+"Dewiswch beth mae pob arwydd yn ei olygu. Fe welwch yr ateb yn syth. Eich gorau: <b>{0} / {1}</b> ({t2})."
+],
+[
+"{0} question(s) not answered.",
+"{0} cwestiwn heb eu hateb."
+],
+[
+"{0} flagged.",
+"{0} wedi’u nodi."
+],
+[
+"{0} days",
+"{0} diwrnod"
+],
+[
+"A pass ({0} needed)",
+"Pas ({0} ei angen)"
+],
+[
+"<b>Click about now.</b> {t0}",
+"<b>Cliciwch tua nawr.</b> {t0}"
+],
+[
+"Total this visit: <b>{0} / {1}</b>",
+"Cyfanswm yr ymweliad hwn: <b>{0} / {1}</b>"
+],
+[
+"Total this visit: <b>{0} / {1}</b> — about <b>{2} / {3}</b> on the real test’s scale, where the pass mark is {4}.",
+"Cyfanswm yr ymweliad hwn: <b>{0} / {1}</b> — tua <b>{2} / {3}</b> ar raddfa’r prawf go iawn, lle mae’r marc pasio yn {4}."
+],
+[
+"<b>Your question:</b> {t0}<br>Here it is in 3D, from just before the moment that matters. Use the camera buttons to look from another angle.",
+"<b>Eich cwestiwn:</b> {t0}<br>Dyma fe mewn 3D, o ychydig cyn y foment sy’n bwysig. Defnyddiwch fotymau’r camera i edrych o ongl arall."
+],
+[
+"<b>Your question:</b> {t0}<br>None of the animations shows this exact situation, so read the explanation again. The scenes below cover the rest of this lesson.",
+"<b>Eich cwestiwn:</b> {t0}<br>Does dim un o’r animeiddiadau yn dangos yr union sefyllfa hon, felly darllenwch yr esboniad eto. Mae’r golygfeydd isod yn cwmpasu gweddill y wers hon."
+],
+[
+"AI answers can be wrong. This is not official advice: the Highway Code and gov.uk always win. Don’t type personal details. <a href=\"{t0}\">Privacy</a>",
+"Gall atebion AI fod yn anghywir. Nid cyngor swyddogol yw hwn: Rheolau’r Ffordd Fawr a gov.uk sy’n ennill bob tro. Peidiwch â theipio manylion personol. <a href=\"{t0}\">Preifatrwydd</a>"
+],
+[
+"Lesson: {t0} →",
+"Gwers: {t0} →"
+],
+[
+"{0} questions left today.",
+"{0} cwestiwn ar ôl heddiw."
+],
+[
+"{0} question left today.",
+"{0} cwestiwn ar ôl heddiw."
+],
+[
+"Synced {0} min ago",
+"Wedi cysoni {0} munud yn ôl"
+],
+[
+"Synced at {t0}",
+"Wedi cysoni am {t0}"
+],
+[
+"<b>{0} questions</b> towards your daily goal of {1}: <b>{2}</b> due for review. Questions you get wrong come back soon; ones you get right come back after a few days, then weeks.",
+"<b>{0} cwestiwn</b> tuag at eich nod dyddiol o {1}: <b>{2}</b> i’w hadolygu. Mae cwestiynau rydych chi’n eu cael yn anghywir yn dod yn ôl yn fuan; mae’r rhai rydych chi’n eu cael yn gywir yn dod yn ôl ar ôl ychydig ddyddiau, yna wythnosau."
+],
+[
+"<b>{0} questions</b> towards your daily goal of {1}: <b>{2}</b> due for review and <b>{3}</b> new from your weakest topics. Questions you get wrong come back soon; ones you get right come back after a few days, then weeks.",
+"<b>{0} cwestiwn</b> tuag at eich nod dyddiol o {1}: <b>{2}</b> i’w hadolygu a <b>{3}</b> newydd o’ch pynciau gwannaf. Mae cwestiynau rydych chi’n eu cael yn anghywir yn dod yn ôl yn fuan; mae’r rhai rydych chi’n eu cael yn gywir yn dod yn ôl ar ôl ychydig ddyddiau, yna wythnosau."
+],
+[
+"<b>{0} questions</b> towards your daily goal of {1}: nothing due for review, <b>{2}</b> new from your weakest topics. Questions you get wrong come back soon; ones you get right come back after a few days, then weeks.",
+"<b>{0} cwestiwn</b> tuag at eich nod dyddiol o {1}: dim i’w adolygu, <b>{2}</b> newydd o’ch pynciau gwannaf. Mae cwestiynau rydych chi’n eu cael yn anghywir yn dod yn ôl yn fuan; mae’r rhai rydych chi’n eu cael yn gywir yn dod yn ôl ar ôl ychydig ddyddiau, yna wythnosau."
+],
+[
+"<b>{0} questions</b> towards your daily goal of {1}: nothing due for review. Questions you get wrong come back soon; ones you get right come back after a few days, then weeks.",
+"<b>{0} cwestiwn</b> tuag at eich nod dyddiol o {1}: dim i’w adolygu. Mae cwestiynau rydych chi’n eu cael yn anghywir yn dod yn ôl yn fuan; mae’r rhai rydych chi’n eu cael yn gywir yn dod yn ôl ar ôl ychydig ddyddiau, yna wythnosau."
+],
+[
+"Daily goal of {0} done. 🎉 Here are <b>{1} more</b> if you want them: <b>{2}</b> due for review and <b>{3}</b> new from your weakest topics. Questions you get wrong come back soon; ones you get right come back after a few days, then weeks.",
+"Nod dyddiol o {0} wedi’i gyrraedd. 🎉 Dyma <b>{1} arall</b> os ydych chi eisiau: <b>{2}</b> i’w hadolygu a <b>{3}</b> newydd o’ch pynciau gwannaf. Mae cwestiynau rydych chi’n eu cael yn anghywir yn dod yn ôl yn fuan; mae’r rhai rydych chi’n eu cael yn gywir yn dod yn ôl ar ôl ychydig ddyddiau, yna wythnosau."
+],
+[
+"Daily goal of {0} done. 🎉 Here are <b>{1} more</b> if you want them: nothing due for review, <b>{2}</b> new from your weakest topics. Questions you get wrong come back soon; ones you get right come back after a few days, then weeks.",
+"Nod dyddiol o {0} wedi’i gyrraedd. 🎉 Dyma <b>{1} arall</b> os ydych chi eisiau: dim i’w adolygu, <b>{2}</b> newydd o’ch pynciau gwannaf. Mae cwestiynau rydych chi’n eu cael yn anghywir yn dod yn ôl yn fuan; mae’r rhai rydych chi’n eu cael yn gywir yn dod yn ôl ar ôl ychydig ddyddiau, yna wythnosau."
+],
+[
+"Daily goal of {0} done. 🎉 Here are <b>{1} more</b> if you want them: nothing due for review. Questions you get wrong come back soon; ones you get right come back after a few days, then weeks.",
+"Nod dyddiol o {0} wedi’i gyrraedd. 🎉 Dyma <b>{1} arall</b> os ydych chi eisiau: dim i’w adolygu. Mae cwestiynau rydych chi’n eu cael yn anghywir yn dod yn ôl yn fuan; mae’r rhai rydych chi’n eu cael yn gywir yn dod yn ôl ar ôl ychydig ddyddiau, yna wythnosau."
+],
+[
+"Session complete. Today: {0} of {1} questions.",
+"Sesiwn wedi’i chwblhau. Heddiw: {0} o {1} cwestiwn."
+],
+[
+"Session complete. Today: {0} of {1} questions · 🔥 {2}-day streak.",
+"Sesiwn wedi’i chwblhau. Heddiw: {0} o {1} cwestiwn · 🔥 rhediad o {2} diwrnod."
+],
+[
+"Score: {0} / {1}",
+"Sgôr: {0} / {1}"
+],
+[
+"Score: {0} / {1} — perfect!",
+"Sgôr: {0} / {1} — perffaith!"
+],
+[
+"Score: {0} / {1} — have another look at the animation for the ones you missed.",
+"Sgôr: {0} / {1} — edrychwch eto ar yr animeiddiad ar gyfer y rhai a gollwyd gennych."
+],
+[
+"✘ Not quite. {t0}",
+"✘ Ddim yn hollol. {t0}"
+],
+[
+"Next: {t0}",
+"Nesaf: {t0}"
 ]
 ],
 "strings": {
@@ -2340,7 +2460,7 @@ window.I18N_DATA = {
 "Signals and signs": "Signalau ac arwyddion",
 "Overhead signals can show speed limits, lane closures and warnings. A <b>red X</b> means the lane is closed — you must not drive in it. Flashing amber lights warn of hazards ahead; flashing red lights above your lane mean you must not go beyond them in that lane.": "Gall signalau uwchben ddangos terfynau cyflymder, lonydd ar gau a rhybuddion. Mae <b>X coch</b> yn golygu bod y lôn ar gau — rhaid i chi beidio â gyrru ynddi. Mae goleuadau ambr yn fflachio’n rhybuddio am beryglon o’ch blaen; mae goleuadau coch yn fflachio uwchben eich lôn yn golygu na chewch fynd y tu hwnt iddyn nhw yn y lôn honno.",
 "Stopping": "Stopio",
-"Only stop on the hard shoulder or in an emergency area in an emergency. On smart motorways without a hard shoulder, use an emergency area if you can. Never stop just to read a map or use your phone. (Breakdowns get their own lesson soon.)": "Stopiwch ar y llain galed neu mewn ardal argyfwng mewn argyfwng yn unig. Ar draffyrdd clyfar heb lain galed, defnyddiwch ardal argyfwng os gallwch. Peidiwch byth â stopio dim ond i ddarllen map neu ddefnyddio’ch ffôn. (Mae gan dorri i lawr ei wers ei hun.)",
+"Only stop on the hard shoulder or in an emergency area in an emergency. On smart motorways without a hard shoulder, use an emergency area if you can. Never stop just to read a map or use your phone. (Breakdowns have their own lesson.)": "Stopiwch ar y llain galed neu mewn ardal argyfwng mewn argyfwng yn unig. Ar draffyrdd clyfar heb lain galed, defnyddiwch ardal argyfwng os gallwch. Peidiwch byth â stopio dim ond i ddarllen map neu ddefnyddio’ch ffôn. (Mae gan dorri i lawr ei wers ei hun.)",
 "Countdown marker": "Marciwr cyfrif i lawr",
 "Distance to the start of the exit slip road": "Pellter i ddechrau’r ffordd ymadael",
 "Three bars": "Tri bar",
@@ -2777,7 +2897,7 @@ window.I18N_DATA = {
 "While you're on the roundabout": "Tra byddwch ar y gylchfan",
 "Keep checking your mirrors and the traffic around you. Watch out for vehicles crossing in front of you to leave, especially lorries that may take up more than one lane, and for cyclists and horse riders who may stay in the left lane while signalling right — give them plenty of room.": "Daliwch i wirio’ch drychau a’r traffig o’ch cwmpas. Gwyliwch am gerbydau sy’n croesi o’ch blaen i adael, yn enwedig lorïau a allai gymryd mwy nag un lôn, ac am feicwyr a marchogion ceffylau a allai aros yn y lôn chwith wrth roi signal i’r dde — rhowch ddigon o le iddyn nhw.",
 "Long vehicles can need the whole width of the road to get round, so don't try to pass them on the roundabout.": "Gall cerbydau hir fod angen lled cyfan y ffordd i fynd o gwmpas, felly peidiwch â cheisio eu pasio ar y gylchfan.",
-"<b>Mini-roundabouts</b> (a white painted circle) follow the same rules: give way to traffic from the right and go round the painted circle, not over it, unless your vehicle is too big. U-turns at mini-roundabouts are best avoided. A dedicated mini-roundabout lesson is coming soon.": "Mae <b>cylchfannau bach</b> (cylch gwyn wedi’i baentio) yn dilyn yr un rheolau: ildiwch i draffig o’r dde ac ewch o gwmpas y cylch wedi’i baentio, nid drosto, oni bai bod eich cerbyd yn rhy fawr. Mae’n well osgoi troeon pedol wrth gylchfannau bach. Mae gwers benodol ar gylchfannau bach yn dod yn fuan.",
+"<b>Mini-roundabouts</b> (a white painted circle) follow the same rules: give way to traffic from the right and go round the painted circle, not over it, unless your vehicle is too big. U-turns at mini-roundabouts are best avoided.": "Mae <b>cylchfannau bach</b> (cylch gwyn wedi’i baentio) yn dilyn yr un rheolau: ildiwch i draffig o’r dde ac ewch o gwmpas y cylch wedi’i baentio, nid drosto, oni bai bod eich cerbyd yn rhy fawr. Mae’n well osgoi troeon pedol wrth gylchfannau bach.",
 "Mini-roundabouts": "Cylchfannau bach",
 "1. You are approaching a roundabout. Who normally has priority?": "1. Rydych yn agosáu at gylchfan. Pwy sydd â blaenoriaeth fel arfer?",
 "2. You want to take the first exit to the left. What should you do?": "2. Rydych am gymryd yr allanfa gyntaf i’r chwith. Beth ddylech chi ei wneud?",
@@ -5122,6 +5242,76 @@ window.I18N_DATA = {
 "<span>📝</span>Mock test": "<span>📝</span>Prawf ffug",
 "<span>🎬</span>Hazards": "<span>🎬</span>Peryglon",
 "<span>🚸</span>Signs": "<span>🚸</span>Arwyddion",
-"<span>📈</span>Progress": "<span>📈</span>Cynnydd"
+"<span>📈</span>Progress": "<span>📈</span>Cynnydd",
+"Finish the test anyway?": "Gorffen y prawf beth bynnag?",
+"Notifications are turned off for Drive Theory 3D. You can allow them in your phone’s Settings.": "Mae hysbysiadau wedi’u diffodd ar gyfer Drive Theory 3D. Gallwch eu caniatáu yng Ngosodiadau eich ffôn.",
+"What’s wrong with this answer? (optional)": "Beth sydd o’i le ar yr ateb hwn? (dewisol)",
+"Clear all your saved scores and progress on this device?": "Clirio’r holl sgoriau a’r cynnydd sydd wedi’u cadw ar y ddyfais hon?",
+"Set your test date below to see a countdown.": "Gosodwch ddyddiad eich prawf isod i weld cyfrif i lawr.",
+"questions today": "cwestiwn heddiw",
+"Your test is tomorrow": "Mae eich prawf yfory",
+"Your test is today: good luck!": "Mae eich prawf heddiw: pob lwc!",
+"due for review: today’s session uses new questions": "i’w hadolygu: mae sesiwn heddiw yn defnyddio cwestiynau newydd",
+"Both parts": "Y ddwy ran",
+"you need to pass both on the day": "mae angen i chi basio’r ddwy ar y diwrnod",
+"Copy text": "Copïo’r testun",
+"Copied": "Wedi’i gopïo",
+"Close": "Cau",
+"Share…": "Rhannu…",
+"For a parent, carer or driving instructor. It only includes what is shown below, nothing else from this device.": "Ar gyfer rhiant, gofalwr neu hyfforddwr gyrru. Dim ond yr hyn sydd i’w weld isod sydd ynddo, dim byd arall o’r ddyfais hon.",
+"No weak topics yet: keep going.": "Dim pynciau gwan eto: daliwch ati.",
+"See all my scores": "Gweld fy holl sgoriau",
+"<span aria-hidden=\"true\">💬</span> Ask": "<span aria-hidden=\"true\">💬</span> Gofyn",
+"Ask the tutor": "Gofyn i’r tiwtor",
+"Send": "Anfon",
+"Hi! Ask me anything about the theory test, the Highway Code or road signs. I answer from this app’s lessons and point you to the right one.": "Helo! Gofynnwch unrhyw beth i mi am y prawf theori, Rheolau’r Ffordd Fawr neu arwyddion ffyrdd. Rwy’n ateb o wersi’r ap hwn ac yn eich cyfeirio at yr un iawn.",
+"Can you explain this in a simpler way?": "Allwch chi esbonio hyn mewn ffordd symlach?",
+"What do people usually get wrong here?": "Beth mae pobl fel arfer yn ei gael yn anghywir yma?",
+"What is the 2-second rule?": "Beth yw’r rheol 2 eiliad?",
+"When can I use the right lane on a motorway?": "Pryd galla i ddefnyddio’r lôn dde ar draffordd?",
+"What does a red circle on a sign mean?": "Beth mae cylch coch ar arwydd yn ei olygu?",
+"Report a problem with this answer": "Rhoi gwybod am broblem gyda’r ateb hwn",
+"Reported. Thank you": "Wedi rhoi gwybod. Diolch",
+"Thinking…": "Wrthi’n meddwl…",
+"Couldn’t reach the tutor. Check your connection and try again.": "Methu cyrraedd y tiwtor. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+"The tutor isn’t available right now.": "Dydy’r tiwtor ddim ar gael ar hyn o bryd.",
+"You’re offline. The tutor needs an internet connection; the lessons and tests still work offline.": "Rydych chi all-lein. Mae angen cysylltiad â’r rhyngrwyd ar y tiwtor; mae’r gwersi a’r profion yn dal i weithio all-lein.",
+"That was your last question for today.": "Dyna oedd eich cwestiwn olaf am heddiw.",
+"Daily reminder": "Nodyn atgoffa dyddiol",
+"Your account": "Eich cyfrif",
+"Signed in with Apple": "Wedi mewngofnodi gydag Apple",
+"Signed in with Google": "Wedi mewngofnodi gyda Google",
+"Signed in (test)": "Wedi mewngofnodi (prawf)",
+"Sync now": "Cysoni nawr",
+"Sign out": "Allgofnodi",
+"Your progress and settings are saved to your account, so they are the same on the website and in the app on every phone you sign in on.": "Mae eich cynnydd a’ch gosodiadau’n cael eu cadw yn eich cyfrif, felly maen nhw’r un fath ar y wefan ac yn yr ap ar bob ffôn rydych chi’n mewngofnodi arno.",
+"Delete my account": "Dileu fy nghyfrif",
+"Sign in to keep your progress on every device: the website, your phone and a new phone. Without an account, progress stays on this device only.": "Mewngofnodwch i gadw eich cynnydd ar bob dyfais: y wefan, eich ffôn a ffôn newydd. Heb gyfrif, mae’r cynnydd yn aros ar y ddyfais hon yn unig.",
+"Continue with Google": "Parhau gyda Google",
+"Continue with Apple": "Parhau gydag Apple",
+"We keep only your progress and an account number from Google or Apple: no password, and your name and email stay on your device. <a href=\"lessons/privacy.html\">Privacy</a>": "Dim ond eich cynnydd a rhif cyfrif gan Google neu Apple rydyn ni’n eu cadw: dim cyfrinair, ac mae eich enw a’ch e-bost yn aros ar eich dyfais. <a href=\"lessons/privacy.html\">Preifatrwydd</a>",
+"Signing in…": "Wrthi’n mewngofnodi…",
+"Sign-in didn’t work. Please try again.": "Ni weithiodd y mewngofnodi. Rhowch gynnig arall arni.",
+"Sign-in isn’t switched on yet.": "Dydy mewngofnodi ddim wedi’i droi ymlaen eto.",
+"Delete your account and the progress saved in it? Your progress stays on this device.": "Dileu eich cyfrif a’r cynnydd sydd wedi’i gadw ynddo? Bydd eich cynnydd yn aros ar y ddyfais hon.",
+"That didn’t work. Please check your connection and try again.": "Ni weithiodd hynny. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+"Couldn’t sync: check your connection. Your progress is safe on this device.": "Methu cysoni: gwiriwch eich cysylltiad. Mae eich cynnydd yn ddiogel ar y ddyfais hon.",
+"Synced just now": "Wedi cysoni gynnau",
+"Syncing…": "Wrthi’n cysoni…",
+"Settings are saved to your account.": "Mae’r gosodiadau wedi’u cadw yn eich cyfrif.",
+"Drive Theory 3D has no adverts and no tracking. An account is optional: without one, everything stays on your device.": "Does dim hysbysebion na thracio yn Drive Theory 3D. Mae cyfrif yn ddewisol: hebddo, mae popeth yn aros ar eich dyfais.",
+"Kept on your device": "Yn cael ei gadw ar eich dyfais",
+"Your quiz and test scores, the questions you got wrong, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Mae sgoriau eich cwisiau a’ch profion, y cwestiynau a gawsoch yn anghywir, eich amserlen adolygu, eich rhediad, eich nod dyddiol, dyddiad eich prawf, y thema ac amser y nodyn atgoffa yn cael eu cadw yn storfa’r ap ei hun ar eich ffôn neu yn eich porwr. Oni bai eich bod yn mewngofnodi, dydyn nhw byth yn cael eu hanfon i unman. Mae “Clirio fy nghynnydd” ar y dudalen gartref yn eu dileu, ac felly hefyd dadosod yr ap.",
+"If you sign in (optional)": "Os byddwch yn mewngofnodi (dewisol)",
+"Signing in with Google or Apple keeps your progress the same on the website and in the app on every phone you sign in on. Google or Apple gives our server a permanent account number for you. We save that number, which of the two it came from, when the account was made and last used, and a copy of the progress and settings listed above. There is no password, and we never see your Google or Apple password.": "Mae mewngofnodi gyda Google neu Apple yn cadw eich cynnydd yr un fath ar y wefan ac yn yr ap ar bob ffôn rydych chi’n mewngofnodi arno. Mae Google neu Apple yn rhoi rhif cyfrif parhaol i chi i’n gweinydd. Rydyn ni’n cadw’r rhif hwnnw, o ba un o’r ddau y daeth, pryd y cafodd y cyfrif ei greu a’i ddefnyddio ddiwethaf, a chopi o’r cynnydd a’r gosodiadau a restrir uchod. Does dim cyfrinair, a dydyn ni byth yn gweld eich cyfrinair Google neu Apple.",
+"Your name and email address may come with the sign-in. Our server passes them back to your device so it can show who is signed in, and does not keep them. If you use Apple’s “Hide My Email”, we only ever see the hidden address.": "Gall eich enw a’ch cyfeiriad e-bost ddod gyda’r mewngofnodi. Mae ein gweinydd yn eu hanfon yn ôl i’ch dyfais er mwyn iddi ddangos pwy sydd wedi mewngofnodi, a dydy e ddim yn eu cadw. Os ydych chi’n defnyddio “Hide My Email” Apple, dim ond y cyfeiriad cudd rydyn ni’n ei weld.",
+"The copy is stored on our server on Cloudflare. “Delete my account” on the Progress page deletes the account and everything saved in it straight away; the progress on your device stays. Signing out leaves the copy in your account, so you can sign in again later.": "Mae’r copi’n cael ei gadw ar ein gweinydd ar Cloudflare. Mae “Dileu fy nghyfrif” ar y dudalen Cynnydd yn dileu’r cyfrif a phopeth sydd wedi’i gadw ynddo ar unwaith; mae’r cynnydd ar eich dyfais yn aros. Mae allgofnodi’n gadael y copi yn eich cyfrif, felly gallwch fewngofnodi eto yn nes ymlaen.",
+"When you ask the tutor something, we send:": "Pan fyddwch chi’n gofyn rhywbeth i’r tiwtor, rydyn ni’n anfon:",
+"The app is meant for learner drivers. Without an account it collects no personal information, so it is safe to use at any age, but the tutor and accounts are designed for people of 16 and over.": "Mae’r ap ar gyfer dysgwyr sy’n gyrru. Heb gyfrif, dydy e ddim yn casglu unrhyw wybodaeth bersonol, felly mae’n ddiogel i’w ddefnyddio ar unrhyw oedran, ond mae’r tiwtor a’r cyfrifon wedi’u cynllunio ar gyfer pobl 16 oed a hŷn.",
+"Settings are saved on this device and in your account.": "Mae’r gosodiadau wedi’u cadw ar y ddyfais hon ac yn eich cyfrif.",
+"Settings are saved on this device. Sign in below to keep them on every device.": "Mae’r gosodiadau wedi’u cadw ar y ddyfais hon. Mewngofnodwch isod i’w cadw ar bob dyfais.",
+"If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "Os byddwch yn mewngofnodi gydag Apple, mae Apple hefyd yn rhoi tocyn ar gyfer eich mewngofnodi i’n gweinydd. Rydyn ni’n ei gadw dim ond er mwyn i “Dileu fy nghyfrif” allu dweud wrth Apple ar yr un pryd am ddod â Mewngofnodi gydag Apple ar gyfer Drive Theory 3D i ben ar eich rhan.",
+"✘ Not quite.": "✘ Ddim yn hollol.",
+"Sign": "Arwydd"
 }
 };

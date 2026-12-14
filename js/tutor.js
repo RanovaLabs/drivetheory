@@ -55,7 +55,7 @@ function build() {
   }
   async function report(i) {
     const m = chat[i]; if (!m || m.reported) return; const q = (chat.slice(0, i).reverse().find(x => x.who === 'me') || {}).text || '';
-    const note = prompt('What’s wrong with this answer? (optional)'); if (note === null) return;
+    const note = prompt(((s) => (window.DT_I18N ? DT_I18N.t(s) : s))('What’s wrong with this answer? (optional)')); if (note === null) return;
     try { await post('/report', { q, a: m.text, note }); m.reported = true; save(); render(); } catch (e) { alert(e.message); }
   }
   form.onsubmit = async (e) => {

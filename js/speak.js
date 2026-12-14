@@ -42,7 +42,6 @@ function questionText(q) {
 }
 const TARGETS = [
   { sel: '.q', at: (el) => el.querySelector('.qt'), text: questionText, label: 'Read this question aloud' },
-  { sel: '.sq-card', at: (el) => el.querySelector('.sq-q') || el.querySelector('label'), before: true, text: (el) => 'What does this sign mean? ' + [...el.querySelectorAll('label')].map((l, i) => L[i] + ': ' + txt(l) + '.').join(' '), label: 'Read the answers aloud' },
   { sel: '.keypoints', at: (el) => el.querySelector('h3'), text: (el) => txt(el), label: 'Read the short version aloud' },
 ];
 function add() {

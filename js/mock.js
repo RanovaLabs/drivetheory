@@ -151,7 +151,7 @@ function finish(timeUp, restored) {
   if (T.done) return;
   if (!timeUp && !restored && T.full) {
     const blank = T.ans.filter(a => a < 0).length, flagged = T.flag.filter(Boolean).length;
-    if ((blank || flagged) && !confirm(`${blank ? blank + ' question(s) not answered. ' : ''}${flagged ? flagged + ' flagged. ' : ''}Finish the test anyway?`)) return;
+    if ((blank || flagged) && !confirm([blank && blank + ' question(s) not answered.', flagged && flagged + ' flagged.', 'Finish the test anyway?'].filter(Boolean).map((s) => (window.DT_I18N ? DT_I18N.t(s) : s)).join(' '))) return;
   }
   T.done = true; clearInterval(T.timer); showCase(null);
   if (T.full && !restored) T.qs.forEach((q, k) => { if (T.ans[k] >= 0) PR.answer(q, T.ans[k] === q.answer); else if (!q.noReview) PR.answer(q, false); });
