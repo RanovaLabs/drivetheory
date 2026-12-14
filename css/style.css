@@ -345,3 +345,7 @@ html.i18n-only:is(.i18n-ar, .i18n-ur) main .steps { padding: 12px 34px 12px 12px
 html.dark .acct-a{background:#fff;color:#000;border-color:#fff}
 html.dark .acct-g{background:#131314;color:#e3e3e3;border-color:#8e918f}
 .acct-del{display:block;background:none;border:0;padding:0;margin-top:12px;color:var(--brand);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer}
+/* Ranova Labs link at the end of the header menu, set apart by a hairline (as on every Ranova Labs app site). Web only. */
+.topbar nav a.rl-home{padding-left:14px;border-left:1px solid var(--line)}
+html.app .topbar nav a.rl-home{display:none}
+@media (max-width:600px){.topbar nav{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.topbar nav::-webkit-scrollbar{display:none}}
