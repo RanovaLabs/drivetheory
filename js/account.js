@@ -152,7 +152,7 @@ async function nativeLogin(provider) {
 async function googleWeb(slot) {
   await loadScript('https://accounts.google.com/gsi/client');
   google.accounts.id.initialize({ client_id: CONFIG.googleWeb, ux_mode: 'popup', callback: (r) => finish('google', { idToken: r.credential }) });
-  google.accounts.id.renderButton(slot, { theme: document.documentElement.classList.contains('dark') ? 'filled_black' : 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 260 });
+  google.accounts.id.renderButton(slot, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 260 });
 }
 async function appleWeb() {
   await loadScript('https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_GB/appleid.auth.js');

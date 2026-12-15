@@ -349,3 +349,9 @@ html.dark .acct-g{background:#131314;color:#e3e3e3;border-color:#8e918f}
 .topbar nav a.rl-home{padding-left:14px;border-left:1px solid var(--line)}
 html.app .topbar nav a.rl-home{display:none}
 @media (max-width:600px){.topbar nav{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.topbar nav::-webkit-scrollbar{display:none}}
+/* Google's web button is an iframe: on a dark page (color-scheme:dark) Chrome paints that iframe's background white,
+   which shows as a white box round the pill. Keeping its slot in the light scheme leaves it transparent. */
+#acctGslot{color-scheme:light;height:40px}
+#acctGslot iframe{color-scheme:light}
+/* match Google's large pill (40px high, 260px wide) on the website */
+#acctGslot ~ .acct-a{height:40px;border-radius:20px;width:260px;min-width:0}
