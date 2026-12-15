@@ -1,4 +1,4 @@
-/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4762 of 5289 translated. */
+/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4792 of 5319 translated. */
 window.I18N_DATA = {
 "name": "Cymraeg (Welsh)",
 "dir": "ltr",
@@ -730,6 +730,22 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "Nesaf: {t0}"
+],
+[
+"{0} minutes (standard)",
+"{0} munud (safonol)"
+],
+[
+"{0} minutes ({1}% extra)",
+"{0} munud ({1}% ychwanegol)"
+],
+[
+"{0} minutes (double time)",
+"{0} munud (dwbl yr amser)"
+],
+[
+"You have saved <b>{0}</b>. They stay here until you tap the star again. <a href=\"search.html\">See the list</a>",
+"Rydych wedi cadw <b>{0}</b>. Byddant yn aros yma nes i chi dapio’r seren eto. <a href=\"search.html\">Gweld y rhestr</a>"
 ]
 ],
 "strings": {
@@ -5312,6 +5328,32 @@ window.I18N_DATA = {
 "Settings are saved on this device. Sign in below to keep them on every device.": "Mae’r gosodiadau wedi’u cadw ar y ddyfais hon. Mewngofnodwch isod i’w cadw ar bob dyfais.",
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "Os byddwch yn mewngofnodi gydag Apple, mae Apple hefyd yn rhoi tocyn ar gyfer eich mewngofnodi i’n gweinydd. Rydyn ni’n ei gadw dim ond er mwyn i “Dileu fy nghyfrif” allu dweud wrth Apple ar yr un pryd am ddod â Mewngofnodi gydag Apple ar gyfer Drive Theory 3D i ben ar eich rhan.",
 "✘ Not quite.": "✘ Ddim yn hollol.",
-"Sign": "Arwydd"
+"Sign": "Arwydd",
+"Search": "Chwilio",
+"Search lessons, signs and questions": "Chwilio gwersi, arwyddion a chwestiynau",
+"Lessons, signs, questions": "Gwersi, arwyddion, cwestiynau",
+"Find a lesson, a road sign or a question. Type a word, such as “box junction”, or a Highway Code rule, such as “rule 126”.": "Dewch o hyd i wers, arwydd ffordd neu gwestiwn. Teipiwch air yn Saesneg neu yn eich iaith chi, er enghraifft “box junction”, neu reol o Reolau’r Ffordd Fawr, er enghraifft “rule 126”.",
+"Time allowed": "Amser a ganiateir",
+"Who gets extra time?": "Pwy sy’n cael amser ychwanegol?",
+"If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.": "Os oes gennych anhawster darllen, anabledd neu gyflwr iechyd, gallwch ofyn am fwy o amser yn y prawf go iawn. Dywedwch hynny wrth archebu; bydd angen i chi anfon prawf o hyn. Dewiswch yr un amser yma i ymarfer gydag ef.",
+"Saved questions": "Cwestiynau wedi’u cadw",
+"Tap the ☆ on any question to save it, then practise just those here. Nothing saved yet.": "Tapiwch y ☆ ar unrhyw gwestiwn i’w gadw, yna ymarferwch y rheini’n unig yma. Dim wedi’i gadw eto.",
+"Practise saved questions": "Ymarfer cwestiynau wedi’u cadw",
+"Find a question": "Dod o hyd i gwestiwn",
+"Search every question, road sign and lesson by word or by Highway Code rule number.": "Chwiliwch bob cwestiwn, arwydd ffordd a gwers yn ôl gair neu rif rheol yn Rheolau’r Ffordd Fawr.",
+"Saved questions round complete.": "Rownd cwestiynau wedi’u cadw wedi’i chwblhau.",
+"Practise saved questions again": "Ymarfer cwestiynau wedi’u cadw eto",
+"Save this question": "Cadw’r cwestiwn hwn",
+"Saved: tap to remove": "Wedi’i gadw: tapiwch i’w dynnu",
+"Show the answer": "Dangos yr ateb",
+"Your saved questions": "Eich cwestiynau wedi’u cadw",
+"Tap the ☆ on any question to save it. Your saved questions are listed here.": "Tapiwch y ☆ ar unrhyw gwestiwn i’w gadw. Mae’ch cwestiynau wedi’u cadw yn cael eu rhestru yma.",
+"Nothing found. Try fewer words or a different word.": "Dim byd wedi’i ganfod. Rhowch gynnig ar lai o eiriau neu air gwahanol.",
+"Nothing has all of those words, so these have most of them.": "Does dim byd yn cynnwys yr holl eiriau hynny, felly mae’r rhain yn cynnwys y rhan fwyaf ohonynt.",
+"Road signs": "Arwyddion ffyrdd",
+"Questions": "Cwestiynau",
+"Show more questions": "Dangos rhagor o gwestiynau",
+"Starred by you": "Wedi’u serennu gennych chi",
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Mae sgoriau eich cwisiau a’ch profion, y cwestiynau a gawsoch yn anghywir, y cwestiynau a gadwoch, eich amserlen adolygu, eich rhediad, eich nod dyddiol, dyddiad eich prawf, y thema ac amser y nodyn atgoffa yn cael eu cadw yn storfa’r ap ei hun ar eich ffôn neu yn eich porwr. Oni bai eich bod yn mewngofnodi, dydyn nhw byth yn cael eu hanfon i unman. Mae “Clirio fy nghynnydd” ar y dudalen gartref yn eu dileu, ac felly hefyd dadosod yr ap."
 }
 };

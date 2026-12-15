@@ -1,4 +1,4 @@
-/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4762 of 5289 translated. */
+/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4792 of 5319 translated. */
 window.I18N_DATA = {
 "name": "বাংলা (Bengali)",
 "dir": "ltr",
@@ -730,6 +730,22 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "পরের: {t0}"
+],
+[
+"{0} minutes (standard)",
+"{0} মিনিট (সাধারণ)"
+],
+[
+"{0} minutes ({1}% extra)",
+"{0} মিনিট ({1}% বেশি)"
+],
+[
+"{0} minutes (double time)",
+"{0} মিনিট (দ্বিগুণ সময়)"
+],
+[
+"You have saved <b>{0}</b>. They stay here until you tap the star again. <a href=\"search.html\">See the list</a>",
+"আপনি <b>{0}</b>টি প্রশ্ন সংরক্ষণ করেছেন। আবার তারকায় না চাপা পর্যন্ত সেগুলো এখানে থাকবে। <a href=\"search.html\">তালিকা দেখুন</a>"
 ]
 ],
 "strings": {
@@ -5312,6 +5328,32 @@ window.I18N_DATA = {
 "Settings are saved on this device. Sign in below to keep them on every device.": "সেটিংস এই ডিভাইসে সংরক্ষিত থাকে। প্রতিটি ডিভাইসে রাখতে নিচে সাইন ইন করুন।",
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "আপনি Apple দিয়ে সাইন ইন করলে Apple আমাদের সার্ভারকে আপনার সাইন ইনের জন্য একটি টোকেনও দেয়। আমরা এটি শুধু এজন্য রাখি যাতে “আমার অ্যাকাউন্ট মুছে ফেলুন” একই সময়ে Apple-কে আপনার জন্য Drive Theory 3D-এর Sign in with Apple বন্ধ করতে বলতে পারে।",
 "✘ Not quite.": "✘ ঠিক হয়নি।",
-"Sign": "চিহ্ন"
+"Sign": "চিহ্ন",
+"Search": "খুঁজুন",
+"Search lessons, signs and questions": "পাঠ, সাইন ও প্রশ্ন খুঁজুন",
+"Lessons, signs, questions": "পাঠ, সাইন, প্রশ্ন",
+"Find a lesson, a road sign or a question. Type a word, such as “box junction”, or a Highway Code rule, such as “rule 126”.": "একটি পাঠ, রাস্তার সাইন বা প্রশ্ন খুঁজুন। ইংরেজিতে বা আপনার ভাষায় একটি শব্দ লিখুন, যেমন “box junction”, অথবা Highway Code-এর একটি নিয়ম, যেমন “rule 126”।",
+"Time allowed": "বরাদ্দ সময়",
+"Who gets extra time?": "কারা অতিরিক্ত সময় পান?",
+"If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.": "আপনার পড়তে অসুবিধা, কোনো প্রতিবন্ধিতা বা স্বাস্থ্য সমস্যা থাকলে আসল টেস্টে বেশি সময় চাইতে পারেন। বুকিং করার সময় তা জানান; আপনাকে প্রমাণ পাঠাতে হবে। সেই সময় নিয়ে অনুশীলন করতে এখানে একই সময় বেছে নিন।",
+"Saved questions": "সংরক্ষিত প্রশ্ন",
+"Tap the ☆ on any question to save it, then practise just those here. Nothing saved yet.": "যেকোনো প্রশ্ন সংরক্ষণ করতে তার ☆ চাপুন, তারপর এখানে শুধু সেগুলো অনুশীলন করুন। এখনও কিছু সংরক্ষণ করা হয়নি।",
+"Practise saved questions": "সংরক্ষিত প্রশ্ন অনুশীলন করুন",
+"Find a question": "প্রশ্ন খুঁজুন",
+"Search every question, road sign and lesson by word or by Highway Code rule number.": "প্রতিটি প্রশ্ন, রাস্তার সাইন ও পাঠ শব্দ দিয়ে বা Highway Code-এর নিয়ম নম্বর দিয়ে খুঁজুন।",
+"Saved questions round complete.": "সংরক্ষিত প্রশ্নের রাউন্ড শেষ।",
+"Practise saved questions again": "সংরক্ষিত প্রশ্ন আবার অনুশীলন করুন",
+"Save this question": "এই প্রশ্নটি সংরক্ষণ করুন",
+"Saved: tap to remove": "সংরক্ষিত: সরাতে চাপুন",
+"Show the answer": "উত্তর দেখান",
+"Your saved questions": "আপনার সংরক্ষিত প্রশ্ন",
+"Tap the ☆ on any question to save it. Your saved questions are listed here.": "যেকোনো প্রশ্ন সংরক্ষণ করতে তার ☆ চাপুন। আপনার সংরক্ষিত প্রশ্নগুলোর তালিকা এখানে থাকে।",
+"Nothing found. Try fewer words or a different word.": "কিছু পাওয়া যায়নি। কম শব্দ বা অন্য কোনো শব্দ দিয়ে চেষ্টা করুন।",
+"Nothing has all of those words, so these have most of them.": "কোনোটিতেই ওই সব শব্দ নেই, তাই এগুলোতে বেশিরভাগ শব্দ আছে।",
+"Road signs": "রাস্তার সাইন",
+"Questions": "প্রশ্ন",
+"Show more questions": "আরও প্রশ্ন দেখান",
+"Starred by you": "আপনার তারকা দেওয়া",
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "আপনার কুইজ ও টেস্টের নম্বর, ভুল করা প্রশ্ন, সংরক্ষিত প্রশ্ন, রিভিউর সময়সূচি, ধারাবাহিকতা, দৈনিক লক্ষ্য, টেস্টের তারিখ, থিম আর রিমাইন্ডারের সময় আপনার ফোনে অ্যাপের নিজস্ব স্টোরেজে বা আপনার ব্রাউজারে সংরক্ষিত থাকে। সাইন ইন না করলে এগুলো কখনও কোথাও পাঠানো হয় না। হোম পেজের “আমার অগ্রগতি মুছুন” এগুলো মুছে দেয়, অ্যাপ আনইনস্টল করলেও।"
 }
 };

@@ -1,4 +1,4 @@
-/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4762 of 5289 translated. */
+/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4792 of 5319 translated. */
 window.I18N_DATA = {
 "name": "العربية (Arabic)",
 "dir": "rtl",
@@ -730,6 +730,22 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "التالي: {t0}"
+],
+[
+"{0} minutes (standard)",
+"{0} دقيقة (الوقت العادي)"
+],
+[
+"{0} minutes ({1}% extra)",
+"{0} دقيقة ({1}% إضافية)"
+],
+[
+"{0} minutes (double time)",
+"{0} دقيقة (ضعف الوقت)"
+],
+[
+"You have saved <b>{0}</b>. They stay here until you tap the star again. <a href=\"search.html\">See the list</a>",
+"الأسئلة المحفوظة: <b>{0}</b>. تبقى هنا إلى أن تضغط على النجمة مرة أخرى. <a href=\"search.html\">عرض القائمة</a>"
 ]
 ],
 "strings": {
@@ -5312,6 +5328,32 @@ window.I18N_DATA = {
 "Settings are saved on this device. Sign in below to keep them on every device.": "الإعدادات محفوظة على هذا الجهاز. سجّل الدخول أدناه لتحتفظ بها على كل جهاز.",
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "إذا سجّلت الدخول باستخدام Apple، فإن Apple تعطي خادمنا أيضًا رمزًا لتسجيل دخولك. نحتفظ به فقط حتى يستطيع زر «احذف حسابي» أن يطلب من Apple إنهاء تسجيل الدخول باستخدام Apple لتطبيق Drive Theory 3D نيابة عنك في الوقت نفسه.",
 "✘ Not quite.": "✘ ليس تمامًا.",
-"Sign": "إشارة"
+"Sign": "إشارة",
+"Search": "بحث",
+"Search lessons, signs and questions": "ابحث في الدروس والعلامات والأسئلة",
+"Lessons, signs, questions": "دروس، علامات، أسئلة",
+"Find a lesson, a road sign or a question. Type a word, such as “box junction”, or a Highway Code rule, such as “rule 126”.": "اعثر على درس أو علامة طريق أو سؤال. اكتب كلمة بالإنجليزية أو بلغتك، مثل «box junction»، أو قاعدة من Highway Code، مثل «rule 126».",
+"Time allowed": "الوقت المتاح",
+"Who gets extra time?": "من يحصل على وقت إضافي؟",
+"If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.": "إذا كانت لديك صعوبة في القراءة أو إعاقة أو حالة صحية، يمكنك طلب وقت أطول في الاختبار الحقيقي. اذكر ذلك عند الحجز؛ وسيتعين عليك إرسال إثبات. اختر الوقت نفسه هنا لتتدرب عليه.",
+"Saved questions": "الأسئلة المحفوظة",
+"Tap the ☆ on any question to save it, then practise just those here. Nothing saved yet.": "اضغط على ☆ في أي سؤال لحفظه، ثم تدرّب هنا على تلك الأسئلة فقط. لم تحفظ شيئًا بعد.",
+"Practise saved questions": "تدرّب على الأسئلة المحفوظة",
+"Find a question": "ابحث عن سؤال",
+"Search every question, road sign and lesson by word or by Highway Code rule number.": "ابحث في كل الأسئلة وعلامات الطريق والدروس بكلمة أو برقم القاعدة في Highway Code.",
+"Saved questions round complete.": "اكتملت جولة الأسئلة المحفوظة.",
+"Practise saved questions again": "تدرّب على الأسئلة المحفوظة مرة أخرى",
+"Save this question": "احفظ هذا السؤال",
+"Saved: tap to remove": "محفوظ: اضغط للإزالة",
+"Show the answer": "أظهر الإجابة",
+"Your saved questions": "أسئلتك المحفوظة",
+"Tap the ☆ on any question to save it. Your saved questions are listed here.": "اضغط على ☆ في أي سؤال لحفظه. تظهر أسئلتك المحفوظة هنا.",
+"Nothing found. Try fewer words or a different word.": "لم يُعثر على شيء. جرّب كلمات أقل أو كلمة مختلفة.",
+"Nothing has all of those words, so these have most of them.": "لا يوجد ما يحتوي على كل تلك الكلمات، لذا تحتوي هذه النتائج على معظمها.",
+"Road signs": "علامات الطريق",
+"Questions": "الأسئلة",
+"Show more questions": "عرض المزيد من الأسئلة",
+"Starred by you": "ميّزتها بنجمة",
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "نتائج اختباراتك القصيرة والتجريبية، والأسئلة التي أخطأت فيها، والأسئلة التي حفظتها، وجدول مراجعتك، وسلسلة أيامك، وهدفك اليومي، وموعد اختبارك، والمظهر، ووقت التذكير، كلها محفوظة في مساحة التخزين الخاصة بالتطبيق على هاتفك أو في متصفحك. ما لم تسجّل الدخول، لا تُرسل إلى أي مكان أبدًا. زر «امسح تقدمي» في الصفحة الرئيسية يحذفها، وكذلك إلغاء تثبيت التطبيق."
 }
 };

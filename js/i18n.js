@@ -84,6 +84,7 @@
   }
   function proc(n) {
     if (n.nodeType === 3) { text(n); return; }
+    if (n.tagName === 'INPUT') attrs(n); // its placeholder and label
     if (n.nodeType !== 1 || SKIP.has(n.tagName) || n.classList.contains('i18n-tr') || n.hasAttribute('data-noi18n')) return;
     attrs(n);
     if (n.childNodes.length && isLeaf(n) && leaf(n)) return;
@@ -127,6 +128,6 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   const base = location.pathname.indexOf('/lessons/') >= 0 ? '../' : '';
-  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=21"><\/script>');
+  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=22"><\/script>');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

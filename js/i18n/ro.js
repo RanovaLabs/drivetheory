@@ -1,4 +1,4 @@
-/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4762 of 5289 translated. */
+/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4792 of 5319 translated. */
 window.I18N_DATA = {
 "name": "Română (Romanian)",
 "dir": "ltr",
@@ -730,6 +730,22 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "Următoarea: {t0}"
+],
+[
+"{0} minutes (standard)",
+"{0} minute (standard)"
+],
+[
+"{0} minutes ({1}% extra)",
+"{0} minute (cu {1}% mai mult)"
+],
+[
+"{0} minutes (double time)",
+"{0} minute (timp dublu)"
+],
+[
+"You have saved <b>{0}</b>. They stay here until you tap the star again. <a href=\"search.html\">See the list</a>",
+"Întrebări salvate: <b>{0}</b>. Rămân aici până când atingi din nou steaua. <a href=\"search.html\">Vezi lista</a>"
 ]
 ],
 "strings": {
@@ -5312,6 +5328,32 @@ window.I18N_DATA = {
 "Settings are saved on this device. Sign in below to keep them on every device.": "Setările sunt salvate pe acest dispozitiv. Conectează-te mai jos ca să le ai pe orice dispozitiv.",
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "Dacă te conectezi cu Apple, Apple îi dă serverului nostru și un token pentru conectarea ta. Îl păstrăm doar ca „Șterge-mi contul” să-i poată cere lui Apple să încheie în același timp conectarea Drive Theory 3D cu Apple pentru tine.",
 "✘ Not quite.": "✘ Nu chiar.",
-"Sign": "Semn"
+"Sign": "Semn",
+"Search": "Caută",
+"Search lessons, signs and questions": "Caută lecții, indicatoare și întrebări",
+"Lessons, signs, questions": "Lecții, indicatoare, întrebări",
+"Find a lesson, a road sign or a question. Type a word, such as “box junction”, or a Highway Code rule, such as “rule 126”.": "Găsește o lecție, un indicator rutier sau o întrebare. Scrie un cuvânt în engleză sau în limba ta, de exemplu „box junction”, sau o regulă din Highway Code, de exemplu „rule 126”.",
+"Time allowed": "Timp acordat",
+"Who gets extra time?": "Cine primește timp suplimentar?",
+"If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.": "Dacă ai dificultăți de citire, o dizabilitate sau o problemă de sănătate, poți cere mai mult timp la examenul real. Spune acest lucru când faci programarea; va trebui să trimiți o dovadă. Alege același timp aici ca să exersezi cu el.",
+"Saved questions": "Întrebări salvate",
+"Tap the ☆ on any question to save it, then practise just those here. Nothing saved yet.": "Atinge ☆ la orice întrebare ca să o salvezi, apoi exersează doar acele întrebări aici. Încă nu ai salvat nimic.",
+"Practise saved questions": "Exersează întrebările salvate",
+"Find a question": "Găsește o întrebare",
+"Search every question, road sign and lesson by word or by Highway Code rule number.": "Caută în toate întrebările, indicatoarele rutiere și lecțiile după un cuvânt sau după numărul regulii din Highway Code.",
+"Saved questions round complete.": "Runda de întrebări salvate s-a încheiat.",
+"Practise saved questions again": "Exersează din nou întrebările salvate",
+"Save this question": "Salvează această întrebare",
+"Saved: tap to remove": "Salvată: atinge pentru a o elimina",
+"Show the answer": "Arată răspunsul",
+"Your saved questions": "Întrebările tale salvate",
+"Tap the ☆ on any question to save it. Your saved questions are listed here.": "Atinge ☆ la orice întrebare ca să o salvezi. Întrebările salvate apar aici.",
+"Nothing found. Try fewer words or a different word.": "Nu s-a găsit nimic. Încearcă mai puține cuvinte sau un alt cuvânt.",
+"Nothing has all of those words, so these have most of them.": "Niciun rezultat nu conține toate aceste cuvinte, așa că acestea le conțin pe majoritatea.",
+"Road signs": "Indicatoare rutiere",
+"Questions": "Întrebări",
+"Show more questions": "Arată mai multe întrebări",
+"Starred by you": "Marcate de tine cu stea",
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Scorurile la chestionare și teste, întrebările greșite, întrebările salvate, programul de recapitulare, seria, obiectivul zilnic, data examenului, tema și ora mementoului sunt salvate în spațiul de stocare propriu al aplicației, pe telefon sau în browser. Dacă nu te conectezi, nu sunt trimise nicăieri. „Șterge progresul” de pe pagina principală le șterge, la fel și dezinstalarea aplicației."
 }
 };

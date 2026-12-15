@@ -20,7 +20,7 @@ const CONFIG = {
 };
 
 const LS = window.localStorage;
-const SYNC = ['dt-lessons', 'dt-stats', 'dt-recent', 'dt-days', 'dt-mistakes', 'dt-srs', 'dt-mock-best', 'dt-signs-best', 'dt-hp-best', 'dt-hp-scores', 'dt-badges', 'dt-settings'];
+const SYNC = ['dt-lessons', 'dt-stats', 'dt-recent', 'dt-days', 'dt-mistakes', 'dt-saved', 'dt-srs', 'dt-mock-best', 'dt-signs-best', 'dt-hp-best', 'dt-hp-scores', 'dt-badges', 'dt-settings'];
 const ACC = 'dt-account', LAST = 'dt-sync-last';
 const C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform()), platform = native ? C.getPlatform() : 'web';
 const tr = (s) => (window.DT_I18N ? DT_I18N.t(s) : s);
@@ -43,12 +43,15 @@ const appended = (b, l) => {
 const perKey = (b, l, s, f) => { const o = {}; keys(l, s).forEach((k) => { const v = f(b && b[k], l && l[k], s && s[k], k); if (v !== undefined) o[k] = v; }); return o; };
 const changedWins = (b, l, s) => (eq(l, b) ? s : l);
 const higher = (l, s, f) => (l == null ? s : s == null ? l : f(l) >= f(s) ? l : s);
+/* a list of question texts: keep what either device added, drop what either removed */
+const mergeList = (b, l, s) => { b = b || []; l = l || []; const add = l.filter((q) => !b.includes(q)), del = b.filter((q) => !l.includes(q)); return (s || []).filter((q) => !del.includes(q)).concat(add.filter((q) => !(s || []).includes(q))); };
 const MERGE = {
   'dt-days': (b, l, s) => perKey(b, l, s, (bv, lv, sv) => (lv === undefined && sv === undefined ? undefined : num(sv) + Math.max(0, num(lv) - num(bv)))),
   'dt-stats': (b, l, s) => perKey(b, l, s, (bv, lv, sv) => { bv = bv || [0, 0]; lv = lv || [0, 0]; sv = sv || [0, 0]; return [0, 1].map((i) => num(sv[i]) + Math.max(0, num(lv[i]) - num(bv[i]))); }),
   'dt-lessons': (b, l, s) => perKey(b, l, s, (bv, lv, sv) => higher(lv, sv, (x) => num(x.best))),
   'dt-recent': (b, l, s) => perKey(b, l, s, (bv, lv, sv) => (eq(lv, bv) ? sv : eq(sv, bv) ? lv : ((sv || '') + appended([...(bv || '')], [...(lv || '')]).join('')).slice(-30))),
-  'dt-mistakes': (b, l, s) => { b = b || []; l = l || []; const add = l.filter((q) => !b.includes(q)), del = b.filter((q) => !l.includes(q)); return (s || []).filter((q) => !del.includes(q)).concat(add.filter((q) => !(s || []).includes(q))); },
+  'dt-mistakes': mergeList,
+  'dt-saved': mergeList,
   'dt-srs': (b, l, s) => perKey(b, l, s, changedWins),
   'dt-mock-best': (b, l, s) => higher(l, s, (x) => num(x.score)),
   'dt-signs-best': (b, l, s) => higher(l, s, (x) => num(x.score)),
@@ -59,6 +62,7 @@ const MERGE = {
 };
 function merge3(base, local, server) {
   const out = {};
+  Object.keys(server || {}).forEach((k) => { if (!SYNC.includes(k)) out[k] = server[k]; }); // saved by a newer version of the app: pass it through untouched
   SYNC.forEach((k) => {
     const b = base[k], l = local[k], s = server[k];
     let v;

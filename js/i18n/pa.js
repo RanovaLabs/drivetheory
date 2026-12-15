@@ -1,4 +1,4 @@
-/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4762 of 5289 translated. */
+/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4792 of 5319 translated. */
 window.I18N_DATA = {
 "name": "ਪੰਜਾਬੀ (Punjabi)",
 "dir": "ltr",
@@ -730,6 +730,22 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "ਅਗਲਾ: {t0}"
+],
+[
+"{0} minutes (standard)",
+"{0} ਮਿੰਟ (ਆਮ)"
+],
+[
+"{0} minutes ({1}% extra)",
+"{0} ਮਿੰਟ ({1}% ਵਾਧੂ)"
+],
+[
+"{0} minutes (double time)",
+"{0} ਮਿੰਟ (ਦੁੱਗਣਾ ਸਮਾਂ)"
+],
+[
+"You have saved <b>{0}</b>. They stay here until you tap the star again. <a href=\"search.html\">See the list</a>",
+"ਤੁਸੀਂ <b>{0}</b> ਸਵਾਲ ਸੰਭਾਲੇ ਹਨ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਤਾਰੇ ਨੂੰ ਦੁਬਾਰਾ ਨਹੀਂ ਦਬਾਉਂਦੇ, ਉਹ ਇੱਥੇ ਰਹਿੰਦੇ ਹਨ। <a href=\"search.html\">ਸੂਚੀ ਵੇਖੋ</a>"
 ]
 ],
 "strings": {
@@ -5312,6 +5328,32 @@ window.I18N_DATA = {
 "Settings are saved on this device. Sign in below to keep them on every device.": "ਸੈਟਿੰਗਾਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੰਭਾਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਇਹਨਾਂ ਨੂੰ ਹਰ ਡਿਵਾਈਸ 'ਤੇ ਰੱਖਣ ਲਈ ਹੇਠਾਂ ਸਾਈਨ ਇਨ ਕਰੋ।",
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "ਜੇ ਤੁਸੀਂ Apple ਨਾਲ ਸਾਈਨ ਇਨ ਕਰਦੇ ਹੋ, ਤਾਂ Apple ਸਾਡੇ ਸਰਵਰ ਨੂੰ ਤੁਹਾਡੇ ਸਾਈਨ ਇਨ ਲਈ ਇੱਕ ਟੋਕਨ ਵੀ ਦਿੰਦਾ ਹੈ। ਅਸੀਂ ਇਸਨੂੰ ਸਿਰਫ਼ ਇਸ ਲਈ ਰੱਖਦੇ ਹਾਂ ਤਾਂ ਜੋ \"ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ\" ਉਸੇ ਸਮੇਂ Apple ਨੂੰ ਤੁਹਾਡੇ ਲਈ Drive Theory 3D ਦਾ Sign in with Apple ਖ਼ਤਮ ਕਰਨ ਲਈ ਕਹਿ ਸਕੇ।",
 "✘ Not quite.": "✘ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਹੀ ਨਹੀਂ।",
-"Sign": "ਚਿੰਨ੍ਹ"
+"Sign": "ਚਿੰਨ੍ਹ",
+"Search": "ਖੋਜੋ",
+"Search lessons, signs and questions": "ਪਾਠ, ਚਿੰਨ੍ਹ ਅਤੇ ਸਵਾਲ ਖੋਜੋ",
+"Lessons, signs, questions": "ਪਾਠ, ਚਿੰਨ੍ਹ, ਸਵਾਲ",
+"Find a lesson, a road sign or a question. Type a word, such as “box junction”, or a Highway Code rule, such as “rule 126”.": "ਕੋਈ ਪਾਠ, ਸੜਕ ਦਾ ਚਿੰਨ੍ਹ ਜਾਂ ਸਵਾਲ ਲੱਭੋ। ਅੰਗਰੇਜ਼ੀ ਜਾਂ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਕੋਈ ਸ਼ਬਦ ਲਿਖੋ, ਜਿਵੇਂ “box junction”, ਜਾਂ Highway Code ਦਾ ਕੋਈ ਨਿਯਮ, ਜਿਵੇਂ “rule 126”।",
+"Time allowed": "ਦਿੱਤਾ ਗਿਆ ਸਮਾਂ",
+"Who gets extra time?": "ਵਾਧੂ ਸਮਾਂ ਕਿਸ ਨੂੰ ਮਿਲਦਾ ਹੈ?",
+"If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.": "ਜੇ ਤੁਹਾਨੂੰ ਪੜ੍ਹਨ ਵਿੱਚ ਮੁਸ਼ਕਲ, ਕੋਈ ਅਪੰਗਤਾ ਜਾਂ ਸਿਹਤ ਸਮੱਸਿਆ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਅਸਲ ਟੈਸਟ ਵਿੱਚ ਵਧੇਰੇ ਸਮਾਂ ਮੰਗ ਸਕਦੇ ਹੋ। ਬੁਕਿੰਗ ਕਰਦੇ ਸਮੇਂ ਇਹ ਦੱਸੋ; ਤੁਹਾਨੂੰ ਸਬੂਤ ਭੇਜਣਾ ਪਵੇਗਾ। ਉਸੇ ਸਮੇਂ ਨਾਲ ਅਭਿਆਸ ਕਰਨ ਲਈ ਇੱਥੇ ਉਹੀ ਸਮਾਂ ਚੁਣੋ।",
+"Saved questions": "ਸੰਭਾਲੇ ਸਵਾਲ",
+"Tap the ☆ on any question to save it, then practise just those here. Nothing saved yet.": "ਕਿਸੇ ਵੀ ਸਵਾਲ ਨੂੰ ਸੰਭਾਲਣ ਲਈ ਉਸ ਦੇ ☆ ਨੂੰ ਦਬਾਓ, ਫਿਰ ਇੱਥੇ ਸਿਰਫ਼ ਉਹਨਾਂ ਦਾ ਅਭਿਆਸ ਕਰੋ। ਅਜੇ ਕੁਝ ਨਹੀਂ ਸੰਭਾਲਿਆ।",
+"Practise saved questions": "ਸੰਭਾਲੇ ਸਵਾਲਾਂ ਦਾ ਅਭਿਆਸ ਕਰੋ",
+"Find a question": "ਸਵਾਲ ਲੱਭੋ",
+"Search every question, road sign and lesson by word or by Highway Code rule number.": "ਹਰ ਸਵਾਲ, ਸੜਕ ਦੇ ਚਿੰਨ੍ਹ ਅਤੇ ਪਾਠ ਨੂੰ ਸ਼ਬਦ ਜਾਂ Highway Code ਦੇ ਨਿਯਮ ਨੰਬਰ ਨਾਲ ਖੋਜੋ।",
+"Saved questions round complete.": "ਸੰਭਾਲੇ ਸਵਾਲਾਂ ਦਾ ਗੇੜ ਪੂਰਾ ਹੋਇਆ।",
+"Practise saved questions again": "ਸੰਭਾਲੇ ਸਵਾਲਾਂ ਦਾ ਦੁਬਾਰਾ ਅਭਿਆਸ ਕਰੋ",
+"Save this question": "ਇਹ ਸਵਾਲ ਸੰਭਾਲੋ",
+"Saved: tap to remove": "ਸੰਭਾਲਿਆ ਹੋਇਆ: ਹਟਾਉਣ ਲਈ ਦਬਾਓ",
+"Show the answer": "ਜਵਾਬ ਵਿਖਾਓ",
+"Your saved questions": "ਤੁਹਾਡੇ ਸੰਭਾਲੇ ਸਵਾਲ",
+"Tap the ☆ on any question to save it. Your saved questions are listed here.": "ਕਿਸੇ ਵੀ ਸਵਾਲ ਨੂੰ ਸੰਭਾਲਣ ਲਈ ਉਸ ਦੇ ☆ ਨੂੰ ਦਬਾਓ। ਤੁਹਾਡੇ ਸੰਭਾਲੇ ਸਵਾਲਾਂ ਦੀ ਸੂਚੀ ਇੱਥੇ ਹੁੰਦੀ ਹੈ।",
+"Nothing found. Try fewer words or a different word.": "ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ। ਘੱਟ ਸ਼ਬਦ ਜਾਂ ਕੋਈ ਹੋਰ ਸ਼ਬਦ ਵਰਤ ਕੇ ਵੇਖੋ।",
+"Nothing has all of those words, so these have most of them.": "ਕਿਸੇ ਵਿੱਚ ਵੀ ਉਹ ਸਾਰੇ ਸ਼ਬਦ ਨਹੀਂ ਹਨ, ਇਸ ਲਈ ਇਹਨਾਂ ਵਿੱਚ ਉਹਨਾਂ ਵਿੱਚੋਂ ਜ਼ਿਆਦਾਤਰ ਹਨ।",
+"Road signs": "ਸੜਕ ਦੇ ਚਿੰਨ੍ਹ",
+"Questions": "ਸਵਾਲ",
+"Show more questions": "ਹੋਰ ਸਵਾਲ ਵਿਖਾਓ",
+"Starred by you": "ਤੁਹਾਡੇ ਵੱਲੋਂ ਤਾਰਾ ਲਾਏ ਹੋਏ",
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "ਤੁਹਾਡੇ ਕੁਇਜ਼ ਅਤੇ ਟੈਸਟ ਦੇ ਅੰਕ, ਜਿਹੜੇ ਸਵਾਲ ਤੁਸੀਂ ਗ਼ਲਤ ਕੀਤੇ, ਜਿਹੜੇ ਸਵਾਲ ਤੁਸੀਂ ਸੰਭਾਲੇ, ਤੁਹਾਡੀ ਦੁਹਰਾਈ ਦੀ ਸਮਾਂ-ਸੂਚੀ, ਲਗਾਤਾਰ ਦਿਨ, ਰੋਜ਼ਾਨਾ ਟੀਚਾ, ਟੈਸਟ ਦੀ ਤਾਰੀਖ਼, ਥੀਮ ਅਤੇ ਯਾਦ-ਦਹਾਨੀ ਦਾ ਸਮਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਐਪ ਦੀ ਆਪਣੀ ਸਟੋਰੇਜ ਵਿੱਚ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਸਾਈਨ ਇਨ ਨਹੀਂ ਕਰਦੇ, ਇਹ ਕਦੇ ਕਿਤੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ। ਮੁੱਖ ਪੰਨੇ 'ਤੇ \"ਮੇਰੀ ਤਰੱਕੀ ਮਿਟਾਓ\" ਇਹਨਾਂ ਨੂੰ ਮਿਟਾ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਐਪ ਹਟਾਉਣਾ ਵੀ।"
 }
 };

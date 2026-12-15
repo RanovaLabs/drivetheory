@@ -34,6 +34,7 @@ const L = 'ABCDEFGH';
 function questionText(q) {
   const t = txt(q.querySelector('.qt')).replace(/^\d+\.\s*/, ''), labels = [...q.querySelectorAll('label')];
   const review = labels.some(l => /^(Your|Correct) answer/.test(txt(l)));
+  const ans = q.querySelector('details.ans'); if (ans) return end(t) + (ans.open ? ' ' + end(txt(ans.querySelector('label'))) + ' ' + txt(ans.querySelector('.explain')) : ''); // search: the answer only once it is shown
   let s = end(t) + ' ' + labels.map((l, i) => (review ? '' : L[i] + ': ') + end(txt(l))).join(' ');
   const right = labels.findIndex(l => l.classList.contains('right'));
   if (right >= 0 && !review) s += ` The answer is ${L[right]}.`;

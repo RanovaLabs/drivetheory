@@ -48,6 +48,10 @@ const P = window.PROG = {
   stats: () => get('dt-stats', {}),
   mistakes: () => get('dt-mistakes', []),
   srs: () => get('dt-srs', {}),
+  /* questions the learner starred (by text), newest last */
+  saved: () => get('dt-saved', []),
+  isSaved: (q) => get('dt-saved', []).includes(q),
+  toggleSaved(q) { const s = get('dt-saved', []), i = s.indexOf(q); if (i < 0) s.push(q); else s.splice(i, 1); set('dt-saved', s); return i < 0; },
   /* question texts due for review now, most overdue first */
   dueList() { const s = get('dt-srs', {}), now = Date.now(); return Object.keys(s).filter(k => s[k].due <= now).sort((a, b) => s[a].due - s[b].due); },
 
@@ -157,7 +161,7 @@ const P = window.PROG = {
     return out.join('\n');
   },
 
-  reset() { ['dt-lessons', 'dt-stats', 'dt-mistakes', 'dt-srs', 'dt-recent', 'dt-days', 'dt-mock-best', 'dt-hp-best', 'dt-signs-best', 'dt-hp-scores', 'dt-badges'].forEach(k => localStorage.removeItem(k)); },
+  reset() { ['dt-lessons', 'dt-stats', 'dt-mistakes', 'dt-srs', 'dt-recent', 'dt-days', 'dt-mock-best', 'dt-hp-best', 'dt-signs-best', 'dt-hp-scores', 'dt-badges', 'dt-saved'].forEach(k => localStorage.removeItem(k)); },
 };
 /* tell the learner about a new badge with a small toast */
 let timer = 0;

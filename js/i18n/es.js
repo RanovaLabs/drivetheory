@@ -1,4 +1,4 @@
-/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4762 of 5289 translated. */
+/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4792 of 5319 translated. */
 window.I18N_DATA = {
 "name": "Español (Spanish)",
 "dir": "ltr",
@@ -730,6 +730,22 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "Siguiente: {t0}"
+],
+[
+"{0} minutes (standard)",
+"{0} minutos (estándar)"
+],
+[
+"{0} minutes ({1}% extra)",
+"{0} minutos ({1}% más)"
+],
+[
+"{0} minutes (double time)",
+"{0} minutos (el doble de tiempo)"
+],
+[
+"You have saved <b>{0}</b>. They stay here until you tap the star again. <a href=\"search.html\">See the list</a>",
+"Preguntas guardadas: <b>{0}</b>. Permanecen aquí hasta que vuelva a tocar la estrella. <a href=\"search.html\">Ver la lista</a>"
 ]
 ],
 "strings": {
@@ -5312,6 +5328,32 @@ window.I18N_DATA = {
 "Settings are saved on this device. Sign in below to keep them on every device.": "Los ajustes se guardan en este dispositivo. Inicie sesión abajo para conservarlos en todos sus dispositivos.",
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "Si inicia sesión con Apple, Apple también da a nuestro servidor un token de su inicio de sesión. Lo guardamos solo para que «Eliminar mi cuenta» pueda pedir a Apple que ponga fin a la vez al inicio de sesión con Apple de Drive Theory 3D.",
 "✘ Not quite.": "✘ No exactamente.",
-"Sign": "Señal"
+"Sign": "Señal",
+"Search": "Buscar",
+"Search lessons, signs and questions": "Buscar lecciones, señales y preguntas",
+"Lessons, signs, questions": "Lecciones, señales, preguntas",
+"Find a lesson, a road sign or a question. Type a word, such as “box junction”, or a Highway Code rule, such as “rule 126”.": "Encuentre una lección, una señal de tráfico o una pregunta. Escriba una palabra en inglés o en su idioma, por ejemplo «box junction», o una norma del Highway Code, por ejemplo «rule 126».",
+"Time allowed": "Tiempo disponible",
+"Who gets extra time?": "¿Quién recibe tiempo adicional?",
+"If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.": "Si tiene dificultades de lectura, una discapacidad o un problema de salud, puede pedir más tiempo en el examen real. Indíquelo al reservar; tendrá que enviar un justificante. Elija aquí el mismo tiempo para practicar con él.",
+"Saved questions": "Preguntas guardadas",
+"Tap the ☆ on any question to save it, then practise just those here. Nothing saved yet.": "Toque la ☆ de cualquier pregunta para guardarla y luego practique aquí solo esas. Todavía no ha guardado nada.",
+"Practise saved questions": "Practicar las preguntas guardadas",
+"Find a question": "Buscar una pregunta",
+"Search every question, road sign and lesson by word or by Highway Code rule number.": "Busque en todas las preguntas, señales de tráfico y lecciones por palabra o por número de norma del Highway Code.",
+"Saved questions round complete.": "Ronda de preguntas guardadas completada.",
+"Practise saved questions again": "Practicar otra vez las preguntas guardadas",
+"Save this question": "Guardar esta pregunta",
+"Saved: tap to remove": "Guardada: toque para quitarla",
+"Show the answer": "Mostrar la respuesta",
+"Your saved questions": "Sus preguntas guardadas",
+"Tap the ☆ on any question to save it. Your saved questions are listed here.": "Toque la ☆ de cualquier pregunta para guardarla. Sus preguntas guardadas aparecen aquí.",
+"Nothing found. Try fewer words or a different word.": "No se ha encontrado nada. Pruebe con menos palabras o con otra palabra.",
+"Nothing has all of those words, so these have most of them.": "Nada contiene todas esas palabras, así que estos resultados contienen la mayoría.",
+"Road signs": "Señales de tráfico",
+"Questions": "Preguntas",
+"Show more questions": "Mostrar más preguntas",
+"Starred by you": "Marcadas por usted con estrella",
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Sus puntuaciones de cuestionarios y exámenes, las preguntas que falló, las preguntas que guardó, su calendario de repaso, la racha, el objetivo diario, la fecha del examen, el tema y la hora del recordatorio se guardan en el almacenamiento propio de la aplicación en su teléfono o en su navegador. Salvo que inicie sesión, nunca se envían a ningún sitio. «Borrar mi progreso» en la página de inicio los elimina, y también se eliminan al desinstalar la aplicación."
 }
 };

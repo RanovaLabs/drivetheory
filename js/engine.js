@@ -911,7 +911,7 @@ DT.quiz = function (mount, qs) {
   root.innerHTML = '<h2 style="margin-top:0">Check your understanding</h2>';
   let score = 0, done = 0; const sc = el('div', 'score');
   qs.forEach((q, qi) => {
-    const d = el('div', 'q'); d.append(el('div', 'qt', (qi + 1) + '. ' + q.q));
+    const d = el('div', 'q'); d.dataset.q = q.q; d.append(el('div', 'qt', (qi + 1) + '. ' + q.q));
     q.options.forEach((o, oi) => {
       const lab = el('label'); const inp = el('input'); inp.type = 'radio'; inp.name = 'q' + qi; lab.append(inp, document.createTextNode(o));
       inp.onchange = () => {

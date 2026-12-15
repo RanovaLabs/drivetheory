@@ -355,3 +355,17 @@ html.app .topbar nav a.rl-home{display:none}
 #acctGslot iframe{color-scheme:light}
 /* match Google's large pill (40px high, 260px wide) on the website */
 #acctGslot ~ .acct-a{height:40px;border-radius:20px;width:260px;min-width:0}
+/* search box, saved-question star, extra time */
+.find{display:flex;gap:10px;margin:14px 0 18px}
+.find input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.q[data-q]{position:relative}
+.q[data-q] .qt{padding-inline-end:44px}
+.quiz .q .star,html.dark .quiz .q .star{position:absolute;inset-inline-end:0;top:4px;width:40px;height:40px;padding:0;border:0;background:none;color:var(--muted2);font-size:1.5rem;line-height:40px;cursor:pointer}
+.mock-q.q>.star,html.dark .mock-q.q>.star{position:absolute;inset-inline-end:10px;top:10px;width:40px;height:40px;padding:0;border:0;background:none;color:var(--muted2);font-size:1.5rem;line-height:40px;cursor:pointer}
+.quiz .q .star.on,html.dark .quiz .q .star.on,.mock-q.q>.star.on,html.dark .mock-q.q>.star.on{color:var(--amber)}
+.ans summary,.xnote summary{cursor:pointer;color:var(--brand2);font-weight:600;font-size:.93rem;padding:4px 0}
+.ans label{cursor:default}
+.xtime{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:.93rem}
+.xtime select{font:inherit;font-weight:400;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.xnote{margin:6px 0 14px;font-size:.93rem}
+.xnote p{margin:4px 0 0;color:var(--ink2)}
