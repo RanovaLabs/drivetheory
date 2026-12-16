@@ -241,7 +241,7 @@ function mountChip() {
   const bar = document.querySelector('.topbar .wrap'); if (!bar || !url()) return;
   chip = document.createElement('a'); chip.href = (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'index.html#account';
   if (document.getElementById('account')) chip.setAttribute('href', '#account');
-  bar.append(chip); renderChip();
+  (bar.querySelector('.tb-tools') || bar).append(chip); renderChip();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountChip); else mountChip();
 
@@ -255,8 +255,6 @@ function render() {
   renderChip();
   if (!box) return;
   box.innerHTML = card();
-  const saved = document.getElementById('setSaved'); // the line under Settings
-  if (saved) saved.textContent = acct() ? 'Settings are saved on this device and in your account.' : 'Settings are saved on this device only.';
   const pn = document.getElementById('progNote'); // the line under Your progress
   if (pn) pn.textContent = acct() ? 'Lesson quizzes, practice rounds and mock tests all count.' : 'Saved on this device only. Lesson quizzes, practice rounds and mock tests all count.';
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = (ev) => { ev.preventDefault(); f(); }; };
@@ -272,6 +270,7 @@ function render() {
 
 window.DT_ACCOUNT = {
   enabled: () => !!url(),
+  signedIn: () => !!acct(),
   mount(before) {
     if (!url()) return;
     const h = document.createElement('h3'); h.textContent = 'Your account'; h.id = 'account';
@@ -285,6 +284,6 @@ window.DT_ACCOUNT = {
 /* on every page: pull other devices' changes now and then (at most every 30 seconds), push ours */
 if (acct() && url()) {
   const a = acct(), pull = !a.last || Date.now() - a.last > 30000;
-  window.addEventListener('load', () => sync({ pull }).then((ch) => { if (ch && document.getElementById('settings') && !sessionStorage.getItem('dt-sync-reloaded')) { sessionStorage.setItem('dt-sync-reloaded', '1'); location.reload(); } else sessionStorage.removeItem('dt-sync-reloaded'); }));
+  window.addEventListener('load', () => sync({ pull }).then((ch) => { if (ch && document.getElementById('prog') && !sessionStorage.getItem('dt-sync-reloaded')) { sessionStorage.setItem('dt-sync-reloaded', '1'); location.reload(); } else sessionStorage.removeItem('dt-sync-reloaded'); }));
 }
 })();

@@ -1,4 +1,4 @@
-/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4794 of 5321 translated. */
+/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4796 of 5323 translated. */
 window.I18N_DATA = {
 "name": "Español (Spanish)",
 "dir": "ltr",
@@ -5356,6 +5356,8 @@ window.I18N_DATA = {
 "Starred by you": "Marcadas por usted con estrella",
 "Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Sus puntuaciones de cuestionarios y exámenes, las preguntas que falló, las preguntas que guardó, su calendario de repaso, la racha, el objetivo diario, la fecha del examen, el tema y la hora del recordatorio se guardan en el almacenamiento propio de la aplicación en su teléfono o en su navegador. Salvo que inicie sesión, nunca se envían a ningún sitio. «Borrar mi progreso» en la página de inicio los elimina, y también se eliminan al desinstalar la aplicación.",
 "Sign in": "Iniciar sesión",
-"Lesson quizzes, practice rounds and mock tests all count.": "Cuentan los cuestionarios de las lecciones, las rondas de práctica y los exámenes de prueba."
+"Lesson quizzes, practice rounds and mock tests all count.": "Cuentan los cuestionarios de las lecciones, las rondas de práctica y los exámenes de prueba.",
+"Set your test date to see a countdown.": "Indique la fecha de su examen para ver una cuenta atrás.",
+"This reloads the page and you will lose the test you are doing. Change it now?": "Esto vuelve a cargar la página y perderá el examen que está haciendo. ¿Cambiarlo ahora?"
 }
 };

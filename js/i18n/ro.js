@@ -1,4 +1,4 @@
-/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4794 of 5321 translated. */
+/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4796 of 5323 translated. */
 window.I18N_DATA = {
 "name": "Română (Romanian)",
 "dir": "ltr",
@@ -5356,6 +5356,8 @@ window.I18N_DATA = {
 "Starred by you": "Marcate de tine cu stea",
 "Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Scorurile la chestionare și teste, întrebările greșite, întrebările salvate, programul de recapitulare, seria, obiectivul zilnic, data examenului, tema și ora mementoului sunt salvate în spațiul de stocare propriu al aplicației, pe telefon sau în browser. Dacă nu te conectezi, nu sunt trimise nicăieri. „Șterge progresul” de pe pagina principală le șterge, la fel și dezinstalarea aplicației.",
 "Sign in": "Conectează-te",
-"Lesson quizzes, practice rounds and mock tests all count.": "Contează chestionarele de lecție, rundele de exerciții și testele de probă."
+"Lesson quizzes, practice rounds and mock tests all count.": "Contează chestionarele de lecție, rundele de exerciții și testele de probă.",
+"Set your test date to see a countdown.": "Setează data examenului ca să vezi numărătoarea inversă.",
+"This reloads the page and you will lose the test you are doing. Change it now?": "Pagina se va reîncărca și vei pierde testul pe care îl faci acum. Schimbi acum?"
 }
 };

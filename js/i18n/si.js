@@ -1,4 +1,4 @@
-/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4221 of 5321 translated. */
+/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4223 of 5323 translated. */
 window.I18N_DATA = {
 "name": "සිංහල (Sinhala)",
 "dir": "ltr",
@@ -4783,6 +4783,8 @@ window.I18N_DATA = {
 "Breakdowns & incidents": "බිඳවැටීම් සහ අනතුරු",
 "Stopping distances & the 2-second rule": "නැවතුම් දුර සහ තත්පර 2 රීතිය",
 "Sign in": "පුරනය වන්න",
-"Lesson quizzes, practice rounds and mock tests all count.": "පාඩම් ප්‍රශ්නාවලි, පුහුණු වට සහ ආදර්ශ පරීක්ෂණ සියල්ල ගණන් ගනී."
+"Lesson quizzes, practice rounds and mock tests all count.": "පාඩම් ප්‍රශ්නාවලි, පුහුණු වට සහ ආදර්ශ පරීක්ෂණ සියල්ල ගණන් ගනී.",
+"Set your test date to see a countdown.": "ඉතිරි දින ගණන බැලීමට ඔබේ පරීක්ෂණ දිනය සකසන්න.",
+"This reloads the page and you will lose the test you are doing. Change it now?": "මෙයින් පිටුව නැවත පූරණය වන අතර ඔබ දැන් කරන පරීක්ෂණය අහිමි වේ. දැන් වෙනස් කරන්නද?"
 }
 };

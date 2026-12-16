@@ -1,6 +1,6 @@
 /* Read-aloud: a 🔊 button on every question (lesson quizzes, mock test, signs quiz) and on each lesson's
  * "short version". Uses the browser's speech (web, iOS app) or the native text-to-speech plugin (Android app,
- * where the WebView has no speech). Turn the buttons off in Settings on the home page. */
+ * where the WebView has no speech). Turn the buttons off in Settings (top bar). */
 (function () {
 'use strict';
 let S = {}; try { S = JSON.parse(localStorage.getItem('dt-settings')) || {}; } catch (e) { /* defaults */ }

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Drive Theory 3D — UK driving theory with 3D animations</title>
-<link rel="stylesheet" href="css/style.css?v=41">
+<link rel="stylesheet" href="css/style.css?v=42">
 <link rel="stylesheet" href="assets/ranova-frame.css?v=20261214">
-<script src="js/app.js?v=41"></script>
+<script src="js/app.js?v=42"></script>
 </head>
 <body>
 <header class="topbar"><div class="wrap">
@@ -121,7 +121,7 @@ for (const L of LESSONS) {
   const when = dt === null ? '' : dt > 1 ? dt + ' days to your test' : dt === 1 ? 'Your test is tomorrow' : dt === 0 ? 'Your test is today: good luck!' : '';
   const label = due ? 'questions due for review' : 'due for review: today’s session uses new questions';
   document.getElementById('today').innerHTML = `<section class="today" aria-label="Today">
-    <div class="t-main"><div><h2>Today</h2><span class="section-note">${when || 'Set your test date below to see a countdown.'}</span></div>
+    <div class="t-main"><div><h2>Today</h2><span class="section-note">${when || '<button class="link" type="button" data-settings="setDate">Set your test date to see a countdown.</button>'}</span></div>
       <a class="btn" href="lessons/mock.html?mode=daily">${n ? 'Carry on today’s session' : 'Start today’s session'}</a></div>
     <div class="t-stat"><div class="big">${n} / ${goal}</div><small>${n >= goal ? 'goal done today: extra practice still counts' : 'questions today'}</small><div class="goalbar"><i style="width:${pct}%"></i></div></div>
     <div class="t-stat"><div class="big">${streak} ${streak === 1 ? 'day' : 'days'}</div><small>streak (days with your goal met)</small></div>
@@ -152,26 +152,7 @@ ${predHtml()}
   const bw = document.createElement('div'); bw.className = 'badges'; bw.id = 'badges';
   bw.innerHTML = `<h3>Badges <small>${nb} of ${B.length}</small></h3><ul>${B.map(b => `<li class="${b.got ? 'got' : ''}" title="${b.how}"><span class="bi">${b.icon}</span><b>${b.name}</b><small>${b.got ? 'Earned' : b.how}</small></li>`).join('')}</ul>`;
   prog.after(bw);
-  const st = document.createElement('div'); st.className = 'settings'; st.id = 'settings';
-  const isApp = document.documentElement.classList.contains('app');
-  st.innerHTML = `<label>Test date<input type="date" id="setDate" value="${S.testDate}"></label>
-    <label>Daily goal<select id="setGoal">${[10, 20, 30, 50].map(g => `<option value="${g}" ${g === goal ? 'selected' : ''}>${g} questions a day</option>`).join('')}</select></label>
-    <label>Read-aloud buttons<select id="setSpeak">${[['on', 'On (🔊 on every question)'], ['off', 'Off']].map(([v, t]) => `<option value="${v}" ${v === (S.speak || 'on') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label>Reading speed<select id="setRate">${[['0.8', 'Slower'], ['1', 'Normal'], ['1.2', 'Faster']].map(([v, t]) => `<option value="${v}" ${v === String(S.speakRate || 1) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label>Easier reading<select id="setEasy">${[['', 'Off'], ['on', 'On: bigger text, more spacing'], ['font', 'On, with a clearer font']].map(([v, t]) => `<option value="${v}" ${v === (S.easyRead || '') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label>Language<select id="setLang" data-noi18n>${[['', 'English'], ['cy', 'Cymraeg (Welsh)'], ['pl', 'Polski (Polish)'], ['ro', 'Română (Romanian)'], ['pa', 'ਪੰਜਾਬੀ (Punjabi)'], ['ur', 'اردو (Urdu)'], ['pt', 'Português (Portuguese)'], ['es', 'Español (Spanish)'], ['ar', 'العربية (Arabic)'], ['bn', 'বাংলা (Bengali)'], ['si', 'සිංහල (Sinhala)']].map(([v, t]) => `<option value="${v}" ${v === (S.lang || '') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    ${S.lang ? `<label>Show English too<select id="setBoth">${[['on', 'Yes: English with the translation under it'], ['off', 'No: translation only']].map(([v, t]) => `<option value="${v}" ${v === (S.langBoth === false ? 'off' : 'on') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
-    <p class="note">The theory test in England, Scotland and Wales is in English or Welsh only (with a British Sign Language video if you need it). Translations help you learn; keep English on so the test wording is familiar.</p>
-    <label>Theme<select id="setTheme">${[['auto', 'Match my device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => `<option value="${v}" ${v === S.theme ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    ${isApp ? `<label>Daily reminder<select id="setRemind"><option value="">Off</option>${['07:30', '08:00', '12:30', '17:00', '18:00', '19:00', '20:00', '21:00'].map(t => `<option ${t === S.remind ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
-    <p class="note" id="setSaved">Settings are saved on this device only.</p>`;
-  (document.getElementById('badges') || prog).after(st);
-  const h = document.createElement('h3'); h.textContent = 'Settings'; st.before(h);
   if (window.DT_ACCOUNT) DT_ACCOUNT.mount(rw);
-  const on = (id, k, f) => { const e = document.getElementById(id); if (e) e.onchange = () => { PROG.setSetting(k, f ? f(e.value) : e.value); if (k === 'theme' || k === 'easyRead') DT_THEME.apply(); else if (k === 'remind' && window.DT_REMIND) DT_REMIND.schedule(); else location.reload(); }; };
-  const rl = (id, f) => { const e = document.getElementById(id); if (e) e.onchange = () => { f(e.value); location.reload(); }; };
-  rl('setLang', (v) => PROG.setSetting('lang', v)); rl('setBoth', (v) => PROG.setSetting('langBoth', v !== 'off'));
-  on('setSpeak', 'speak'); on('setRate', 'speakRate'); on('setDate', 'testDate'); on('setGoal', 'goal', Number); on('setTheme', 'theme'); on('setEasy', 'easyRead'); on('setRemind', 'remind');
 })();
 const ag = document.getElementById('areaGrid');
 AREAS.forEach((name, i) => {

@@ -1,4 +1,4 @@
-/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4794 of 5321 translated. */
+/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4796 of 5323 translated. */
 window.I18N_DATA = {
 "name": "اردو (Urdu)",
 "dir": "rtl",
@@ -5356,6 +5356,8 @@ window.I18N_DATA = {
 "Starred by you": "آپ کے ستارہ لگائے ہوئے",
 "Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "آپ کے کوئز اور ٹیسٹ اسکور، غلط جواب والے سوالات، آپ کے محفوظ کردہ سوالات، دہرائی کا شیڈول، اسٹریک، روزانہ ہدف، ٹیسٹ کی تاریخ، تھیم اور یاد دہانی کا وقت آپ کے فون پر ایپ کے اپنے اسٹوریج یا آپ کے براؤزر میں محفوظ ہوتے ہیں۔ جب تک آپ سائن ان نہ کریں، یہ کہیں نہیں بھیجے جاتے۔ ہوم پیج پر \"میری پیش رفت مٹائیں\" انہیں حذف کر دیتا ہے، اور ایپ ان انسٹال کرنا بھی۔",
 "Sign in": "سائن ان",
-"Lesson quizzes, practice rounds and mock tests all count.": "سبق کے کوئز، مشقی راؤنڈ اور موک ٹیسٹ سب گنے جاتے ہیں۔"
+"Lesson quizzes, practice rounds and mock tests all count.": "سبق کے کوئز، مشقی راؤنڈ اور موک ٹیسٹ سب گنے جاتے ہیں۔",
+"Set your test date to see a countdown.": "الٹی گنتی دیکھنے کے لیے اپنے ٹیسٹ کی تاریخ مقرر کریں۔",
+"This reloads the page and you will lose the test you are doing. Change it now?": "اس سے صفحہ دوبارہ لوڈ ہوگا اور جو ٹیسٹ آپ دے رہے ہیں وہ ضائع ہو جائے گا۔ ابھی تبدیل کریں؟"
 }
 };
