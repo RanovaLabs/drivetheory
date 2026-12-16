@@ -4,21 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Roundabouts — Drive Theory 3D</title>
-<link rel="stylesheet" href="../css/style.css?v=43">
-<script src="../js/app.js?v=44"></script>
+<link rel="stylesheet" href="../css/style.css?v=45">
+<link rel="stylesheet" href="../css/view.css?v=1">
+<script src="../js/app.js?v=45"></script>
 </head>
-<body>
+<body class="v2">
 <header class="topbar"><div class="wrap">
   <a class="logo" href="../index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
-  <nav><a href="../index.html#lessons">All lessons</a><a href="search.html">Search</a><a class="rl-home" href="https://ranovalabs.github.io/">Ranova Labs</a></nav>
+  <nav><a href="../index.html#lessons" data-tab="home">Lessons</a><a href="../index.html#practice" data-tab="practice">Practice</a><a href="../index.html#progress" data-tab="progress">Progress</a><a href="search.html" data-tab="search">Search</a><a class="rl-home" href="https://ranovalabs.github.io/">Ranova Labs</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="crumbs"><a href="../index.html">Home</a> › Rules of the road › Roundabouts</div>
-  <section class="lesson-head">
-    <h1>Roundabouts</h1>
+  <div class="crumbs"><a href="../index.html#lessons">← All lessons</a></div>
+  <div class="v-lesson">
+    <div id="player"></div>
+    <div class="v-side">
+      <h1>Roundabouts</h1>
+      <ul class="v-points" id="points"></ul>
+      <button class="go" type="button" id="startQuiz">Quiz</button>
+    </div>
+  </div>
+
+  <details class="v-more"><summary>Read more</summary>
     <p class="lead">On a UK roundabout traffic goes <b>clockwise</b>, and you <b>give way to traffic coming from your right</b> — the traffic already on the roundabout. Which lane you use and when you signal depend on which exit you want.</p>
     <span class="pill">Highway Code rules 184–190</span><span class="pill">Theory test: Rules of the road · Road and traffic signs</span>
-  </section>
 
   <div class="keypoints">
     <h3>The short version</h3>
@@ -30,8 +38,6 @@
       <li><b>Right (more than halfway round):</b> signal right, use the right lane, stay in the right lane until you need to change lanes to leave, then signal left after passing the exit before yours.</li>
     </ul>
   </div>
-
-  <div id="player"></div>
 
   <h2>Reading the roundabout</h2>
   <div class="cols">
@@ -48,25 +54,27 @@
   </div>
   <div class="callout"><b>Mini-roundabouts</b> (a white painted circle) follow the same rules: give way to traffic from the right and go round the painted circle, not over it, unless your vehicle is too big. U-turns at mini-roundabouts are best avoided.</div>
 
-  <div id="quiz"></div>
-
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203" target="_blank" rel="noopener">The Highway Code — Using the road (rules 159 to 203)</a>, rules 184–190 on roundabouts.</li>
     <li><em>The Official DVSA Guide to Driving — the essential skills</em>, section on roundabouts.</li>
     <li><a href="https://www.gov.uk/government/publications/know-your-traffic-signs" target="_blank" rel="noopener">Know Your Traffic Signs</a> — roundabout and give way signs.</li>
   </ul>
-  <div class="nextprev"><a href="../index.html"><small>Back to</small>All lessons</a><a class="next" href="junctions.html"><small>Next lesson</small>Junctions &amp; box junctions</a></div>
+  </details>
+  <div id="quiz"></div>
+  <div class="nextprev"><a href="../index.html#lessons"><small>Back to</small>All lessons</a><a class="next" href="junctions.html"><small>Next lesson</small>Junctions &amp; box junctions</a></div>
 </main>
 <footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
 <script src="../js/vendor/three.min.js?v=149"></script>
 <script src="../js/progress.js?v=108"></script>
-<script src="../js/engine.js?v=108"></script>
+<script src="../js/topics.js?v=109"></script>
+<script src="../js/engine.js?v=109"></script>
 <script src="../js/scenes/roundabouts.js?v=108"></script>
 <script src="../js/quizcore.js?v=108"></script>
+<script src="../js/view.js?v=1"></script>
 <script>
-const P = window.P = new DT.Player('#player'); P.setScenarios(SCENES);
-DT.quiz('#quiz', QUIZ_CORE.roundabouts);
+const P = window.P = new DT.Player('#player');
+VIEW.lesson(P, () => P.setScenarios(SCENES), QUIZ_CORE.roundabouts);
 </script>
 </body>
 </html>

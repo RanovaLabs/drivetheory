@@ -68,7 +68,7 @@ table.data tr.hl td{background:#fff4d6;font-weight:600}
 .scen-sum{padding:8px 14px 0;color:var(--ink2);font-size:.93rem}
 .stagebox{display:grid;grid-template-columns:1fr 290px;gap:0;margin-top:10px}
 @media (max-width:900px){.stagebox{grid-template-columns:1fr}}
-.viewport{position:relative;background:#bfd9ef;aspect-ratio:16/9;min-height:300px;touch-action:none;cursor:grab}
+.viewport{position:relative;-webkit-user-select:none;user-select:none;background:#bfd9ef;aspect-ratio:16/9;min-height:300px;touch-action:none;cursor:grab}
 .viewport canvas{display:block;width:100%;height:100%}
 .hud{position:absolute;left:10px;top:10px;display:flex;gap:8px;pointer-events:none}
 .hud .box{background:rgba(15,22,35,.72);color:#fff;border-radius:10px;padding:6px 10px;font-size:.9rem;font-variant-numeric:tabular-nums}
@@ -94,6 +94,43 @@ table.data tr.hl td{background:#fff4d6;font-weight:600}
 .controls .time{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:.88rem;min-width:84px;text-align:right}
 .controls select{font:inherit;font-size:.88rem;padding:5px;border-radius:8px;border:1px solid var(--line)}
 .hint{font-size:.8rem;color:var(--muted);padding:0 12px 10px}
+
+/* full screen (js/engine.js): the scene fills the screen, with the controls under it */
+.fs-btn{position:absolute;right:10px;top:46px;z-index:6;display:flex;align-items:center;gap:6px;border:0;background:rgba(15,22,35,.62);color:#fff;border-radius:8px;min-height:34px;padding:5px 9px;font:inherit;font-size:.8rem;cursor:pointer}
+.fs-btn .fs-out,.fs .fs-btn .fs-in{display:none}
+.fs .fs-btn .fs-out{display:inline}
+.hp .fs-btn{top:auto;bottom:10px}
+html.fs-on{overflow:hidden}
+.player.fs{background:#000}
+html.fs-on .player.fs{position:fixed;inset:0;z-index:1000;width:auto;height:auto;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.fs .tabs,.fs .opts,.fs .scen-sum,.fs .hint,.fs .steps{display:none!important}
+.fs .stagebox{flex:1;min-height:0;margin:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.fs .viewport{aspect-ratio:auto;min-height:0;height:100%}
+.fs .controls{flex-wrap:nowrap;padding:8px 12px;background:var(--card)}
+.fs .controls input[type=range]{flex:1 1 0;min-width:60px;order:0;touch-action:none}
+.fs .hp-bar{flex:none;background:#212734}
+.fs #hp{overflow:auto;padding:12px;background:var(--bg);overscroll-behavior:contain}
+.fs #hp .hp-result{margin:0}
+.fs #hp .hp-nav{margin:0 0 12px}
+.fs.hp-review #hp{display:flex;flex-direction:column}
+.fs.hp-review #hp>*{flex:none}
+.fs.hp-review #hp .hp-nav{order:-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.fs.hp-review #hp .hp-nav .btn{font-size:.82rem;padding:7px 6px}
+.fs.hp-review #hp .hp-nav .btn:last-child{order:-1;grid-column:1/-1}
+.fs #hp .hp-list{grid-template-columns:1fr}
+.fs.hp-idle .stagebox,.fs.hp-review .stagebox{grid-template-columns:minmax(0,1fr) minmax(250px,32%)}
+.fs.hp-test #hp{display:none}
+@media (orientation:portrait) and (max-width:600px){
+  html.fs-on .player.fs{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg);padding:env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top)}
+}
+@media (max-width:600px),(max-height:500px){
+  .fs-btn{top:44px;min-width:40px;min-height:38px;justify-content:center}
+  .fs-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fs .controls{padding:5px 10px;gap:8px}
+  .fs .hud{top:10px;left:10px}
+  .fs .hp-bar{height:22px;margin:5px 10px}
+  .fs .controls select:last-child{display:none}
+}
 
 /* quiz */
 .quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:18px 0}

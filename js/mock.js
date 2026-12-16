@@ -64,50 +64,24 @@ function dailyPlan() {
   return { qs: d.concat(f), due: due.length, fresh: f.length, size, left, goal };
 }
 function start() {
+  document.body.classList.remove('testing');
   const best = JSON.parse(localStorage.getItem(BEST) || 'null'), have = new Set(bank.map(q => q.q)), nm = PR.mistakes().filter(q => have.has(q)).length, ns = PR.saved().filter(q => have.has(q)).length, xt = +PR.settings().extraTime || 0;
   if (T) clearInterval(T.timer); T = null; showCase(null);
-  root.innerHTML = `
-    ${(() => { const p = dailyPlan(); return `<div class="mock-choice today-card">
-        <h3>Today’s session</h3>
-        <p>${p.left > 0 ? `<b>${p.qs.length} questions</b> towards your daily goal of ${p.goal}` : `Daily goal of ${p.goal} done. 🎉 Here are <b>${p.qs.length} more</b> if you want them`}: ${p.due ? `<b>${Math.min(p.due, p.qs.length)}</b> due for review` : 'nothing due for review'}${p.fresh ? `${p.due ? ' and' : ','} <b>${p.fresh}</b> new from your weakest topics` : ''}. Questions you get wrong come back soon; ones you get right come back after a few days, then weeks.</p>
-        <button class="btn" data-mode="daily" ${p.qs.length ? '' : 'disabled'}>Start today’s session</button>
-      </div>`; })()}
-    <div class="mock-start">
-      <div class="mock-choice">
-        <h3>Full mock test</h3>
-        <p><b>50 questions</b> in <b>57 minutes</b>, including a <b>video case study</b>. You need <b>43</b> to pass. Answers are marked at the end, like the real test. You can flag questions and go back to them.</p>
-        <label class="xtime"><span>Time allowed</span><select id="xtime">${EXTRA.map(x => `<option value="${x}" ${x === xt ? 'selected' : ''}>${minutes(x)} minutes${x ? x === 100 ? ' (double time)' : ` (${x}% extra)` : ' (standard)'}</option>`).join('')}</select></label>
-        <details class="xnote"><summary>Who gets extra time?</summary><p>If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.</p></details>
-        <button class="btn" data-mode="full">Start the mock test</button>
-      </div>
-      <div class="mock-choice">
-        <h3>Quick practice</h3>
-        <p><b>10 questions</b>, no time limit. See the answer and an explanation straight after each one.</p>
-        <button class="btn sec" data-mode="quick">Start practice</button>
-      </div>
-      <div class="mock-choice">
-        <h3>Video case study</h3>
-        <p>Watch a short 3D clip from the driver’s seat, then answer <b>3 questions</b> about it, like the case study in the real test.</p>
-        <button class="btn sec" data-mode="case">Start a case study</button>
-      </div>
-      <div class="mock-choice">
-        <h3>Review my mistakes</h3>
-        <p>${nm ? `<b>${nm} question${nm > 1 ? 's' : ''}</b> you got wrong before, here, in a lesson quiz or a mock test. Answer one right and it leaves the list.` : 'Questions you get wrong in lessons and practice collect here. Nothing to review yet.'}</p>
-        <button class="btn sec" data-mode="review" ${nm ? '' : 'disabled'}>Review ${nm ? Math.min(nm, 20) : ''} question${nm === 1 ? '' : 's'}</button>
-      </div>
-      <div class="mock-choice">
-        <h3>Saved questions</h3>
-        <p>${ns ? `You have saved <b>${ns}</b>. They stay here until you tap the star again. <a href="search.html">See the list</a>` : 'Tap the ☆ on any question to save it, then practise just those here. Nothing saved yet.'}</p>
-        <button class="btn sec" data-mode="saved" ${ns ? '' : 'disabled'}>Practise saved questions</button>
-      </div>
-      <div class="mock-choice">
-        <h3>Find a question</h3>
-        <p>Search every question, road sign and lesson by word or by Highway Code rule number.</p>
-        <a class="btn sec" href="search.html">Search</a>
-      </div>
+  const num = (k) => (k === 1 ? '1 question' : k + ' questions');
+  const row = (mode, icon, title, what, off) => `<button type="button" class="pick" data-mode="${mode}" ${off ? 'disabled' : ''}>${VIEW.icon(icon, 34)}<div><h2>${title}</h2><p>${what.map((w) => `<span>${w}</span>`).join('')}</p></div></button>`;
+  const p = dailyPlan();
+  root.innerHTML = `<div class="picks">
+      ${row('full', 'clock', 'Full mock test', ['50 questions', `<b id="mins">${minutes(xt)} minutes</b>`])}
+      ${row('daily', 'check', 'Today’s session', [num(p.qs.length)], !p.qs.length)}
+      ${row('quick', 'doc', 'Quick practice', ['10 questions'])}
+      ${row('case', 'eye', 'Video case study', ['3 questions'])}
+      ${row('review', 'round', 'Review my mistakes', [num(nm)], !nm)}
+      ${row('saved', 'star', 'Saved questions', [num(ns)], !ns)}
     </div>
-    <p class="section-note">${bank.length} questions in the bank, drawn from all ${new Set(bank.map(q => q.lesson)).size} lessons.${best ? ` Your best mock score so far: <b>${best.score} / 50</b> (${best.date}).` : ''}</p>`;
-  root.querySelector('#xtime').onchange = (e) => PR.setSetting('extraTime', +e.target.value);
+    ${best ? `<p class="v-best"><span>Best mock test</span> <b>${best.score} / 50</b></p>` : ''}
+    <details class="v-more"><summary>Who gets extra time?</summary><p>If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.</p>
+      <label class="xtime"><span>Time allowed</span><select id="xtime">${EXTRA.map(x => `<option value="${x}" ${x === xt ? 'selected' : ''}>${minutes(x)} minutes${x ? x === 100 ? ' (double time)' : ` (${x}% extra)` : ' (standard)'}</option>`).join('')}</select></label></details>`;
+  root.querySelector('#xtime').onchange = (e) => { PR.setSetting('extraTime', +e.target.value); root.querySelector('#mins').textContent = minutes(e.target.value) + ' minutes'; };
   root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => begin(b.dataset.mode));
 }
 function begin(mode) {
@@ -119,6 +93,7 @@ function begin(mode) {
   else if (mode === 'review' || mode === 'saved') { const m = new Set(mode === 'saved' ? PR.saved() : PR.mistakes()), seen = new Set(); qs = shuffle(bank.filter(q => m.has(q.q) && !seen.has(q.q) && seen.add(q.q))).slice(0, 20).map(mix); }
   else qs = pick(bank, 10);
   if (!qs.length) return start();
+  document.body.classList.add('testing');
   const n = qs.length;
   sessionStorage.removeItem(LAST);
   T = { full, mode, qs, ans: new Array(n).fill(-1), flag: new Array(n).fill(false), i: 0, end: full ? Date.now() + minutes(PR.settings().extraTime) * 60 * 1000 : 0, done: false };
@@ -147,7 +122,7 @@ function render() {
     </div>
     ${T.full ? `<div class="mock-grid">${T.qs.map((_, k) => `<button class="${k === T.i ? 'cur ' : ''}${T.ans[k] >= 0 ? 'ans ' : ''}${T.flag[k] ? 'flag' : ''}" data-k="${k}" title="Question ${k + 1}">${k + 1}</button>`).join('')}</div>
       <p class="section-note">Blue: answered · ⚑ orange: flagged · click a number to jump to it. Keys 1–4 choose an answer, ← → move.</p>` : ''}`;
-  root.querySelectorAll('input[name=o]').forEach(inp => inp.onchange = () => { if (!T.full && T.ans[T.i] >= 0) return; T.ans[T.i] = +inp.value; if (!T.full) PR.answer(q, +inp.value === q.answer); render(); });
+  root.querySelectorAll('input[name=o]').forEach(inp => inp.onchange = () => { if (!T.full && T.ans[T.i] >= 0) return; T.ans[T.i] = +inp.value; if (!T.full) PR.answer(q, +inp.value === q.answer); render(); const ex = root.querySelector('.explain'); if (ex) ex.scrollIntoView({ block: 'nearest' }); });
   const on = (id, f) => { const b = root.querySelector('#' + id); if (b) b.onclick = f; };
   on('prev', () => { T.i--; render(); }); on('next', () => { T.i++; render(); }); on('finish', () => finish(false));
   on('flag', () => { T.flag[T.i] = !T.flag[T.i]; render(); });
@@ -160,7 +135,7 @@ function finish(timeUp, restored) {
     const blank = T.ans.filter(a => a < 0).length, flagged = T.flag.filter(Boolean).length;
     if ((blank || flagged) && !confirm([blank && blank + ' question(s) not answered.', flagged && flagged + ' flagged.', 'Finish the test anyway?'].filter(Boolean).map((s) => (window.DT_I18N ? DT_I18N.t(s) : s)).join(' '))) return;
   }
-  T.done = true; clearInterval(T.timer); showCase(null);
+  document.body.classList.add('testing'); T.done = true; clearInterval(T.timer); showCase(null);
   if (T.full && !restored) T.qs.forEach((q, k) => { if (T.ans[k] >= 0) PR.answer(q, T.ans[k] === q.answer); else if (!q.noReview) PR.answer(q, false); });
   const n = T.qs.length, score = T.qs.filter((q, k) => T.ans[k] === q.answer).length, pass = T.full ? score >= 43 : null;
   if (T.full && !restored) { const best = JSON.parse(localStorage.getItem(BEST) || 'null'); if (!best || score > best.score) localStorage.setItem(BEST, JSON.stringify({ score, date: new Date().toLocaleDateString('en-GB') })); if (PR.soon) PR.soon(); }

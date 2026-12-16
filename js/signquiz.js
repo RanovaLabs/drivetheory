@@ -15,12 +15,14 @@ function options(s) {
 }
 function start() {
   const best = PR.get(BEST, null);
-  root.innerHTML = `<div class="mock-start"><div class="mock-choice"><h3>${N} signs</h3><p>Pick what each sign means. You see the answer straight away.${best ? ` Your best: <b>${best.score} / ${N}</b> (${best.date}).` : ''}</p><button class="btn" id="go">Start the quiz</button></div>
-    <div class="mock-choice"><h3>Every sign</h3><p>All ${SIGNS.length} signs in a random order, for a full run-through.</p><button class="btn sec" id="every">Start all ${SIGNS.length}</button></div></div>`;
+  const row = (id, icon, title, n) => `<button type="button" class="pick" id="${id}">${VIEW.icon(icon, 34)}<div><h2>${title}</h2><p>${n} signs</p></div></button>`;
+  document.body.classList.remove('testing');
+  root.innerHTML = `<div class="picks">${row('go', 'circle', 'Start the quiz', N)}${row('every', 'warn', 'Every sign', SIGNS.length)}</div>
+    ${best ? `<p class="v-best"><span>Road signs quiz (best)</span> <b>${best.score} / ${N}</b></p>` : ''}`;
   root.querySelector('#go').onclick = () => begin(shuffle(SIGNS).slice(0, N));
   root.querySelector('#every').onclick = () => begin(shuffle(SIGNS));
 }
-function begin(list) { R = { list, i: 0, ok: 0, miss: [], picked: -1, opts: options(list[0]) }; render(); root.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
+function begin(list) { document.body.classList.add('testing'); R = { list, i: 0, ok: 0, miss: [], picked: -1, opts: options(list[0]) }; render(); root.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
 function render() {
   const s = R.list[R.i], p = R.picked, done = p >= 0;
   root.innerHTML = `<div class="mock-bar"><span>Sign <b>${R.i + 1}</b> of ${R.list.length}</span><span>Score: ${R.ok}</span></div>
@@ -33,7 +35,7 @@ function render() {
   root.querySelectorAll('input[name=o]').forEach(inp => inp.onchange = () => {
     if (R.picked >= 0) return; R.picked = +inp.value; const ok = R.opts[R.picked] === s;
     if (ok) R.ok++; else R.miss.push(s);
-    PR.answer({ lesson: 'signs', q: 'Sign: ' + s.meaning, noReview: true }, ok); render();
+    PR.answer({ lesson: 'signs', q: 'Sign: ' + s.meaning, noReview: true }, ok); render(); root.querySelector('.explain').scrollIntoView({ block: 'nearest' });
   });
   root.querySelector('#next').onclick = () => { if (R.i < R.list.length - 1) { R.i++; R.picked = -1; R.opts = options(R.list[R.i]); render(); } else finish(); };
 }

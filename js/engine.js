@@ -732,6 +732,9 @@ function makeRain() {
 /* ---------------- player (renderer, camera, timeline UI) ---------------- */
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 
+const FS_ICON = '<svg class="fs-in" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const FS_TURNED = window.matchMedia('(orientation:portrait) and (max-width:600px)'); // full screen on an upright phone is drawn sideways (same query in style.css)
+
 class Player {
   constructor(mount, opt = {}) {
     this.root = typeof mount === 'string' ? document.querySelector(mount) : mount;
@@ -741,7 +744,12 @@ class Player {
     this.hud = el('div', 'hud'); this.spd = el('div', 'box', '0 mph'); this.sigEl = el('div', 'box sig', '<span class="l">◀</span><span style="font-size:.8rem;color:#ccc">signal</span><span class="r">▶</span>'); this.hud.append(this.spd, this.sigEl);
     this.cap = el('div', 'caption'); this.cams = el('div', 'camsel');
     [['above', 'Bird’s eye'], ['follow', 'Behind car'], ['driver', 'Driver'], ['free', 'Free look']].forEach(([k, n]) => { const b = el('button', '', n); b.dataset.k = k; b.onclick = () => this.setCam(k); this.cams.append(b); });
-    this.vp.append(this.hud, this.cap, this.cams);
+    this.fsBtn = el('button', 'fs-btn', FS_ICON + '<span class="fs-in">Full screen</span><span class="fs-out">Exit full screen</span>'); this.fsBtn.type = 'button';
+    this.fsBtn.onclick = (e) => { if (e.detail) this.fsBtn.blur(); this.full(!this.isFull); }; // blur after a tap, so Space still plays, or marks a hazard
+    this.vp.append(this.hud, this.cap, this.cams, this.fsBtn);
+    document.addEventListener('fullscreenchange', () => { if (!this.isFull) return; if (document.fullscreenElement === this.root) this._fsNative = true; else if (this._fsNative) this._full(false); });
+    window.addEventListener('popstate', () => { if (this.isFull && !(history.state && history.state.dtFull)) this._full(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.isFull) this.full(false); });
     const ctr = el('div', 'controls');
     this.playBtn = el('button', '', '▶ Play'); this.playBtn.onclick = () => this.toggle();
     const rep = el('button', 'sec', '↺ Replay'); rep.onclick = () => { this.seek(0); this.play(); };
@@ -794,14 +802,45 @@ class Player {
     if (this.world) this._night();
   }
   _night() { const n = !!(this.env && this.env.night); for (const l of this.world.nightLamps) { l.m.emissiveIntensity = n ? 3 : 0.15; l.gl.visible = n; } }
-  _size() { const w = this.vp.clientWidth, h = this.vp.clientHeight; if (!w || !h) return; this.renderer.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  /* Full screen. Browsers that can use their own full screen; iPhone Safari and the apps can't, so there the player fills the page instead,
+   * with a history entry so the phone's Back button leaves full screen and not the page. */
+  async full(on) {
+    if (on === !!this.isFull) return;
+    if (!on) {
+      if (this._fsNative) { if (document.fullscreenElement) document.exitFullscreen(); else this._full(false); }
+      else if (history.state && history.state.dtFull) history.back(); else this._full(false);
+      return;
+    }
+    if (this._fsAsk) return; this._fsNative = false; const app = document.documentElement.classList.contains('app');
+    if (!app && this.root.requestFullscreen) {
+      this._fsAsk = true; // some browsers never answer, so stop waiting after a moment
+      try { await Promise.race([this.root.requestFullscreen({ navigationUI: 'hide' }), new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* not allowed here: fill the page */ }
+      this._fsAsk = false; this._fsNative = document.fullscreenElement === this.root;
+    }
+    if (!this._fsNative) history.pushState({ dtFull: 1 }, '');
+    this._full(true);
+    if (this._fsNative) { try { await screen.orientation.lock('landscape'); } catch (e) { /* computers, or not supported */ } }
+  }
+  _full(on) {
+    this.isFull = on; this.root.classList.toggle('fs', on); document.documentElement.classList.toggle('fs-on', on);
+    const C = window.Capacitor, bars = C && C.Plugins && C.Plugins.SystemBars;
+    if (bars && document.documentElement.classList.contains('app')) bars[on ? 'hide' : 'show']().catch(() => {});
+    if (!on && document.fullscreenElement === this.root) document.exitFullscreen();
+    if (this.onfull) this.onfull(on);
+    this._size(); if (!on) this.vp.scrollIntoView({ block: 'center' });
+  }
+  _size() {
+    const w = this.vp.clientWidth, h = this.vp.clientHeight; if (!w || !h) return;
+    const pr = Math.min(this.qual.value === 'high' ? Math.min(2, window.devicePixelRatio || 1) : 1, Math.max(0.75, Math.sqrt(5e6 / (w * h)))); // full screen on a big monitor: fewer pixels, so it stays smooth
+    if (this.renderer.getPixelRatio() !== pr) this.renderer.setPixelRatio(pr);
+    this.renderer.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   _drag() {
     const v = this.vp; const pts = new Map();
-    v.addEventListener('pointerdown', (e) => { if (e.target.closest('.camsel')) return; v.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); v.style.cursor = 'grabbing'; });
+    v.addEventListener('pointerdown', (e) => { if (e.target.closest('.camsel,.fs-btn')) return; v.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); v.style.cursor = 'grabbing'; });
     v.addEventListener('pointermove', (e) => {
       if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (this._pd) this._zoom(this._pd / d); this._pd = d; return; }
-      const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; if (Math.abs(dx) + Math.abs(dy) < 1) return;
+      let dx = e.clientX - prev[0], dy = e.clientY - prev[1]; if (this.isFull && FS_TURNED.matches) [dx, dy] = [dy, -dx]; if (Math.abs(dx) + Math.abs(dy) < 1) return;
       if (this.camMode !== 'free') this._toFree();
       this.orbit.yaw -= dx * 0.006; this.orbit.pitch = DT.clamp(this.orbit.pitch + dy * 0.005, 0.05, 1.5);
     });

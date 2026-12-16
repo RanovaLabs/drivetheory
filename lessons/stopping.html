@@ -4,21 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stopping distances — Drive Theory 3D</title>
-<link rel="stylesheet" href="../css/style.css?v=43">
-<script src="../js/app.js?v=44"></script>
+<link rel="stylesheet" href="../css/style.css?v=45">
+<link rel="stylesheet" href="../css/view.css?v=1">
+<script src="../js/app.js?v=45"></script>
 </head>
-<body>
+<body class="v2">
 <header class="topbar"><div class="wrap">
   <a class="logo" href="../index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
-  <nav><a href="../index.html#lessons">All lessons</a><a href="search.html">Search</a><a class="rl-home" href="https://ranovalabs.github.io/">Ranova Labs</a></nav>
+  <nav><a href="../index.html#lessons" data-tab="home">Lessons</a><a href="../index.html#practice" data-tab="practice">Practice</a><a href="../index.html#progress" data-tab="progress">Progress</a><a href="search.html" data-tab="search">Search</a><a class="rl-home" href="https://ranovalabs.github.io/">Ranova Labs</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="crumbs"><a href="../index.html">Home</a> › Safety margins › Stopping distances</div>
-  <section class="lesson-head">
-    <h1>Stopping distances &amp; the two-second rule</h1>
+  <div class="crumbs"><a href="../index.html#lessons">← All lessons</a></div>
+  <div class="v-lesson">
+    <div id="player"></div>
+    <div class="v-side">
+      <h1>Stopping distances &amp; the two-second rule</h1>
+      <ul class="v-points" id="points"></ul>
+      <button class="go" type="button" id="startQuiz">Quiz</button>
+    </div>
+  </div>
+
+  <details class="v-more"><summary>Read more</summary>
     <p class="lead">Your stopping distance is the <b>thinking distance</b> (the car keeps going while you react) plus the <b>braking distance</b> (from pressing the brake to standing still). Double your speed and the braking part roughly quadruples — which is why speed matters so much.</p>
     <span class="pill">Highway Code rule 126 (also 227, 230)</span><span class="pill">Theory test: Safety margins · Vehicle handling</span>
-  </section>
 
   <div class="keypoints">
     <h3>The short version</h3>
@@ -30,8 +38,6 @@
     </ul>
   </div>
 
-  <div id="player"></div>
-
   <h2>Typical stopping distances (dry road)</h2>
   <p class="section-note">The Highway Code's figures for a well-maintained car on a dry road with an alert driver. Click a row to play it.</p>
   <table class="data" id="tbl"><thead><tr><th>Speed</th><th>Thinking</th><th>Braking</th><th>Total stopping distance</th><th>Car lengths</th></tr></thead><tbody></tbody></table>
@@ -40,22 +46,24 @@
     <div class="callout red"><b>In the wet</b> stopping distances are at least double; <b>on ice</b> they can be ten times greater. Use the condition buttons above the animation to see the difference.</div>
   </div>
 
-  <div id="quiz"></div>
-
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158" target="_blank" rel="noopener">The Highway Code — General rules</a>, rule 126 (stopping distances and the two-second gap) and the typical stopping distances diagram.</li>
     <li><a href="https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237" target="_blank" rel="noopener">The Highway Code — Driving in adverse weather</a>, rules 227 (wet) and 230 (ice and snow).</li>
     <li><em>The Official DVSA Guide to Driving — the essential skills</em>, section on safe separation distances.</li>
   </ul>
+  </details>
+  <div id="quiz"></div>
   <div class="nextprev"><a href="crossings.html"><small>Previous</small>Pedestrian crossings</a><a class="next" href="motorways.html"><small>Next lesson</small>Motorways</a></div>
 </main>
 <footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
 <script src="../js/vendor/three.min.js?v=149"></script>
 <script src="../js/progress.js?v=108"></script>
-<script src="../js/engine.js?v=108"></script>
+<script src="../js/topics.js?v=109"></script>
+<script src="../js/engine.js?v=109"></script>
 <script src="../js/scenes/stopping.js?v=108"></script>
 <script src="../js/quizcore.js?v=108"></script>
+<script src="../js/view.js?v=1"></script>
 <script>
 const P = window.P = new DT.Player('#player');
 let mph = 30, cond = 'dry', mode = 'stop';
@@ -93,8 +101,7 @@ STOP_TABLE.forEach(r => {
   tr.onclick = () => { mode = 'stop'; mph = r.mph; go(); document.getElementById('player').scrollIntoView({ behavior: 'smooth' }); };
   tb.append(tr);
 });
-go();
-DT.quiz('#quiz', QUIZ_CORE.stopping);
+VIEW.lesson(P, go, QUIZ_CORE.stopping);
 </script>
 </body>
 </html>

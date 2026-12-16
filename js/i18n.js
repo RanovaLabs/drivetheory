@@ -51,7 +51,7 @@
     const h = norm(el.innerHTML);
     if (!h || !/[A-Za-z]/.test(h)) return true;
     let tr = look(h), html = true;
-    if (tr == null) { const t = norm(el.textContent); if (t !== h) { tr = look(t); html = false; } }
+    if (tr == null) { const t = norm(el.textContent); if (t !== h) { tr = look(t); html = false; if (tr != null && /</.test(tr)) { if (isShort(el, t)) tr = null; else html = true; } } } // never write markup out as text: translate the parts instead
     if (tr == null) { rec(h); return false; }
     if (!lang) return true;
     busy = true;
@@ -128,6 +128,6 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   const base = location.pathname.indexOf('/lessons/') >= 0 ? '../' : '';
-  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=25"><\/script>');
+  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=26"><\/script>');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

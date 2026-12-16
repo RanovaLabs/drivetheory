@@ -4,21 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Motorways — Drive Theory 3D</title>
-<link rel="stylesheet" href="../css/style.css?v=43">
-<script src="../js/app.js?v=44"></script>
+<link rel="stylesheet" href="../css/style.css?v=45">
+<link rel="stylesheet" href="../css/view.css?v=1">
+<script src="../js/app.js?v=45"></script>
 </head>
-<body>
+<body class="v2">
 <header class="topbar"><div class="wrap">
   <a class="logo" href="../index.html"><span class="mark">L</span>Drive Theory 3D</a><span class="sp"></span>
-  <nav><a href="../index.html#lessons">All lessons</a><a href="search.html">Search</a><a class="rl-home" href="https://ranovalabs.github.io/">Ranova Labs</a></nav>
+  <nav><a href="../index.html#lessons" data-tab="home">Lessons</a><a href="../index.html#practice" data-tab="practice">Practice</a><a href="../index.html#progress" data-tab="progress">Progress</a><a href="search.html" data-tab="search">Search</a><a class="rl-home" href="https://ranovalabs.github.io/">Ranova Labs</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="crumbs"><a href="../index.html">Home</a> › Motorway rules › Motorways</div>
-  <section class="lesson-head">
-    <h1>Motorways</h1>
+  <div class="crumbs"><a href="../index.html#lessons">← All lessons</a></div>
+  <div class="v-lesson">
+    <div id="player"></div>
+    <div class="v-side">
+      <h1>Motorways</h1>
+      <ul class="v-points" id="points"></ul>
+      <button class="go" type="button" id="startQuiz">Quiz</button>
+    </div>
+  </div>
+
+  <details class="v-more"><summary>Read more</summary>
     <p class="lead">Motorways are statistically the safest roads, because everyone moves the same way at similar speeds. That only works if you join smoothly, keep to the left lane unless overtaking, and plan your exit early. Learners with an approved instructor in a dual-controlled car may now have motorway lessons.</p>
     <span class="pill">Highway Code rules 253–273</span><span class="pill">Theory test: Motorway rules</span>
-  </section>
 
   <div class="keypoints">
     <h3>The short version</h3>
@@ -29,8 +37,6 @@
       <li><b>Leaving:</b> get into the left lane in good time, signal left at the <b>300-yard</b> countdown marker, and slow down on the slip road, not the motorway.</li>
     </ul>
   </div>
-
-  <div id="player"></div>
 
   <h2>More motorway rules</h2>
   <div class="cols">
@@ -54,25 +60,27 @@
     <tr><td>One bar</td><td>100 yards</td></tr>
   </table>
 
-  <div id="quiz"></div>
-
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273" target="_blank" rel="noopener">The Highway Code — Motorways (rules 253 to 273)</a>.</li>
     <li><a href="https://www.gov.uk/guidance/the-highway-code/light-signals-controlling-traffic" target="_blank" rel="noopener">The Highway Code — Light signals controlling traffic</a> (motorway signals, red X).</li>
     <li><em>The Official DVSA Guide to Driving — the essential skills</em>, section on motorway driving.</li>
   </ul>
+  </details>
+  <div id="quiz"></div>
   <div class="nextprev"><a href="stopping.html"><small>Previous</small>Stopping distances</a><a class="next" href="msm.html"><small>Next lesson</small>Mirrors, signal, manoeuvre</a></div>
 </main>
 <footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
 <script src="../js/vendor/three.min.js?v=149"></script>
 <script src="../js/progress.js?v=108"></script>
-<script src="../js/engine.js?v=108"></script>
+<script src="../js/topics.js?v=109"></script>
+<script src="../js/engine.js?v=109"></script>
 <script src="../js/scenes/motorways.js?v=108"></script>
 <script src="../js/quizcore.js?v=108"></script>
+<script src="../js/view.js?v=1"></script>
 <script>
-const P = window.P = new DT.Player('#player'); P.setScenarios(SCENES);
-DT.quiz('#quiz', QUIZ_CORE.motorways);
+const P = window.P = new DT.Player('#player');
+VIEW.lesson(P, () => P.setScenarios(SCENES), QUIZ_CORE.motorways);
 </script>
 </body>
 </html>

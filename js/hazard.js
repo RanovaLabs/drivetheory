@@ -15,6 +15,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 let run = null, results = {}, queue = [];
 
 P.setScenarios(HP_CLIPS); P.pause();
+/* in full screen the clip list and the results sit beside the scene, so a whole test can be done without leaving it */
+P.onfull = (on) => { if (on) wrap.querySelector('.stagebox').append(box); else document.querySelector('.v-lesson').after(box); };
 
 /* ---- scoring ---- */
 function cheat(clicks) {
@@ -32,7 +34,7 @@ window.HP_SCORE = { score, cheat }; // exposed for testing
 function start(id) {
   window.HP_REVEAL = false; review = null; toast.classList.remove('on'); P.load(id); P.pause(); P.setCam('driver'); P.seek(0);
   run = { id, clicks: [], state: 'count' }; wrap.classList.remove('hp-idle', 'hp-review'); wrap.classList.add('hp-test');
-  bar.innerHTML = ''; box.innerHTML = `<p class="section-note">Clip: <b>${esc(P.def.title)}</b>. Click the scene (or tap, or press Space) as soon as you see a hazard starting to develop.</p>`;
+  bar.innerHTML = ''; box.innerHTML = `<p class="hp-now"><b>${esc(P.def.title)}</b></p>`;
   let n = 3; over.textContent = n; over.style.display = 'grid';
   const iv = setInterval(() => { n--; if (n > 0) { over.textContent = n; return; } clearInterval(iv); over.style.display = 'none'; run.state = 'play'; P.play(); }, 800);
   P.vp.scrollIntoView({ block: 'center' });
@@ -41,7 +43,7 @@ function click() {
   if (!run || run.state !== 'play') return; const t = P.t; run.clicks.push(t);
   const f = document.createElement('span'); f.className = 'flag'; f.textContent = '⚑'; f.style.left = (t / P.dur * 100) + '%'; bar.append(f);
 }
-P.vp.addEventListener('pointerdown', (e) => { if (!run || run.state === 'review' || wrap.classList.contains('hp-idle')) return; e.stopPropagation(); e.preventDefault(); click(); }, true);
+P.vp.addEventListener('pointerdown', (e) => { if (e.target.closest('.fs-btn,.poster')) return; if (!run || run.state === 'review' || wrap.classList.contains('hp-idle')) return; e.stopPropagation(); e.preventDefault(); click(); }, true);
 P.vp.addEventListener('wheel', (e) => { if (run && run.state !== 'review') { e.stopPropagation(); e.preventDefault(); } }, { capture: true, passive: false });
 window.addEventListener('keydown', (e) => { if (run && run.state === 'play' && (e.code === 'Space' || e.key === ' ')) { e.preventDefault(); e.stopImmediatePropagation(); click(); } }, true);
 setInterval(() => { if (run && run.state === 'play' && !P.playing && P.t >= P.dur - 0.01) finish(); }, 100);
@@ -82,7 +84,7 @@ function finish() {
   const next = queue.length ? queue[0] : null;
   box.innerHTML = `<div class="hp-result"><div class="big">${pts} / ${hz.length * 5}</div>${ch ? `<p class="bad">${esc(ch)}</p>` : ''}
     ${hz.map((h, i) => `<p><b>Hazard${hz.length > 1 ? ' ' + (i + 1) : ''}:</b> ${esc(h.what)} — ${sc[i].pts ? `you clicked ${sc[i].at.toFixed(1)} s in, <b>${sc[i].pts} point${sc[i].pts > 1 ? 's' : ''}</b>.` : ch ? '<b>0 points</b>.' : 'no click inside the scoring window, <b>0 points</b>.'}</p>`).join('')}
-    <p class="section-note">The coloured bar under the scene shows each scoring window: green 5 points down to red 1. Your clicks are the flags.</p></div>
+    <p class="section-note">Green: 5 points. Red: 1 point. ⚑ Your taps.</p></div>
     <div class="mock-nav hp-nav"><button class="btn sec" id="watch">Watch again, hazard marked</button><button class="btn sec" id="above">Watch from above</button><button class="btn sec" id="when">Show when to click</button>${next ? `<button class="btn" id="next">Next clip →</button>` : `<button class="btn" id="list">See all my scores</button>`}</div>`;
   review = { hz, clicks: run.clicks.slice(), ch, last: 0 };
   box.querySelector('#watch').onclick = () => replay('driver');
@@ -97,15 +99,14 @@ function list() {
   run = null; queue = []; review = null; window.HP_REVEAL = false; P.pause(); toast.classList.remove('on'); wrap.classList.remove('hp-test', 'hp-review'); wrap.classList.add('hp-idle'); bar.innerHTML = '';
   const done = Object.keys(results), got = done.reduce((a, k) => a + results[k].pts, 0), max = done.reduce((a, k) => a + results[k].max, 0);
   box.innerHTML = `
-    <div class="mock-nav"><button class="btn" id="test">Start a test: 14 clips</button> <button class="btn sec" id="all">Play all ${HP_CLIPS.length} clips</button></div>
-    <div class="grid hp-list">${HP_CLIPS.map(c => `<div class="card"><h3>${esc(c.title)}</h3>
-      <p>${results[c.id] ? `This time: <b>${results[c.id].pts} / ${results[c.id].max}</b>` : 'Not tried yet this visit.'}${best[c.id] !== undefined ? ` · Best: ${best[c.id]}` : ''}</p>
-      <div class="meta"><button class="btn sec small" data-id="${c.id}">Start this clip</button></div></div>`).join('')}</div>
+    <div class="picks hp-list">${HP_CLIPS.map((c, i) => `<button type="button" class="pick" data-id="${c.id}"><i>${i + 1}</i><h2>${esc(c.title)}</h2>${best[c.id] !== undefined ? `<b>${best[c.id]} / ${c.id === 'country' ? 10 : 5}</b>` : ''}</button>`).join('')}</div>
+    <button class="plain" id="all">Play all ${HP_CLIPS.length} clips</button>
     ${max ? `<p class="section-note">Total this visit: <b>${got} / ${max}</b>${max >= 75 ? ` — about <b>${Math.round(got / max * 75)} / 75</b> on the real test’s scale, where the pass mark is 44.` : ''}</p>` : ''}`;
   box.querySelector('#all').onclick = () => { queue = HP_CLIPS.map(c => c.id); start(queue.shift()); };
-  // like the real test: 14 clips and 15 hazards (the two-hazard country clip is always in), in a random order
-  box.querySelector('#test').onclick = () => { for (const k in results) delete results[k]; const mix = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]); queue = mix(['country'].concat(mix(HP_CLIPS.map(c => c.id).filter(id => id !== 'country')).slice(0, 13))); start(queue.shift()); };
   box.querySelectorAll('[data-id]').forEach(b => b.onclick = () => start(b.dataset.id));
 }
+// like the real test: 14 clips and 15 hazards (the two-hazard country clip is always in), in a random order
+const test = () => { for (const k in results) delete results[k]; const mix = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]); queue = mix(['country'].concat(mix(HP_CLIPS.map(c => c.id).filter(id => id !== 'country')).slice(0, 13))); start(queue.shift()); };
+const poster = VIEW.poster('Start a test'); P.vp.append(poster); poster.onclick = document.getElementById('test').onclick = test;
 list();
 })();
