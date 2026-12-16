@@ -1,4 +1,4 @@
-/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4219 of 5319 translated. */
+/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4221 of 5321 translated. */
 window.I18N_DATA = {
 "name": "සිංහල (Sinhala)",
 "dir": "ltr",
@@ -4781,6 +4781,8 @@ window.I18N_DATA = {
 "Road signs & markings": "මාර්ග සංඥා සහ සලකුණු",
 "Stopping distances & the two-second rule": "නැවතුම් දුර සහ තත්පර දෙකේ රීතිය",
 "Breakdowns & incidents": "බිඳවැටීම් සහ අනතුරු",
-"Stopping distances & the 2-second rule": "නැවතුම් දුර සහ තත්පර 2 රීතිය"
+"Stopping distances & the 2-second rule": "නැවතුම් දුර සහ තත්පර 2 රීතිය",
+"Sign in": "පුරනය වන්න",
+"Lesson quizzes, practice rounds and mock tests all count.": "පාඩම් ප්‍රශ්නාවලි, පුහුණු වට සහ ආදර්ශ පරීක්ෂණ සියල්ල ගණන් ගනී."
 }
 };

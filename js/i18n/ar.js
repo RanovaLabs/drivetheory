@@ -1,4 +1,4 @@
-/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4792 of 5319 translated. */
+/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4794 of 5321 translated. */
 window.I18N_DATA = {
 "name": "العربية (Arabic)",
 "dir": "rtl",
@@ -5354,6 +5354,8 @@ window.I18N_DATA = {
 "Questions": "الأسئلة",
 "Show more questions": "عرض المزيد من الأسئلة",
 "Starred by you": "ميّزتها بنجمة",
-"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "نتائج اختباراتك القصيرة والتجريبية، والأسئلة التي أخطأت فيها، والأسئلة التي حفظتها، وجدول مراجعتك، وسلسلة أيامك، وهدفك اليومي، وموعد اختبارك، والمظهر، ووقت التذكير، كلها محفوظة في مساحة التخزين الخاصة بالتطبيق على هاتفك أو في متصفحك. ما لم تسجّل الدخول، لا تُرسل إلى أي مكان أبدًا. زر «امسح تقدمي» في الصفحة الرئيسية يحذفها، وكذلك إلغاء تثبيت التطبيق."
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "نتائج اختباراتك القصيرة والتجريبية، والأسئلة التي أخطأت فيها، والأسئلة التي حفظتها، وجدول مراجعتك، وسلسلة أيامك، وهدفك اليومي، وموعد اختبارك، والمظهر، ووقت التذكير، كلها محفوظة في مساحة التخزين الخاصة بالتطبيق على هاتفك أو في متصفحك. ما لم تسجّل الدخول، لا تُرسل إلى أي مكان أبدًا. زر «امسح تقدمي» في الصفحة الرئيسية يحذفها، وكذلك إلغاء تثبيت التطبيق.",
+"Sign in": "تسجيل الدخول",
+"Lesson quizzes, practice rounds and mock tests all count.": "الاختبارات القصيرة للدروس وجولات التدريب والاختبارات التجريبية كلها تُحتسب."
 }
 };

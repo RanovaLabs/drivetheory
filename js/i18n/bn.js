@@ -1,4 +1,4 @@
-/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4792 of 5319 translated. */
+/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4794 of 5321 translated. */
 window.I18N_DATA = {
 "name": "বাংলা (Bengali)",
 "dir": "ltr",
@@ -5354,6 +5354,8 @@ window.I18N_DATA = {
 "Questions": "প্রশ্ন",
 "Show more questions": "আরও প্রশ্ন দেখান",
 "Starred by you": "আপনার তারকা দেওয়া",
-"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "আপনার কুইজ ও টেস্টের নম্বর, ভুল করা প্রশ্ন, সংরক্ষিত প্রশ্ন, রিভিউর সময়সূচি, ধারাবাহিকতা, দৈনিক লক্ষ্য, টেস্টের তারিখ, থিম আর রিমাইন্ডারের সময় আপনার ফোনে অ্যাপের নিজস্ব স্টোরেজে বা আপনার ব্রাউজারে সংরক্ষিত থাকে। সাইন ইন না করলে এগুলো কখনও কোথাও পাঠানো হয় না। হোম পেজের “আমার অগ্রগতি মুছুন” এগুলো মুছে দেয়, অ্যাপ আনইনস্টল করলেও।"
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "আপনার কুইজ ও টেস্টের নম্বর, ভুল করা প্রশ্ন, সংরক্ষিত প্রশ্ন, রিভিউর সময়সূচি, ধারাবাহিকতা, দৈনিক লক্ষ্য, টেস্টের তারিখ, থিম আর রিমাইন্ডারের সময় আপনার ফোনে অ্যাপের নিজস্ব স্টোরেজে বা আপনার ব্রাউজারে সংরক্ষিত থাকে। সাইন ইন না করলে এগুলো কখনও কোথাও পাঠানো হয় না। হোম পেজের “আমার অগ্রগতি মুছুন” এগুলো মুছে দেয়, অ্যাপ আনইনস্টল করলেও।",
+"Sign in": "সাইন ইন",
+"Lesson quizzes, practice rounds and mock tests all count.": "পাঠের কুইজ, অনুশীলন রাউন্ড আর মক টেস্ট সবই গোনা হয়।"
 }
 };

@@ -1,4 +1,4 @@
-/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4792 of 5319 translated. */
+/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4794 of 5321 translated. */
 window.I18N_DATA = {
 "name": "Cymraeg (Welsh)",
 "dir": "ltr",
@@ -5354,6 +5354,8 @@ window.I18N_DATA = {
 "Questions": "Cwestiynau",
 "Show more questions": "Dangos rhagor o gwestiynau",
 "Starred by you": "Wedi’u serennu gennych chi",
-"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Mae sgoriau eich cwisiau a’ch profion, y cwestiynau a gawsoch yn anghywir, y cwestiynau a gadwoch, eich amserlen adolygu, eich rhediad, eich nod dyddiol, dyddiad eich prawf, y thema ac amser y nodyn atgoffa yn cael eu cadw yn storfa’r ap ei hun ar eich ffôn neu yn eich porwr. Oni bai eich bod yn mewngofnodi, dydyn nhw byth yn cael eu hanfon i unman. Mae “Clirio fy nghynnydd” ar y dudalen gartref yn eu dileu, ac felly hefyd dadosod yr ap."
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Mae sgoriau eich cwisiau a’ch profion, y cwestiynau a gawsoch yn anghywir, y cwestiynau a gadwoch, eich amserlen adolygu, eich rhediad, eich nod dyddiol, dyddiad eich prawf, y thema ac amser y nodyn atgoffa yn cael eu cadw yn storfa’r ap ei hun ar eich ffôn neu yn eich porwr. Oni bai eich bod yn mewngofnodi, dydyn nhw byth yn cael eu hanfon i unman. Mae “Clirio fy nghynnydd” ar y dudalen gartref yn eu dileu, ac felly hefyd dadosod yr ap.",
+"Sign in": "Mewngofnodi",
+"Lesson quizzes, practice rounds and mock tests all count.": "Mae cwisiau gwersi, rowndiau ymarfer a phrofion ffug i gyd yn cyfrif."
 }
 };

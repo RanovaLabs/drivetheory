@@ -1,4 +1,4 @@
-/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4792 of 5319 translated. */
+/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4794 of 5321 translated. */
 window.I18N_DATA = {
 "name": "Polski (Polish)",
 "dir": "ltr",
@@ -5354,6 +5354,8 @@ window.I18N_DATA = {
 "Questions": "Pytania",
 "Show more questions": "Pokaż więcej pytań",
 "Starred by you": "Oznaczone przez Ciebie gwiazdką",
-"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Wyniki quizów i testów, pytania z błędnymi odpowiedziami, zapisane pytania, harmonogram powtórek, seria, dzienny cel, data egzaminu, motyw i godzina przypomnienia są zapisywane w pamięci aplikacji na Twoim telefonie lub w przeglądarce. Jeśli się nie zalogujesz, nigdy nie są nigdzie wysyłane. „Wyczyść moje postępy” na stronie głównej je usuwa, podobnie jak odinstalowanie aplikacji."
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "Wyniki quizów i testów, pytania z błędnymi odpowiedziami, zapisane pytania, harmonogram powtórek, seria, dzienny cel, data egzaminu, motyw i godzina przypomnienia są zapisywane w pamięci aplikacji na Twoim telefonie lub w przeglądarce. Jeśli się nie zalogujesz, nigdy nie są nigdzie wysyłane. „Wyczyść moje postępy” na stronie głównej je usuwa, podobnie jak odinstalowanie aplikacji.",
+"Sign in": "Zaloguj się",
+"Lesson quizzes, practice rounds and mock tests all count.": "Liczą się quizy z lekcji, rundy ćwiczeniowe i egzaminy próbne."
 }
 };

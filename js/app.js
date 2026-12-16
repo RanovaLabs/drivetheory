@@ -9,9 +9,9 @@
 })();
 /* Translations (js/i18n.js): loaded only when a language other than English is chosen, before the page is parsed */
 (function () { let L = '', c = false; try { L = (JSON.parse(localStorage.getItem('dt-settings')) || {}).lang || ''; c = /[?&]i18ncollect/.test(location.search) || !!localStorage.getItem('dt-i18n-collect'); } catch (e) { /* none */ }
-  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=21"><\/script>'); })();
+  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=22"><\/script>'); })();
 /* Accounts and progress sync (js/account.js): loaded before the page so the Progress page can show the account card */
-document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/account.js?v=6"><\/script>');
+document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/account.js?v=7"><\/script>');
 /* AI tutor panel (js/tutor.js) and read-aloud buttons (js/speak.js), loaded after the page so it can see which lesson this is */
 document.addEventListener('DOMContentLoaded', function () { const b = location.pathname.indexOf('/lessons/') >= 0 ? '../' : ''; ['tutor.js?v=3', 'speak.js?v=7'].concat(b ? ['save.js?v=1'] : [], b && !/(mock|search|hazard-practice|signs-quiz|privacy)\.html$/.test(location.pathname) ? ['showme-map.js?v=4', 'showme.js?v=5'] : []).forEach((f) => { const s = document.createElement('script'); s.src = b + 'js/' + f; s.async = false; document.body.append(s); }); });
 /* In the iOS / Android app (Capacitor) only: a bottom tab bar instead of the top links, and room for the notch. */
@@ -24,10 +24,11 @@ const page = location.pathname.split('/').pop() || 'index.html';
 const TABS = [['📚', 'Lessons', 'index.html#lessons'], ['📝', 'Mock test', 'lessons/mock.html'], ['🎬', 'Hazards', 'lessons/hazard-practice.html'], ['🚸', 'Signs', 'lessons/signs-quiz.html'], ['📈', 'Progress', 'index.html#progress']];
 function build() {
   const nav = document.createElement('nav'); nav.className = 'appnav';
-  nav.innerHTML = TABS.map(([i, t, h]) => { const on = h.split('#')[0].split('/').pop() === page && (page !== 'index.html' || (location.hash || '#lessons') === '#' + h.split('#')[1]); return `<a href="${base + h}" class="${on ? 'on' : ''}"><span>${i}</span>${t}</a>`; }).join('');
+  nav.innerHTML = TABS.map(([i, t, h]) => { const on = h.split('#')[0].split('/').pop() === page && (page !== 'index.html' || (location.hash.replace('#account', '#progress') || '#lessons') === '#' + h.split('#')[1]); return `<a href="${base + h}" class="${on ? 'on' : ''}"><span>${i}</span>${t}</a>`; }).join('');
   nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && a.getAttribute('href').indexOf('#') > 0 && page === 'index.html') setTimeout(build2, 0); });
   document.body.append(nav);
-  function build2() { nav.querySelectorAll('a').forEach(a => { const h = a.getAttribute('href'); a.classList.toggle('on', h.indexOf('index.html') === 0 && h.endsWith(location.hash)); }); }
+  function build2() { nav.querySelectorAll('a').forEach(a => { const h = a.getAttribute('href'); a.classList.toggle('on', h.indexOf('index.html') === 0 && h.endsWith(location.hash.replace('#account', '#progress'))); }); }
+  window.addEventListener('hashchange', () => { if (page === 'index.html') build2(); });
 }
 if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
 

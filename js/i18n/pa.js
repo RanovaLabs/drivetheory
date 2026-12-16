@@ -1,4 +1,4 @@
-/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4792 of 5319 translated. */
+/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4794 of 5321 translated. */
 window.I18N_DATA = {
 "name": "ਪੰਜਾਬੀ (Punjabi)",
 "dir": "ltr",
@@ -5354,6 +5354,8 @@ window.I18N_DATA = {
 "Questions": "ਸਵਾਲ",
 "Show more questions": "ਹੋਰ ਸਵਾਲ ਵਿਖਾਓ",
 "Starred by you": "ਤੁਹਾਡੇ ਵੱਲੋਂ ਤਾਰਾ ਲਾਏ ਹੋਏ",
-"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "ਤੁਹਾਡੇ ਕੁਇਜ਼ ਅਤੇ ਟੈਸਟ ਦੇ ਅੰਕ, ਜਿਹੜੇ ਸਵਾਲ ਤੁਸੀਂ ਗ਼ਲਤ ਕੀਤੇ, ਜਿਹੜੇ ਸਵਾਲ ਤੁਸੀਂ ਸੰਭਾਲੇ, ਤੁਹਾਡੀ ਦੁਹਰਾਈ ਦੀ ਸਮਾਂ-ਸੂਚੀ, ਲਗਾਤਾਰ ਦਿਨ, ਰੋਜ਼ਾਨਾ ਟੀਚਾ, ਟੈਸਟ ਦੀ ਤਾਰੀਖ਼, ਥੀਮ ਅਤੇ ਯਾਦ-ਦਹਾਨੀ ਦਾ ਸਮਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਐਪ ਦੀ ਆਪਣੀ ਸਟੋਰੇਜ ਵਿੱਚ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਸਾਈਨ ਇਨ ਨਹੀਂ ਕਰਦੇ, ਇਹ ਕਦੇ ਕਿਤੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ। ਮੁੱਖ ਪੰਨੇ 'ਤੇ \"ਮੇਰੀ ਤਰੱਕੀ ਮਿਟਾਓ\" ਇਹਨਾਂ ਨੂੰ ਮਿਟਾ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਐਪ ਹਟਾਉਣਾ ਵੀ।"
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "ਤੁਹਾਡੇ ਕੁਇਜ਼ ਅਤੇ ਟੈਸਟ ਦੇ ਅੰਕ, ਜਿਹੜੇ ਸਵਾਲ ਤੁਸੀਂ ਗ਼ਲਤ ਕੀਤੇ, ਜਿਹੜੇ ਸਵਾਲ ਤੁਸੀਂ ਸੰਭਾਲੇ, ਤੁਹਾਡੀ ਦੁਹਰਾਈ ਦੀ ਸਮਾਂ-ਸੂਚੀ, ਲਗਾਤਾਰ ਦਿਨ, ਰੋਜ਼ਾਨਾ ਟੀਚਾ, ਟੈਸਟ ਦੀ ਤਾਰੀਖ਼, ਥੀਮ ਅਤੇ ਯਾਦ-ਦਹਾਨੀ ਦਾ ਸਮਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਐਪ ਦੀ ਆਪਣੀ ਸਟੋਰੇਜ ਵਿੱਚ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਸਾਈਨ ਇਨ ਨਹੀਂ ਕਰਦੇ, ਇਹ ਕਦੇ ਕਿਤੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ। ਮੁੱਖ ਪੰਨੇ 'ਤੇ \"ਮੇਰੀ ਤਰੱਕੀ ਮਿਟਾਓ\" ਇਹਨਾਂ ਨੂੰ ਮਿਟਾ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਐਪ ਹਟਾਉਣਾ ਵੀ।",
+"Sign in": "ਸਾਈਨ ਇਨ",
+"Lesson quizzes, practice rounds and mock tests all count.": "ਪਾਠ ਕੁਇਜ਼, ਅਭਿਆਸ ਦੌਰ ਅਤੇ ਮੌਕ ਟੈਸਟ ਸਭ ਗਿਣੇ ਜਾਂਦੇ ਹਨ।"
 }
 };

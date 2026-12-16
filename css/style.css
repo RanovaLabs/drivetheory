@@ -369,3 +369,20 @@ html.app .topbar nav a.rl-home{display:none}
 .xtime select{font:inherit;font-weight:400;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
 .xnote{margin:6px 0 14px;font-size:.93rem}
 .xnote p{margin:4px 0 0;color:var(--ink2)}
+
+/* Sign in button in the top bar (js/account.js) */
+.acct-chip{flex:none;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:18px;background:var(--brand);color:#fff;font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap}
+.acct-chip.in{width:36px;padding:0}
+.acct-chip.in span{line-height:1}
+html.app .acct-chip{margin-left:auto}
+html.dark .acct-chip{background:#2f6fd0}
+#account,main h2[id]{scroll-margin-top:calc(72px + env(safe-area-inset-top))}
+/* phones, website only: the links get their own row under the logo, so the button doesn't squeeze them */
+@media (max-width:600px){
+  html:not(.app) .topbar .wrap{flex-wrap:wrap;height:auto;gap:0 14px;padding-top:8px}
+  html:not(.app) .topbar nav{order:3;flex:0 0 100%;margin:0;height:36px;align-items:center}
+  html:not(.app) .topbar nav a:first-child{margin-left:0}
+  html:not(.app) .topbar nav a{margin-left:16px}
+  html:not(.app) .acct-chip{margin-left:auto}
+  html:not(.app) #account,html:not(.app) main h2[id]{scroll-margin-top:96px}
+}

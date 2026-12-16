@@ -1,4 +1,4 @@
-/* Português (Portuguese) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pt/. 4792 of 5319 translated. */
+/* Português (Portuguese) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pt/. 4794 of 5321 translated. */
 window.I18N_DATA = {
 "name": "Português (Portuguese)",
 "dir": "ltr",
@@ -5354,6 +5354,8 @@ window.I18N_DATA = {
 "Questions": "Perguntas",
 "Show more questions": "Mostrar mais perguntas",
 "Starred by you": "Marcadas por si com estrela",
-"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "As suas pontuações nos questionários e testes, as perguntas que errou, as perguntas que guardou, o seu calendário de revisão, a sequência, o objetivo diário, a data do exame, o tema e a hora do lembrete são guardados no armazenamento próprio da aplicação no seu telemóvel ou no seu navegador. A não ser que inicie sessão, nunca são enviados para lado nenhum. “Limpar o meu progresso” na página inicial apaga-os, e o mesmo acontece se desinstalar a aplicação."
+"Your quiz and test scores, the questions you got wrong, the questions you saved, your review schedule, streak, daily goal, test date, theme and reminder time are saved in the app’s own storage on your phone or in your browser. Unless you sign in, they are never sent anywhere. “Clear my progress” on the home page deletes them, and so does uninstalling the app.": "As suas pontuações nos questionários e testes, as perguntas que errou, as perguntas que guardou, o seu calendário de revisão, a sequência, o objetivo diário, a data do exame, o tema e a hora do lembrete são guardados no armazenamento próprio da aplicação no seu telemóvel ou no seu navegador. A não ser que inicie sessão, nunca são enviados para lado nenhum. “Limpar o meu progresso” na página inicial apaga-os, e o mesmo acontece se desinstalar a aplicação.",
+"Sign in": "Iniciar sessão",
+"Lesson quizzes, practice rounds and mock tests all count.": "Os questionários das lições, as rondas de prática e os testes simulados contam todos."
 }
 };

@@ -204,7 +204,7 @@ async function deleteAccount() {
   LS.removeItem(ACC); LS.removeItem(LAST); render();
 }
 
-/* ---- the card on the Progress page ---- */
+/* ---- the card at the top of Your progress ---- */
 let box = null;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const G_ICON = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
@@ -228,6 +228,23 @@ function card() {
     <p class="note" id="acctMsg" role="status"></p>
     <p class="note">We keep only your progress and an account number from Google or Apple: no password, and your name and email stay on your device. <a href="${location.pathname.indexOf('/lessons/') >= 0 ? '' : 'lessons/'}privacy.html">Privacy</a></p>`;
 }
+/* the Sign in button in the top bar of every page (your initial once signed in); both go to the account card */
+let chip = null;
+function renderChip() {
+  if (!chip) return;
+  const a = acct(), who = a && String(a.user.name || a.user.email || '').trim();
+  chip.className = 'acct-chip' + (a ? ' in' : '');
+  chip.innerHTML = !a ? 'Sign in' : who ? `<span data-noi18n>${esc([...who][0].toUpperCase())}</span>` : '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.5V21h16v-1.5c0-3.1-3.6-5.5-8-5.5z"/></svg>';
+  if (a) chip.setAttribute('aria-label', tr('Your account')); else chip.removeAttribute('aria-label');
+}
+function mountChip() {
+  const bar = document.querySelector('.topbar .wrap'); if (!bar || !url()) return;
+  chip = document.createElement('a'); chip.href = (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'index.html#account';
+  if (document.getElementById('account')) chip.setAttribute('href', '#account');
+  bar.append(chip); renderChip();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountChip); else mountChip();
+
 function setMsg(t) { const m = document.getElementById('acctMsg'); if (m) m.textContent = t; }
 function ago(t) { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'Synced just now' : m < 60 ? 'Synced {0} min ago'.replace('{0}', m) : 'Synced at ' + new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
 function renderStatus() {
@@ -235,10 +252,13 @@ function renderStatus() {
   s.textContent = a.error ? 'Couldn’t sync: check your connection. Your progress is safe on this device.' : a.last ? ago(a.last) : 'Syncing…'; // page text: js/i18n.js translates it
 }
 function render() {
+  renderChip();
   if (!box) return;
   box.innerHTML = card();
   const saved = document.getElementById('setSaved'); // the line under Settings
-  if (saved) saved.textContent = acct() ? 'Settings are saved on this device and in your account.' : 'Settings are saved on this device. Sign in below to keep them on every device.';
+  if (saved) saved.textContent = acct() ? 'Settings are saved on this device and in your account.' : 'Settings are saved on this device only.';
+  const pn = document.getElementById('progNote'); // the line under Your progress
+  if (pn) pn.textContent = acct() ? 'Lesson quizzes, practice rounds and mock tests all count.' : 'Saved on this device only. Lesson quizzes, practice rounds and mock tests all count.';
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = (ev) => { ev.preventDefault(); f(); }; };
   const ready = { google: native && !!CONFIG.googleWeb && (platform !== 'ios' || !!CONFIG.googleIOS), apple: platform === 'ios' || !!CONFIG.appleServices };
   on('acctG', () => (ready.google ? signIn('google') : setMsg('Sign-in isn’t switched on yet.')));
@@ -252,11 +272,12 @@ function render() {
 
 window.DT_ACCOUNT = {
   enabled: () => !!url(),
-  mount(after) {
+  mount(before) {
     if (!url()) return;
     const h = document.createElement('h3'); h.textContent = 'Your account'; h.id = 'account';
     box = document.createElement('div'); box.className = 'settings account';
-    after.after(h); h.after(box); render();
+    before.before(h, box); render();
+    if (location.hash === '#account') window.addEventListener('load', () => h.scrollIntoView());
   },
   sync, merge3, snapshot, // merge3/snapshot exposed for tests
 };
