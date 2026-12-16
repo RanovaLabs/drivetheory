@@ -13,7 +13,7 @@
 /* Language and settings buttons in the top bar (js/settings.js) */
 document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/settings.js?v=1"><\/script>');
 /* Accounts and progress sync (js/account.js): loaded before the page so the Progress page can show the account card */
-document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/account.js?v=8"><\/script>');
+document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/account.js?v=9"><\/script>');
 /* AI tutor panel (js/tutor.js) and read-aloud buttons (js/speak.js), loaded after the page so it can see which lesson this is */
 document.addEventListener('DOMContentLoaded', function () { const b = location.pathname.indexOf('/lessons/') >= 0 ? '../' : ''; ['tutor.js?v=3', 'speak.js?v=7'].concat(b ? ['save.js?v=1'] : [], b && !/(mock|search|hazard-practice|signs-quiz|privacy)\.html$/.test(location.pathname) ? ['showme-map.js?v=4', 'showme.js?v=5'] : []).forEach((f) => { const s = document.createElement('script'); s.src = b + 'js/' + f; s.async = false; document.body.append(s); }); });
 /* In the iOS / Android app (Capacitor) only: a bottom tab bar instead of the top links, and room for the notch. */

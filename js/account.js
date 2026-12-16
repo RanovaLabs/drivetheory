@@ -228,14 +228,14 @@ function card() {
     <p class="note" id="acctMsg" role="status"></p>
     <p class="note">We keep only your progress and an account number from Google or Apple: no password, and your name and email stay on your device. <a href="${location.pathname.indexOf('/lessons/') >= 0 ? '' : 'lessons/'}privacy.html">Privacy</a></p>`;
 }
-/* the Sign in button in the top bar of every page (your initial once signed in); both go to the account card */
+/* the Sign in button in the top bar of every page (your initial and first name once signed in); both go to the account card */
 let chip = null;
 function renderChip() {
   if (!chip) return;
   const a = acct(), who = a && String(a.user.name || a.user.email || '').trim();
   chip.className = 'acct-chip' + (a ? ' in' : '');
-  chip.innerHTML = !a ? 'Sign in' : who ? `<span data-noi18n>${esc([...who][0].toUpperCase())}</span>` : '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.5V21h16v-1.5c0-3.1-3.6-5.5-8-5.5z"/></svg>';
-  if (a) chip.setAttribute('aria-label', tr('Your account')); else chip.removeAttribute('aria-label');
+  chip.innerHTML = !a ? 'Sign in' : who ? `<b data-noi18n>${esc([...who][0].toUpperCase())}</b><span data-noi18n>${esc(who.split(/[\s@]/)[0])}</span>` : '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.5V21h16v-1.5c0-3.1-3.6-5.5-8-5.5z"/></svg>';
+  if (a) chip.setAttribute('aria-label', 'Your account'); else chip.removeAttribute('aria-label');
 }
 function mountChip() {
   const bar = document.querySelector('.topbar .wrap'); if (!bar || !url()) return;
