@@ -9,7 +9,7 @@
 })();
 /* Translations (js/i18n.js): loaded only when a language other than English is chosen, before the page is parsed */
 (function () { let L = '', c = false; try { L = (JSON.parse(localStorage.getItem('dt-settings')) || {}).lang || ''; c = /[?&]i18ncollect/.test(location.search) || !!localStorage.getItem('dt-i18n-collect'); } catch (e) { /* none */ }
-  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=23"><\/script>'); })();
+  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=24"><\/script>'); })();
 /* Language and settings buttons in the top bar (js/settings.js) */
 document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/settings.js?v=1"><\/script>');
 /* Accounts and progress sync (js/account.js): loaded before the page so the Progress page can show the account card */

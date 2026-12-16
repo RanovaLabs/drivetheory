@@ -1,4 +1,4 @@
-/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4796 of 5323 translated. */
+/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4803 of 5330 translated. */
 window.I18N_DATA = {
 "name": "Cymraeg (Welsh)",
 "dir": "ltr",
@@ -5329,6 +5329,13 @@ window.I18N_DATA = {
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "Os byddwch yn mewngofnodi gydag Apple, mae Apple hefyd yn rhoi tocyn ar gyfer eich mewngofnodi i’n gweinydd. Rydyn ni’n ei gadw dim ond er mwyn i “Dileu fy nghyfrif” allu dweud wrth Apple ar yr un pryd am ddod â Mewngofnodi gydag Apple ar gyfer Drive Theory 3D i ben ar eich rhan.",
 "✘ Not quite.": "✘ Ddim yn hollol.",
 "Sign": "Arwydd",
+"Delete your account": "Dileu eich cyfrif",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "Gallwch ddileu eich cyfrif Drive Theory 3D eich hun unrhyw bryd, yn yr ap neu ar y wefan:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "Agorwch Drive Theory 3D, mewngofnodwch, a thapiwch eich enw ar frig y dudalen.",
+"Tap “Delete my account”, then confirm.": "Tapiwch “Dileu fy nghyfrif”, yna cadarnhewch.",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "Mae hyn yn dileu eich cyfrif a’r cynnydd a’r gosodiadau sydd wedi’u cadw ynddo ar unwaith. Gall copïau wrth gefn awtomatig ein darparwr lletya gadw copi am hyd at 30 diwrnod, ac yna bydd wedi mynd.",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "Mae’r cynnydd ar eich dyfais eich hun yn aros. I gael gwared ar hwnnw hefyd, defnyddiwch “Clirio fy nghynnydd” neu ddadosod yr ap.",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "Os na allwch fewngofnodi, e-bostiwch <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> a byddwn yn helpu.",
 "Search": "Chwilio",
 "Search lessons, signs and questions": "Chwilio gwersi, arwyddion a chwestiynau",
 "Lessons, signs, questions": "Gwersi, arwyddion, cwestiynau",

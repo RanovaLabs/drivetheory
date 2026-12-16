@@ -1,4 +1,4 @@
-/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4796 of 5323 translated. */
+/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4803 of 5330 translated. */
 window.I18N_DATA = {
 "name": "Polski (Polish)",
 "dir": "ltr",
@@ -5329,6 +5329,13 @@ window.I18N_DATA = {
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "Jeśli logujesz się przez Apple, Apple przekazuje też naszemu serwerowi token Twojego logowania. Przechowujemy go wyłącznie po to, żeby „Usuń moje konto” mogło jednocześnie poprosić Apple o zakończenie logowania przez Apple w Drive Theory 3D.",
 "✘ Not quite.": "✘ Niezupełnie.",
 "Sign": "Znak",
+"Delete your account": "Usuń swoje konto",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "Konto Drive Theory 3D możesz w każdej chwili usunąć samodzielnie, w aplikacji lub na stronie:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "Otwórz Drive Theory 3D, zaloguj się i dotknij swojego imienia u góry strony.",
+"Tap “Delete my account”, then confirm.": "Dotknij „Usuń moje konto”, a potem potwierdź.",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "To od razu usuwa konto oraz zapisane w nim postępy i ustawienia. Automatyczne kopie zapasowe naszego dostawcy hostingu mogą przechowywać kopię do 30 dni, potem znika.",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "Postępy na Twoim urządzeniu zostają. Aby je też usunąć, użyj „Wyczyść moje postępy” albo odinstaluj aplikację.",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "Jeśli nie możesz się zalogować, napisz na <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a>, a pomożemy.",
 "Search": "Szukaj",
 "Search lessons, signs and questions": "Szukaj lekcji, znaków i pytań",
 "Lessons, signs, questions": "Lekcje, znaki, pytania",

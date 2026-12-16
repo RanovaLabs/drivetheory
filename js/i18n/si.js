@@ -1,4 +1,4 @@
-/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4223 of 5323 translated. */
+/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4230 of 5330 translated. */
 window.I18N_DATA = {
 "name": "සිංහල (Sinhala)",
 "dir": "ltr",
@@ -4782,6 +4782,13 @@ window.I18N_DATA = {
 "Stopping distances & the two-second rule": "නැවතුම් දුර සහ තත්පර දෙකේ රීතිය",
 "Breakdowns & incidents": "බිඳවැටීම් සහ අනතුරු",
 "Stopping distances & the 2-second rule": "නැවතුම් දුර සහ තත්පර 2 රීතිය",
+"Delete your account": "ඔබේ ගිණුම මකන්න",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "ඔබේ Drive Theory 3D ගිණුම ඕනෑම වේලාවක යෙදුමෙන් හෝ වෙබ් අඩවියෙන් ඔබටම මකා දැමිය හැක:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "Drive Theory 3D විවෘත කර, පුරනය වී, පිටුවේ ඉහළින් ඇති ඔබේ නම තට්ටු කරන්න.",
+"Tap “Delete my account”, then confirm.": "“මගේ ගිණුම මකන්න” තට්ටු කර, පසුව තහවුරු කරන්න.",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "මෙයින් ඔබේ ගිණුම සහ එහි සුරැකි ප්‍රගතිය හා සැකසුම් වහාම මැකේ. අපගේ සත්කාරක සැපයුම්කරුගේ ස්වයංක්‍රීය උපස්ථවල දින 30ක් දක්වා පිටපතක් තිබිය හැකි අතර, ඉන් පසු එයද මැකේ.",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "ඔබේම උපාංගයේ ඇති ප්‍රගතිය පවතී. එයද ඉවත් කිරීමට “මගේ ප්‍රගතිය මකන්න” භාවිත කරන්න, නැතහොත් යෙදුම අස්ථාපනය කරන්න.",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "ඔබට පුරනය විය නොහැකි නම්, <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> වෙත විද්‍යුත් තැපෑලක් එවන්න, අපි උදව් කරන්නෙමු.",
 "Sign in": "පුරනය වන්න",
 "Lesson quizzes, practice rounds and mock tests all count.": "පාඩම් ප්‍රශ්නාවලි, පුහුණු වට සහ ආදර්ශ පරීක්ෂණ සියල්ල ගණන් ගනී.",
 "Set your test date to see a countdown.": "ඉතිරි දින ගණන බැලීමට ඔබේ පරීක්ෂණ දිනය සකසන්න.",

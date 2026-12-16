@@ -1,4 +1,4 @@
-/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4796 of 5323 translated. */
+/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4803 of 5330 translated. */
 window.I18N_DATA = {
 "name": "Română (Romanian)",
 "dir": "ltr",
@@ -5329,6 +5329,13 @@ window.I18N_DATA = {
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "Dacă te conectezi cu Apple, Apple îi dă serverului nostru și un token pentru conectarea ta. Îl păstrăm doar ca „Șterge-mi contul” să-i poată cere lui Apple să încheie în același timp conectarea Drive Theory 3D cu Apple pentru tine.",
 "✘ Not quite.": "✘ Nu chiar.",
 "Sign": "Semn",
+"Delete your account": "Șterge-ți contul",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "Îți poți șterge singur contul Drive Theory 3D oricând, în aplicație sau pe site:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "Deschide Drive Theory 3D, conectează-te și atinge numele tău din partea de sus a paginii.",
+"Tap “Delete my account”, then confirm.": "Atinge „Șterge-mi contul”, apoi confirmă.",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "Asta șterge imediat contul tău, progresul și setările salvate în el. Copiile de rezervă automate ale furnizorului nostru de găzduire pot păstra o copie cel mult 30 de zile, apoi dispare.",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "Progresul de pe dispozitivul tău rămâne. Ca să-l ștergi și pe acesta, folosește „Șterge progresul meu” sau dezinstalează aplicația.",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "Dacă nu te poți conecta, scrie-ne la <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> și te ajutăm.",
 "Search": "Caută",
 "Search lessons, signs and questions": "Caută lecții, indicatoare și întrebări",
 "Lessons, signs, questions": "Lecții, indicatoare, întrebări",

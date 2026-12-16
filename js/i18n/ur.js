@@ -1,4 +1,4 @@
-/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4796 of 5323 translated. */
+/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4803 of 5330 translated. */
 window.I18N_DATA = {
 "name": "اردو (Urdu)",
 "dir": "rtl",
@@ -5329,6 +5329,13 @@ window.I18N_DATA = {
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "اگر آپ Apple کے ساتھ سائن ان کریں تو Apple ہمارے سرور کو آپ کے سائن ان کے لیے ایک ٹوکن بھی دیتا ہے۔ ہم اسے صرف اس لیے رکھتے ہیں کہ \"میرا اکاؤنٹ حذف کریں\" اسی وقت Apple کو بتا سکے کہ آپ کے لیے Drive Theory 3D کا Sign in with Apple ختم کر دے۔",
 "✘ Not quite.": "✘ پوری طرح درست نہیں۔",
 "Sign": "نشان",
+"Delete your account": "اپنا اکاؤنٹ حذف کریں",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "آپ کسی بھی وقت اپنا Drive Theory 3D اکاؤنٹ خود حذف کر سکتے ہیں، ایپ میں یا ویب سائٹ پر:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "Drive Theory 3D کھولیں، سائن ان کریں، اور صفحے کے اوپر اپنے نام پر ٹیپ کریں۔",
+"Tap “Delete my account”, then confirm.": "\"میرا اکاؤنٹ حذف کریں\" پر ٹیپ کریں، پھر تصدیق کریں۔",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "اس سے آپ کا اکاؤنٹ اور اس میں محفوظ پیش رفت اور ترتیبات فوراً حذف ہو جاتی ہیں۔ ہمارے ہوسٹنگ فراہم کنندہ کے خودکار بیک اپ 30 دن تک ایک نقل رکھ سکتے ہیں، پھر وہ بھی ختم ہو جاتی ہے۔",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "آپ کی اپنی ڈیوائس پر پیش رفت رہتی ہے۔ اسے بھی ہٹانے کے لیے \"میری پیش رفت مٹائیں\" استعمال کریں یا ایپ اَن انسٹال کریں۔",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "اگر آپ سائن ان نہیں کر سکتے تو <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> پر ای میل کریں، ہم مدد کریں گے۔",
 "Search": "تلاش کریں",
 "Search lessons, signs and questions": "اسباق، نشانات اور سوالات تلاش کریں",
 "Lessons, signs, questions": "اسباق، نشانات، سوالات",

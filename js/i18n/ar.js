@@ -1,4 +1,4 @@
-/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4796 of 5323 translated. */
+/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4803 of 5330 translated. */
 window.I18N_DATA = {
 "name": "العربية (Arabic)",
 "dir": "rtl",
@@ -5329,6 +5329,13 @@ window.I18N_DATA = {
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "إذا سجّلت الدخول باستخدام Apple، فإن Apple تعطي خادمنا أيضًا رمزًا لتسجيل دخولك. نحتفظ به فقط حتى يستطيع زر «احذف حسابي» أن يطلب من Apple إنهاء تسجيل الدخول باستخدام Apple لتطبيق Drive Theory 3D نيابة عنك في الوقت نفسه.",
 "✘ Not quite.": "✘ ليس تمامًا.",
 "Sign": "إشارة",
+"Delete your account": "حذف حسابك",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "يمكنك حذف حسابك في Drive Theory 3D بنفسك في أي وقت، من التطبيق أو من الموقع:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "افتح Drive Theory 3D وسجّل الدخول، ثم اضغط على اسمك في أعلى الصفحة.",
+"Tap “Delete my account”, then confirm.": "اضغط على «احذف حسابي» ثم أكّد.",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "يؤدي هذا إلى حذف حسابك والتقدم والإعدادات المحفوظة فيه فورًا. قد تحتفظ النسخ الاحتياطية التلقائية لدى مزوّد الاستضافة بنسخة لمدة تصل إلى 30 يومًا، ثم تُحذف.",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "يبقى التقدم المحفوظ على جهازك. لإزالته أيضًا، استخدم «امسح تقدمي» أو أزل التطبيق.",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "إذا لم تتمكن من تسجيل الدخول، فراسلنا على <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> وسنساعدك.",
 "Search": "بحث",
 "Search lessons, signs and questions": "ابحث في الدروس والعلامات والأسئلة",
 "Lessons, signs, questions": "دروس، علامات، أسئلة",

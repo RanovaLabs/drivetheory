@@ -1,4 +1,4 @@
-/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4796 of 5323 translated. */
+/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4803 of 5330 translated. */
 window.I18N_DATA = {
 "name": "Español (Spanish)",
 "dir": "ltr",
@@ -5329,6 +5329,13 @@ window.I18N_DATA = {
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "Si inicia sesión con Apple, Apple también da a nuestro servidor un token de su inicio de sesión. Lo guardamos solo para que «Eliminar mi cuenta» pueda pedir a Apple que ponga fin a la vez al inicio de sesión con Apple de Drive Theory 3D.",
 "✘ Not quite.": "✘ No exactamente.",
 "Sign": "Señal",
+"Delete your account": "Eliminar su cuenta",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "Puede eliminar usted mismo su cuenta de Drive Theory 3D en cualquier momento, en la aplicación o en el sitio web:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "Abra Drive Theory 3D, inicie sesión y toque su nombre en la parte superior de la página.",
+"Tap “Delete my account”, then confirm.": "Toque «Eliminar mi cuenta» y confirme.",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "Esto elimina al instante su cuenta y el progreso y los ajustes guardados en ella. Las copias de seguridad automáticas de nuestro proveedor de alojamiento pueden conservar una copia hasta 30 días; después desaparece.",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "El progreso de su propio dispositivo se queda. Para quitarlo también, use «Borrar mi progreso» o desinstale la aplicación.",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "Si no puede iniciar sesión, escriba a <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> y le ayudaremos.",
 "Search": "Buscar",
 "Search lessons, signs and questions": "Buscar lecciones, señales y preguntas",
 "Lessons, signs, questions": "Lecciones, señales, preguntas",

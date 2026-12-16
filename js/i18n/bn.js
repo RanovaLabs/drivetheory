@@ -1,4 +1,4 @@
-/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4796 of 5323 translated. */
+/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4803 of 5330 translated. */
 window.I18N_DATA = {
 "name": "বাংলা (Bengali)",
 "dir": "ltr",
@@ -5329,6 +5329,13 @@ window.I18N_DATA = {
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "আপনি Apple দিয়ে সাইন ইন করলে Apple আমাদের সার্ভারকে আপনার সাইন ইনের জন্য একটি টোকেনও দেয়। আমরা এটি শুধু এজন্য রাখি যাতে “আমার অ্যাকাউন্ট মুছে ফেলুন” একই সময়ে Apple-কে আপনার জন্য Drive Theory 3D-এর Sign in with Apple বন্ধ করতে বলতে পারে।",
 "✘ Not quite.": "✘ ঠিক হয়নি।",
 "Sign": "চিহ্ন",
+"Delete your account": "আপনার অ্যাকাউন্ট মুছে ফেলুন",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "আপনি যেকোনো সময় নিজেই আপনার Drive Theory 3D অ্যাকাউন্ট মুছতে পারেন, অ্যাপে বা ওয়েবসাইটে:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "Drive Theory 3D খুলুন, সাইন ইন করুন, আর পেজের উপরে আপনার নামে ট্যাপ করুন।",
+"Tap “Delete my account”, then confirm.": "“আমার অ্যাকাউন্ট মুছে ফেলুন”-এ ট্যাপ করুন, তারপর নিশ্চিত করুন।",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "এতে আপনার অ্যাকাউন্ট এবং তাতে সংরক্ষিত অগ্রগতি ও সেটিংস সঙ্গে সঙ্গে মুছে যায়। আমাদের হোস্টিং প্রদানকারীর স্বয়ংক্রিয় ব্যাকআপে 30 দিন পর্যন্ত একটি কপি থাকতে পারে, তারপর সেটিও চলে যায়।",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "আপনার নিজের ডিভাইসের অগ্রগতি থেকে যায়। সেটিও সরাতে “আমার অগ্রগতি মুছুন” ব্যবহার করুন অথবা অ্যাপটি আনইনস্টল করুন।",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "সাইন ইন করতে না পারলে <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a>-এ ইমেইল করুন, আমরা সাহায্য করব।",
 "Search": "খুঁজুন",
 "Search lessons, signs and questions": "পাঠ, সাইন ও প্রশ্ন খুঁজুন",
 "Lessons, signs, questions": "পাঠ, সাইন, প্রশ্ন",

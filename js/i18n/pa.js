@@ -1,4 +1,4 @@
-/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4796 of 5323 translated. */
+/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4803 of 5330 translated. */
 window.I18N_DATA = {
 "name": "ਪੰਜਾਬੀ (Punjabi)",
 "dir": "ltr",
@@ -5329,6 +5329,13 @@ window.I18N_DATA = {
 "If you sign in with Apple, Apple also gives our server a token for your sign-in. We keep it only so that “Delete my account” can tell Apple to end Drive Theory 3D’s Sign in with Apple for you at the same time.": "ਜੇ ਤੁਸੀਂ Apple ਨਾਲ ਸਾਈਨ ਇਨ ਕਰਦੇ ਹੋ, ਤਾਂ Apple ਸਾਡੇ ਸਰਵਰ ਨੂੰ ਤੁਹਾਡੇ ਸਾਈਨ ਇਨ ਲਈ ਇੱਕ ਟੋਕਨ ਵੀ ਦਿੰਦਾ ਹੈ। ਅਸੀਂ ਇਸਨੂੰ ਸਿਰਫ਼ ਇਸ ਲਈ ਰੱਖਦੇ ਹਾਂ ਤਾਂ ਜੋ \"ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ\" ਉਸੇ ਸਮੇਂ Apple ਨੂੰ ਤੁਹਾਡੇ ਲਈ Drive Theory 3D ਦਾ Sign in with Apple ਖ਼ਤਮ ਕਰਨ ਲਈ ਕਹਿ ਸਕੇ।",
 "✘ Not quite.": "✘ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਹੀ ਨਹੀਂ।",
 "Sign": "ਚਿੰਨ੍ਹ",
+"Delete your account": "ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਓ",
+"You can delete your Drive Theory 3D account yourself at any time, in the app or on the website:": "ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਆਪਣਾ Drive Theory 3D ਖਾਤਾ ਖੁਦ ਮਿਟਾ ਸਕਦੇ ਹੋ, ਐਪ ਵਿੱਚ ਜਾਂ ਵੈੱਬਸਾਈਟ 'ਤੇ:",
+"Open Drive Theory 3D, sign in, and tap your name at the top of the page.": "Drive Theory 3D ਖੋਲ੍ਹੋ, ਸਾਈਨ ਇਨ ਕਰੋ, ਅਤੇ ਪੰਨੇ ਦੇ ਸਿਖਰ 'ਤੇ ਆਪਣੇ ਨਾਂ 'ਤੇ ਟੈਪ ਕਰੋ।",
+"Tap “Delete my account”, then confirm.": "\"ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ\" 'ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ ਪੁਸ਼ਟੀ ਕਰੋ।",
+"This deletes your account and the progress and settings saved in it straight away. Our hosting provider’s automatic backups may keep a copy for up to 30 days, and then it is gone.": "ਇਸ ਨਾਲ ਤੁਹਾਡਾ ਖਾਤਾ ਅਤੇ ਇਸ ਵਿੱਚ ਸੰਭਾਲੀ ਤਰੱਕੀ ਅਤੇ ਸੈਟਿੰਗਾਂ ਤੁਰੰਤ ਮਿਟ ਜਾਂਦੀਆਂ ਹਨ। ਸਾਡੇ ਹੋਸਟਿੰਗ ਪ੍ਰਦਾਤਾ ਦੇ ਆਟੋਮੈਟਿਕ ਬੈਕਅੱਪ 30 ਦਿਨਾਂ ਤੱਕ ਇੱਕ ਕਾਪੀ ਰੱਖ ਸਕਦੇ ਹਨ, ਫਿਰ ਉਹ ਵੀ ਮਿਟ ਜਾਂਦੀ ਹੈ।",
+"The progress on your own device stays. To remove that too, use “Clear my progress” or uninstall the app.": "ਤੁਹਾਡੀ ਆਪਣੀ ਡਿਵਾਈਸ 'ਤੇ ਤਰੱਕੀ ਰਹਿੰਦੀ ਹੈ। ਉਸ ਨੂੰ ਵੀ ਹਟਾਉਣ ਲਈ \"ਮੇਰੀ ਤਰੱਕੀ ਮਿਟਾਓ\" ਵਰਤੋ ਜਾਂ ਐਪ ਅਣਇੰਸਟਾਲ ਕਰੋ।",
+"If you can’t sign in, email <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> and we will help.": "ਜੇ ਤੁਸੀਂ ਸਾਈਨ ਇਨ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਤਾਂ <a href=\"mailto:ranovalabs@icloud.com\">ranovalabs@icloud.com</a> 'ਤੇ ਈਮੇਲ ਕਰੋ ਅਤੇ ਅਸੀਂ ਮਦਦ ਕਰਾਂਗੇ।",
 "Search": "ਖੋਜੋ",
 "Search lessons, signs and questions": "ਪਾਠ, ਚਿੰਨ੍ਹ ਅਤੇ ਸਵਾਲ ਖੋਜੋ",
 "Lessons, signs, questions": "ਪਾਠ, ਚਿੰਨ੍ਹ, ਸਵਾਲ",
