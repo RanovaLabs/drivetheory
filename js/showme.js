@@ -37,6 +37,7 @@ function note(html) {
 }
 function show(q) {
   const P = window.P; if (!P) return;
+  if (P.root && P.root.dataset.locked) { P.play(); return; } // asks to unlock (js/view.js)
   const head = `<b>Your question:</b> ${esc(q)}<br>`, m = mapped(q);
   if (m && m[0] === 'hook' && window.SHOWME_SET) { window.SHOWME_SET(m.slice(1)); P.seek(0); }
   else if (m && P.scenarios && P.scenarios.some(d => d.id === m[0])) { P._auto = false; P.load(m[0]); P.seek(Math.max(0, m[1] - 1.5)); }

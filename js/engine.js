@@ -146,7 +146,7 @@ const SIGN = {
   }),
   keepleft: () => DT.canvasTex('keepleft', 256, 256, (c) => {
     c.fillStyle = '#fff'; c.beginPath(); c.arc(128, 128, 124, 0, 7); c.fill(); c.fillStyle = '#1565c0'; c.beginPath(); c.arc(128, 128, 114, 0, 7); c.fill();
-    c.save(); c.translate(128, 128); c.rotate(Math.PI * 0.75); c.fillStyle = '#fff'; c.fillRect(-14, -60, 28, 70); c.beginPath(); c.moveTo(-40, 10); c.lineTo(40, 10); c.lineTo(0, 62); c.closePath(); c.fill(); c.restore();
+    c.save(); c.translate(128, 128); c.rotate(Math.PI * 0.25); c.fillStyle = '#fff'; c.fillRect(-14, -60, 28, 70); c.beginPath(); c.moveTo(-40, 10); c.lineTo(40, 10); c.lineTo(0, 62); c.closePath(); c.fill(); c.restore();
   }),
   speed: (n) => DT.canvasTex('spd' + n, 256, 256, (c) => {
     c.fillStyle = '#fff'; c.beginPath(); c.arc(128, 128, 124, 0, 7); c.fill(); c.strokeStyle = '#d32f2f'; c.lineWidth = 30; c.beginPath(); c.arc(128, 128, 104, 0, 7); c.stroke();

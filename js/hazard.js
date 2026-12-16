@@ -13,6 +13,7 @@ const BEST = 'dt-hp-best', MAX_CLICKS = 12;
 const best = JSON.parse(localStorage.getItem(BEST) || '{}');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let run = null, results = {}, queue = [];
+const PLAN = window.DT_PLAN || { clip: () => true, free: () => false }, open = (id) => PLAN.clip(HP_CLIPS.findIndex((c) => c.id === id));
 
 P.setScenarios(HP_CLIPS); P.pause();
 /* in full screen the clip list and the results sit beside the scene, so a whole test can be done without leaving it */
@@ -32,6 +33,7 @@ window.HP_SCORE = { score, cheat }; // exposed for testing
 
 /* ---- running a clip ---- */
 function start(id) {
+  if (!open(id)) { if (run) list(); PLAN.ask('clip'); return; }
   window.HP_REVEAL = false; review = null; toast.classList.remove('on'); P.load(id); P.pause(); P.setCam('driver'); P.seek(0);
   run = { id, clicks: [], state: 'count' }; wrap.classList.remove('hp-idle', 'hp-review'); wrap.classList.add('hp-test');
   bar.innerHTML = ''; box.innerHTML = `<p class="hp-now"><b>${esc(P.def.title)}</b></p>`;
@@ -99,14 +101,15 @@ function list() {
   run = null; queue = []; review = null; window.HP_REVEAL = false; P.pause(); toast.classList.remove('on'); wrap.classList.remove('hp-test', 'hp-review'); wrap.classList.add('hp-idle'); bar.innerHTML = '';
   const done = Object.keys(results), got = done.reduce((a, k) => a + results[k].pts, 0), max = done.reduce((a, k) => a + results[k].max, 0);
   box.innerHTML = `
-    <div class="picks hp-list">${HP_CLIPS.map((c, i) => `<button type="button" class="pick" data-id="${c.id}"><i>${i + 1}</i><h2>${esc(c.title)}</h2>${best[c.id] !== undefined ? `<b>${best[c.id]} / ${c.id === 'country' ? 10 : 5}</b>` : ''}</button>`).join('')}</div>
+    <div class="picks hp-list">${HP_CLIPS.map((c, i) => `<button type="button" class="pick" data-id="${c.id}"${PLAN.clip(i) ? '' : ' data-locked'}><i>${i + 1}</i><h2>${esc(c.title)}</h2>${best[c.id] !== undefined ? `<b>${best[c.id]} / ${c.id === 'country' ? 10 : 5}</b>` : ''}${PLAN.clip(i) ? '' : PLAN.lock(22)}</button>`).join('')}</div>
     <button class="plain" id="all">Play all ${HP_CLIPS.length} clips</button>
     ${max ? `<p class="section-note">Total this visit: <b>${got} / ${max}</b>${max >= 75 ? ` — about <b>${Math.round(got / max * 75)} / 75</b> on the real test’s scale, where the pass mark is 44.` : ''}</p>` : ''}`;
-  box.querySelector('#all').onclick = () => { queue = HP_CLIPS.map(c => c.id); start(queue.shift()); };
+  box.querySelector('#all').onclick = () => { if (PLAN.free()) { PLAN.ask('clip'); return; } queue = HP_CLIPS.map(c => c.id); start(queue.shift()); };
   box.querySelectorAll('[data-id]').forEach(b => b.onclick = () => start(b.dataset.id));
 }
 // like the real test: 14 clips and 15 hazards (the two-hazard country clip is always in), in a random order
-const test = () => { for (const k in results) delete results[k]; const mix = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]); queue = mix(['country'].concat(mix(HP_CLIPS.map(c => c.id).filter(id => id !== 'country')).slice(0, 13))); start(queue.shift()); };
+const test = () => { for (const k in results) delete results[k]; if (PLAN.free()) { queue = HP_CLIPS.slice(0, PLAN.CLIPS_FREE).map((c) => c.id); start(queue.shift()); return; } const mix = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]); queue = mix(['country'].concat(mix(HP_CLIPS.map(c => c.id).filter(id => id !== 'country')).slice(0, 13))); start(queue.shift()); };
 const poster = VIEW.poster('Start a test'); P.vp.append(poster); poster.onclick = document.getElementById('test').onclick = test;
+if (PLAN.free()) document.getElementById('test').textContent = 'Play the 3 free clips';
 list();
 })();

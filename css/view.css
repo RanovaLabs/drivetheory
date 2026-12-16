@@ -130,7 +130,7 @@ body.quizzing{overflow:hidden}
 .v2 #quiz{padding-bottom:0}
 .v2 #quiz .exp{scroll-margin-bottom:110px}
 .v2 .qz-end{grid-row:2;align-self:center;display:grid;gap:14px;padding:18px 0}
-.v2 .qz-end .pic{height:min(30vh,240px);border-radius:22px;background:url(../assets/home-wide.jpg) 78% 55%/cover}
+.v2 .qz-end .pic{height:min(30vh,240px);border-radius:22px;background:url(../assets/home-wide.jpg?v=2) 78% 55%/cover}
 .v2 .qz-end .big{font-size:4rem;line-height:1;font-weight:800}
 .v2 .qz-end p{margin:0;font-size:1.1rem}
 .v2 .qz-rows{display:grid;margin:4px 0 8px}
@@ -180,8 +180,8 @@ body.v2.testing .mock-nav{position:sticky;bottom:0;background:var(--bg);padding:
 
 /* computers: the wide scene with the start card on it */
 @media (min-width:761px){
-  .v2 .hero3d{min-height:clamp(540px,78vh,760px);background-image:url(../assets/home-wide.jpg);background-position:60% 50%;background-size:cover;padding-top:76px;padding-bottom:40px}
-  html.dark .v2 .hero3d{background-image:url(../assets/home-wide.jpg)}
+  .v2 .hero3d{min-height:clamp(540px,78vh,760px);background-image:url(../assets/home-wide.jpg?v=2);background-position:60% 50%;background-size:cover;padding-top:76px;padding-bottom:40px}
+  html.dark .v2 .hero3d{background-image:url(../assets/home-wide.jpg?v=2)}
   .v2 .hero3d>.wrap{width:100%}
   .v2 .hero3d h1{font-size:clamp(2.6rem,4.4vw,3.6rem);margin-top:4px;max-width:none}
   .v2 .sheet-wrap{margin-top:auto}
@@ -201,3 +201,28 @@ html.dark .v2 #quiz .qz-go .plain{background:none;border:0;padding:12px}
 html.i18n-only:is(.i18n-ar,.i18n-ur) .v2 :is(#quiz :is(.qt,label,.exp,p,span,a,button),.road-head span,.stats b,.stats span,.stop span,.stop small){unicode-bidi:plaintext;text-align:start}
 html.i18n-only:is(.i18n-ar,.i18n-ur) .v2 #quiz :is(.go,.plain){text-align:center}
 html.i18n-only.i18n-ur .v2 #quiz{line-height:2}
+
+/* "Unlock everything" (js/plan.js) */
+.v2 .lock{flex:none;vertical-align:-.16em}
+.v2 .pick .lock{margin-inline-start:auto;color:var(--muted2)}
+.v2 .player[data-locked] :is(.tabs,.fs-btn){display:none!important}
+.v2 .player[data-locked] .poster span{padding:0}
+.plan-dlg{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;padding:26px 24px 20px;border:0;border-radius:26px;background:var(--card);color:var(--ink);overflow:auto;text-align:center}
+.plan-dlg::backdrop{background:rgba(10,15,25,.6)}
+.plan-dlg h2{margin:0 0 16px;font-size:1.8rem;line-height:1.15;text-wrap:balance}
+.plan-why{margin:0 40px 10px;color:var(--ink2);font-weight:600}
+.plan-x{position:absolute;top:10px;inset-inline-end:10px;width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.plan-list{list-style:none;margin:0 0 20px;padding:0;text-align:start;display:grid;gap:12px}
+.plan-list li{display:flex;gap:12px;align-items:flex-start;font-size:1.08rem;line-height:1.35}
+.plan-list svg,.plan-have svg,.plan-done svg{flex:none;color:var(--ok)}
+.plan-dlg .go+.go{margin-top:10px}
+.plan-dlg .go b,.plan-card .go b{margin-inline-start:8px}
+.plan-dlg button:disabled{opacity:.55;cursor:default}
+.plan-once{margin:10px 0 0;color:var(--ink2)}
+.plan-price{margin:0 0 12px}
+.plan-price b{font-size:2rem;font-weight:800;display:block;line-height:1.2}
+.plan-how{text-align:start;margin:0 0 18px;padding-inline-start:26px;display:grid;gap:6px}
+#planMsg{margin:10px 0 0;font-weight:600}
+#planMsg:empty{display:none}
+.plan-card{margin:0 0 24px}
+.plan-have{display:flex;gap:10px;align-items:center;font-weight:700;margin:0}

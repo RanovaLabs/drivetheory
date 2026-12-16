@@ -32,6 +32,7 @@ function caseQs(c) {
   if (!c) { const pool = (window.CASES || []).filter(x => x !== lastCase); c = pool[Math.floor(Math.random() * pool.length)]; }
   lastCase = c; return c.qs.map(q => mix(Object.assign({ title: lessonTitle(q.lesson), case: c, noReview: true }, q)));
 }
+const PLAN = window.DT_PLAN || { left: () => Infinity, count() {}, mock: () => true, mockAnswered() {}, free: () => false };
 const PR = window.PROG || { answer() {}, mistakes: () => [], saved: () => [] };
 /* time allowed for the full test, in minutes */
 const EXTRA = [0, 25, 50, 100], minutes = (x) => Math.floor(57 * (1 + (EXTRA.includes(+x) ? +x : 0) / 100));
@@ -55,7 +56,7 @@ let bank = [], T = null;
 /* today's session: questions due for review first, then new ones from your weakest lessons, up to the daily goal */
 function dailyPlan() {
   const byText = new Map(); bank.forEach(q => { if (!byText.has(q.q)) byText.set(q.q, q); });
-  const goal = PR.settings().goal, left = goal - PR.todayCount(), size = Math.min(30, left > 0 ? left : 10);
+  const goal = PR.settings().goal, left = goal - PR.todayCount(), size = Math.min(30, left > 0 ? left : 10, PLAN.left() || 30);
   const due = PR.dueList().filter(t => byText.has(t)).map(t => byText.get(t));
   const srs = PR.srs(), score = {}, fresh = shuffle([...byText.values()].filter(q => !srs[q.q]))
     .map(q => ({ q, k: (score[q.lesson] !== undefined ? score[q.lesson] : (score[q.lesson] = PR.lessonScore(q.lesson))) + Math.random() * 0.25 }))
@@ -68,7 +69,7 @@ function start() {
   const best = JSON.parse(localStorage.getItem(BEST) || 'null'), have = new Set(bank.map(q => q.q)), nm = PR.mistakes().filter(q => have.has(q)).length, ns = PR.saved().filter(q => have.has(q)).length, xt = +PR.settings().extraTime || 0;
   if (T) clearInterval(T.timer); T = null; showCase(null);
   const num = (k) => (k === 1 ? '1 question' : k + ' questions');
-  const row = (mode, icon, title, what, off) => `<button type="button" class="pick" data-mode="${mode}" ${off ? 'disabled' : ''}>${VIEW.icon(icon, 34)}<div><h2>${title}</h2><p>${what.map((w) => `<span>${w}</span>`).join('')}</p></div></button>`;
+  const row = (mode, icon, title, what, off) => `<button type="button" class="pick" data-mode="${mode}" ${off ? 'disabled' : ''}>${VIEW.icon(icon, 34)}<div><h2>${title}</h2><p>${what.map((w) => `<span>${w}</span>`).join('')}</p></div>${(mode === 'full' ? PLAN.mock() : PLAN.left()) || off ? '' : PLAN.lock(24)}</button>`;
   const p = dailyPlan();
   root.innerHTML = `<div class="picks">
       ${row('full', 'clock', 'Full mock test', ['50 questions', `<b id="mins">${minutes(xt)} minutes</b>`])}
@@ -78,20 +79,24 @@ function start() {
       ${row('review', 'round', 'Review my mistakes', [num(nm)], !nm)}
       ${row('saved', 'star', 'Saved questions', [num(ns)], !ns)}
     </div>
+    ${PLAN.free() ? `<p class="v-best"><span>Free questions left today</span> <b>${PLAN.left()}</b></p><button type="button" class="go alt" id="unlock" data-locked>${PLAN.lock(22)} <span>Unlock everything</span></button>` : ''}
     ${best ? `<p class="v-best"><span>Best mock test</span> <b>${best.score} / 50</b></p>` : ''}
     <details class="v-more"><summary>Who gets extra time?</summary><p>If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.</p>
       <label class="xtime"><span>Time allowed</span><select id="xtime">${EXTRA.map(x => `<option value="${x}" ${x === xt ? 'selected' : ''}>${minutes(x)} minutes${x ? x === 100 ? ' (double time)' : ` (${x}% extra)` : ' (standard)'}</option>`).join('')}</select></label></details>`;
   root.querySelector('#xtime').onchange = (e) => { PR.setSetting('extraTime', +e.target.value); root.querySelector('#mins').textContent = minutes(e.target.value) + ' minutes'; };
+  const ul = root.querySelector('#unlock'); if (ul) ul.onclick = () => PLAN.ask();
   root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => begin(b.dataset.mode));
 }
 function begin(mode) {
   const full = mode === 'full';
+  if (full ? !PLAN.mock() : !PLAN.left()) { if (T) start(); PLAN.ask(full ? 'mock' : 'day'); return; }
   let qs;
   if (full) qs = pick(bank, 47).concat(caseQs());
   else if (mode === 'case') qs = caseQs();
   else if (mode === 'daily') qs = dailyPlan().qs.map(mix);
   else if (mode === 'review' || mode === 'saved') { const m = new Set(mode === 'saved' ? PR.saved() : PR.mistakes()), seen = new Set(); qs = shuffle(bank.filter(q => m.has(q.q) && !seen.has(q.q) && seen.add(q.q))).slice(0, 20).map(mix); }
   else qs = pick(bank, 10);
+  if (!full) qs = qs.slice(0, PLAN.left());
   if (!qs.length) return start();
   document.body.classList.add('testing');
   const n = qs.length;
@@ -122,7 +127,7 @@ function render() {
     </div>
     ${T.full ? `<div class="mock-grid">${T.qs.map((_, k) => `<button class="${k === T.i ? 'cur ' : ''}${T.ans[k] >= 0 ? 'ans ' : ''}${T.flag[k] ? 'flag' : ''}" data-k="${k}" title="Question ${k + 1}">${k + 1}</button>`).join('')}</div>
       <p class="section-note">Blue: answered · ⚑ orange: flagged · click a number to jump to it. Keys 1–4 choose an answer, ← → move.</p>` : ''}`;
-  root.querySelectorAll('input[name=o]').forEach(inp => inp.onchange = () => { if (!T.full && T.ans[T.i] >= 0) return; T.ans[T.i] = +inp.value; if (!T.full) PR.answer(q, +inp.value === q.answer); render(); const ex = root.querySelector('.explain'); if (ex) ex.scrollIntoView({ block: 'nearest' }); });
+  root.querySelectorAll('input[name=o]').forEach(inp => inp.onchange = () => { if (!T.full && T.ans[T.i] >= 0) return; T.ans[T.i] = +inp.value; if (T.full) PLAN.mockAnswered(T.ans.filter((a) => a >= 0).length); else { PR.answer(q, +inp.value === q.answer); PLAN.count(); } render(); const ex = root.querySelector('.explain'); if (ex) ex.scrollIntoView({ block: 'nearest' }); });
   const on = (id, f) => { const b = root.querySelector('#' + id); if (b) b.onclick = f; };
   on('prev', () => { T.i--; render(); }); on('next', () => { T.i++; render(); }); on('finish', () => finish(false));
   on('flag', () => { T.flag[T.i] = !T.flag[T.i]; render(); });

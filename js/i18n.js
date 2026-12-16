@@ -128,6 +128,6 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   const base = location.pathname.indexOf('/lessons/') >= 0 ? '../' : '';
-  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=26"><\/script>');
+  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=27"><\/script>');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

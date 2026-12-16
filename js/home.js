@@ -19,6 +19,7 @@ const TICK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke
 const road = $('road'), next = LESSONS.findIndex((L) => !done[L.id]), at = next < 0 ? LESSONS.length - 1 : next;
 $('roadCount').textContent = LESSONS.filter((L) => done[L.id]).length + ' of ' + LESSONS.length;
 let width = 0, place = null;
+const open = (L) => !window.DT_PLAN || DT_PLAN.lesson(L.id);
 function draw() {
   const W = road.clientWidth; if (!W || W === width) return; width = W;
   const STEP = W < 600 ? 116 : 104, amp = Math.min(W * 0.2, 170), P = LESSONS.map((_, i) => [W / 2 + Math.sin(i * 1.05 + 0.6) * amp, 80 + i * STEP]), H = P[P.length - 1][1] + 110;
@@ -28,7 +29,7 @@ function draw() {
   for (let i = 0; i < nt; i++) { const span = W < 600 ? 46 : W / 2 - amp - 330, off = 18 + (i * 53) % Math.max(46, span), x = i % 2 ? W - off : off, y = 50 + i * H / nt, r = 13 + i % 3 * 3; trees += `<circle cx="${x + 4}" cy="${y + 5}" r="${r}" fill="#0003"/><circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--tree)"/><circle cx="${x - 3}" cy="${y - 4}" r="${r / 2}" style="fill:var(--tree2)"/>`; }
   road.innerHTML = `<svg class="map" height="${H}" aria-hidden="true">${trees}<path d="${d}" fill="none" stroke="#fff" stroke-width="66"/><path id="roadLine" d="${d}" fill="none" style="stroke:var(--road)" stroke-width="59"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3.500" stroke-dasharray="20 18"/><g id="car">${CAR}</g></svg>` +
     LESSONS.map((L, i) => { const l = P[i][0] > W / 2, x = P[i][0] + (l ? -64 : 64), room = Math.min(W < 600 ? 190 : 260, (l ? x : W - x) - 46), q = done[L.id];
-      return `<a class="stop${l ? ' l' : ''}${q ? ' done' : i === next ? ' now' : ''}" href="lessons/${L.id}.html" style="left:${x}px;top:${P[i][1]}px"><i>${q ? TICK : i + 1}</i><span style="max-width:${room}px">${L.title}${q ? `<small>${q.best} / ${q.total}</small>` : i === next ? '<small>Next lesson</small>' : ''}</span></a>`; }).join('');
+      return `<a class="stop${l ? ' l' : ''}${q ? ' done' : i === next ? ' now' : ''}"${open(L) ? '' : ' data-locked'} href="lessons/${L.id}.html" style="left:${x}px;top:${P[i][1]}px"><i>${q ? TICK : open(L) ? i + 1 : DT_PLAN.lock(22)}</i><span style="max-width:${room}px">${L.title}${q ? `<small>${q.best} / ${q.total}</small>` : i === next ? '<small>Next lesson</small>' : ''}</span></a>`; }).join('');
   const line = $('roadLine'), car = $('car'), len = line.getTotalLength();
   place = (i) => { // i may be between two lessons: the road only ever goes down, so find the point at that height
     const y = 80 + i * STEP; let lo = 0, hi = len; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (line.getPointAtLength(m).y < y) lo = m; else hi = m; }

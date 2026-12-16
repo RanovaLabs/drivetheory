@@ -187,7 +187,7 @@ async function finish(provider, got) {
   // same account as last time on this device: carry on from where it left off, so nothing is counted twice
   write(ACC, { token: r.body.token, user: { id: u.id, provider, name: got.name || u.name || '', email: u.email || '' }, base: same ? last.base : {}, version: same ? last.version : undefined });
   setMsg('');
-  const changed = await sync({ pull: true });
+  const [changed] = await Promise.all([sync({ pull: true }), window.DT_PLAN && DT_PLAN.refresh()]); // a purchase on this phone joins the account, and the account's purchase unlocks this device
   render();
   if (changed && /index\.html$|\/$/.test(location.pathname)) location.reload();
 }
@@ -252,7 +252,7 @@ function renderStatus() {
   s.textContent = a.error ? 'Couldn’t sync: check your connection. Your progress is safe on this device.' : a.last ? ago(a.last) : 'Syncing…'; // page text: js/i18n.js translates it
 }
 function render() {
-  renderChip();
+  renderChip(); if (window.DT_PLAN) DT_PLAN.card();
   if (!box) return;
   box.innerHTML = card();
   const pn = document.getElementById('progNote'); // the line under Your progress
@@ -271,11 +271,13 @@ function render() {
 window.DT_ACCOUNT = {
   enabled: () => !!url(),
   signedIn: () => !!acct(),
+  user: () => (acct() || {}).user || null,
+  api,
   mount(before) {
     if (!url()) return;
     const h = document.createElement('h3'); h.textContent = 'Your account'; h.id = 'account';
     box = document.createElement('div'); box.className = 'settings account';
-    before.before(h, box); render();
+    before.before(h, box); render(); if (window.DT_PLAN) DT_PLAN.mount(box);
     if (location.hash === '#account') window.addEventListener('load', () => h.scrollIntoView());
   },
   sync, merge3, snapshot, // merge3/snapshot exposed for tests

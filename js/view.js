@@ -37,7 +37,13 @@ V.lesson = function (P, load, questions) {
   poster.onclick = () => { begin(); P.seek(0); P.play(); P.playBtn.focus({ preventScroll: true }); };
   P._auto = false; load(); P._auto = true;
   mode = P.camMode; const [where, from] = meta.still || [0.4, P.sc.focus ? 'follow' : mode];
+  const locked = window.DT_PLAN && !DT_PLAN.lesson(meta.id);
   P.setCam(from); P.seek(P.dur * where); P.setCam = function (k) { mode = k; begin(); }; P.root.classList.add('still'); P.vp.append(poster);
+  if (locked) { // not in the free part: the picture, the three points and the text stay; playing and the quiz ask to unlock
+    const ask = () => DT_PLAN.ask('lesson'), b = $('#startQuiz');
+    P.root.dataset.locked = b.dataset.locked = '1'; poster.querySelector('span').innerHTML = DT_PLAN.lock(36); poster.setAttribute('aria-label', 'Unlock everything');
+    P.play = ask; P.setCam = () => {}; poster.onclick = b.onclick = ask; b.innerHTML = DT_PLAN.lock(22) + ' <span>Unlock everything</span>'; $('#quiz').hidden = true; return;
+  }
 
   const root = $('#quiz'), outside = () => [...document.body.children].filter((e) => e !== root && e.tagName !== 'SCRIPT' && !e.classList.contains('badge-toast'));
   root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Quiz'); document.body.append(root);
