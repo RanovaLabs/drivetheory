@@ -1,4 +1,4 @@
-/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4919 of 5446 translated. */
+/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4927 of 5454 translated. */
 window.I18N_DATA = {
 "name": "Polski (Polish)",
 "dir": "ltr",
@@ -5175,7 +5175,6 @@ window.I18N_DATA = {
 "Another case study": "Kolejne studium przypadku",
 "Review again": "Powtórz jeszcze raz",
 "Another session": "Kolejna sesja",
-"Back": "Wstecz",
 "Back to the start": "Wróć na początek",
 "See my score": "Pokaż mój wynik",
 "Practice round complete.": "Runda ćwiczeń zakończona.",
@@ -5467,6 +5466,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "Liczą się quizy z lekcji, rundy ćwiczeniowe i egzaminy próbne.",
 "Set your test date to see a countdown.": "Ustaw datę egzaminu, żeby zobaczyć odliczanie.",
 "This reloads the page and you will lose the test you are doing. Change it now?": "Strona zostanie wczytana ponownie i stracisz test, który teraz rozwiązujesz. Zmienić teraz?",
+"Video sound": "Dźwięk w filmach",
+"Voice and sounds": "Głos i dźwięki",
+"Voice only": "Tylko głos",
+"Sounds only": "Tylko dźwięki",
+"Mute": "Wycisz",
+"Turn sound on": "Włącz dźwięk",
+"Back": "Wstecz",
+"A cyclist is riding at about 11 mph.": "Rowerzysta jedzie około 11 mph.",
 "Pass your theory test": "Zdaj egzamin teoretyczny",
 "Set your test date": "Ustaw datę egzaminu",
 "in a row": "z rzędu",

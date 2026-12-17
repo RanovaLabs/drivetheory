@@ -1,4 +1,4 @@
-/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4919 of 5446 translated. */
+/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4927 of 5454 translated. */
 window.I18N_DATA = {
 "name": "Cymraeg (Welsh)",
 "dir": "ltr",
@@ -5175,7 +5175,6 @@ window.I18N_DATA = {
 "Another case study": "Astudiaeth achos arall",
 "Review again": "Adolygu eto",
 "Another session": "Sesiwn arall",
-"Back": "Yn ôl",
 "Back to the start": "Yn ôl i’r dechrau",
 "See my score": "Gweld fy sgôr",
 "Practice round complete.": "Rownd ymarfer wedi’i chwblhau.",
@@ -5467,6 +5466,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "Mae cwisiau gwersi, rowndiau ymarfer a phrofion ffug i gyd yn cyfrif.",
 "Set your test date to see a countdown.": "Gosodwch ddyddiad eich prawf i weld cyfrif i lawr.",
 "This reloads the page and you will lose the test you are doing. Change it now?": "Bydd hyn yn ail-lwytho’r dudalen a byddwch yn colli’r prawf rydych chi’n ei wneud. Newid nawr?",
+"Video sound": "Sain y fideo",
+"Voice and sounds": "Llais a synau",
+"Voice only": "Llais yn unig",
+"Sounds only": "Synau yn unig",
+"Mute": "Distewi",
+"Turn sound on": "Troi’r sain ymlaen",
+"Back": "Yn ôl",
+"A cyclist is riding at about 11 mph.": "Mae beiciwr yn reidio ar tua 11 mya.",
 "Pass your theory test": "Pasiwch eich prawf theori",
 "Set your test date": "Gosodwch ddyddiad eich prawf",
 "in a row": "yn olynol",

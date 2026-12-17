@@ -66,6 +66,7 @@ function trains(W) {
   const tClear = t2 + (4 * 20.5 + 12) / v, tUp = tClear + 1.5, tOff = tUp + 5;
   const sq = seq(tAm, tRed, tDown, tUp, tOff);
   W.updaters.push((t, rt) => { const q = sq(t); bars.forEach(b => b.set(q.st, rt, q.down)); });
+  W.alarm = (t) => sq(t).st !== 'off' && t < tUp; // heard in js/sound.js
   const m = DT.motion(DT.mph(30), 0, s(120)).cruiseTo(s(75)).stopAt(s(zS));
   m.waitUntil(tOff + 0.8).accelTo(DT.mph(25), 1.8).cruise(400);
   const me = K.me(W, path, m);

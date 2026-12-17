@@ -1,4 +1,4 @@
-/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4919 of 5446 translated. */
+/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4927 of 5454 translated. */
 window.I18N_DATA = {
 "name": "اردو (Urdu)",
 "dir": "rtl",
@@ -5175,7 +5175,6 @@ window.I18N_DATA = {
 "Another case study": "ایک اور کیس اسٹڈی",
 "Review again": "دوبارہ دہرائیں",
 "Another session": "ایک اور سیشن",
-"Back": "واپس",
 "Back to the start": "شروع پر واپس",
 "See my score": "میرا اسکور دیکھیں",
 "Practice round complete.": "مشق کا راؤنڈ مکمل۔",
@@ -5467,6 +5466,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "سبق کے کوئز، مشقی راؤنڈ اور موک ٹیسٹ سب گنے جاتے ہیں۔",
 "Set your test date to see a countdown.": "الٹی گنتی دیکھنے کے لیے اپنے ٹیسٹ کی تاریخ مقرر کریں۔",
 "This reloads the page and you will lose the test you are doing. Change it now?": "اس سے صفحہ دوبارہ لوڈ ہوگا اور جو ٹیسٹ آپ دے رہے ہیں وہ ضائع ہو جائے گا۔ ابھی تبدیل کریں؟",
+"Video sound": "ویڈیو کی آواز",
+"Voice and sounds": "بولنے کی آواز اور دیگر آوازیں",
+"Voice only": "صرف بولنے کی آواز",
+"Sounds only": "صرف دیگر آوازیں",
+"Mute": "آواز بند کریں",
+"Turn sound on": "آواز چلائیں",
+"Back": "واپس",
+"A cyclist is riding at about 11 mph.": "ایک سائیکل سوار تقریباً 11 mph پر چل رہا ہے۔",
 "Pass your theory test": "اپنا تھیوری ٹیسٹ پاس کریں",
 "Set your test date": "اپنے ٹیسٹ کی تاریخ درج کریں",
 "in a row": "لگاتار",

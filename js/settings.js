@@ -29,6 +29,7 @@ function build() {
     ${S.lang ? `<label>Show English too<select id="setBoth">${opts([['on', 'Yes: English with the translation under it'], ['off', 'No: translation only']], S.langBoth === false ? 'off' : 'on')}</select></label>` : ''}
     <label>Theme<select id="setTheme">${opts([['auto', 'Match my device'], ['light', 'Light'], ['dark', 'Dark']], S.theme || 'auto')}</select></label>
     <label>Easier reading<select id="setEasy">${opts([['', 'Off'], ['on', 'On: bigger text, more spacing'], ['font', 'On, with a clearer font']], S.easyRead || '')}</select></label>
+    <label>Video sound<select id="setSound">${opts([['all', 'Voice and sounds'], ['voice', 'Voice only'], ['fx', 'Sounds only'], ['off', 'Off']], S.sound || 'all')}</select></label>
     <label>Read-aloud buttons<select id="setSpeak">${opts([['on', 'On (🔊 on every question)'], ['off', 'Off']], S.speak || 'on')}</select></label>
     <label>Reading speed<select id="setRate">${opts([['0.8', 'Slower'], ['1', 'Normal'], ['1.2', 'Faster']], S.speakRate || 1)}</select></label>
     <label>Test date<input type="date" id="setDate" value="${/^\d{4}-\d\d-\d\d$/.test(S.testDate) ? S.testDate : ''}"></label>
@@ -43,6 +44,7 @@ function build() {
   on('setBoth', (v, e) => changeLang('langBoth', v !== 'off', e, S.langBoth === false ? 'off' : 'on'));
   on('setTheme', (v) => { set('theme', v); DT_THEME.apply(); });
   on('setEasy', (v) => { set('easyRead', v); DT_THEME.apply(); });
+  on('setSound', (v) => { set('sound', v); if (window.DT_SOUND) DT_SOUND.change(v); });
   on('setRemind', (v) => { set('remind', v); if (window.DT_REMIND) DT_REMIND.schedule(); });
   [['setSpeak', 'speak'], ['setRate', 'speakRate'], ['setDate', 'testDate'], ['setGoal', 'goal', Number]].forEach(([id, k, f]) => on(id, (v) => { set(k, f ? f(v) : v); dirty = true; }));
   $('setClose').onclick = close;

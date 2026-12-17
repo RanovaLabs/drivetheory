@@ -1,4 +1,4 @@
-/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4919 of 5446 translated. */
+/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4927 of 5454 translated. */
 window.I18N_DATA = {
 "name": "Română (Romanian)",
 "dir": "ltr",
@@ -5175,7 +5175,6 @@ window.I18N_DATA = {
 "Another case study": "Alt studiu de caz",
 "Review again": "Recapitulează din nou",
 "Another session": "Altă sesiune",
-"Back": "Înapoi",
 "Back to the start": "Înapoi la început",
 "See my score": "Vezi-mi scorul",
 "Practice round complete.": "Runda de exersare s-a încheiat.",
@@ -5467,6 +5466,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "Contează chestionarele de lecție, rundele de exerciții și testele de probă.",
 "Set your test date to see a countdown.": "Setează data examenului ca să vezi numărătoarea inversă.",
 "This reloads the page and you will lose the test you are doing. Change it now?": "Pagina se va reîncărca și vei pierde testul pe care îl faci acum. Schimbi acum?",
+"Video sound": "Sunetul videoclipurilor",
+"Voice and sounds": "Voce și sunete",
+"Voice only": "Doar voce",
+"Sounds only": "Doar sunete",
+"Mute": "Dezactivează sunetul",
+"Turn sound on": "Activează sunetul",
+"Back": "Înapoi",
+"A cyclist is riding at about 11 mph.": "Un biciclist merge cu aproximativ 11 mph.",
 "Pass your theory test": "Treci testul teoretic",
 "Set your test date": "Setează data testului",
 "in a row": "la rând",

@@ -1,4 +1,4 @@
-/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4919 of 5446 translated. */
+/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4927 of 5454 translated. */
 window.I18N_DATA = {
 "name": "বাংলা (Bengali)",
 "dir": "ltr",
@@ -5175,7 +5175,6 @@ window.I18N_DATA = {
 "Another case study": "আরেকটি কেস স্টাডি",
 "Review again": "আবার রিভিউ করুন",
 "Another session": "আরেকটি সেশন",
-"Back": "ফিরে যান",
 "Back to the start": "শুরুতে ফিরে যান",
 "See my score": "আমার নম্বর দেখুন",
 "Practice round complete.": "অনুশীলন পর্ব শেষ।",
@@ -5467,6 +5466,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "পাঠের কুইজ, অনুশীলন রাউন্ড আর মক টেস্ট সবই গোনা হয়।",
 "Set your test date to see a countdown.": "কাউন্টডাউন দেখতে আপনার টেস্টের তারিখ দিন।",
 "This reloads the page and you will lose the test you are doing. Change it now?": "এতে পাতাটি আবার লোড হবে এবং আপনি যে টেস্টটি দিচ্ছেন তা হারিয়ে যাবে। এখনই বদলাবেন?",
+"Video sound": "ভিডিওর শব্দ",
+"Voice and sounds": "কণ্ঠ ও শব্দ",
+"Voice only": "শুধু কণ্ঠ",
+"Sounds only": "শুধু শব্দ",
+"Mute": "শব্দ বন্ধ করুন",
+"Turn sound on": "শব্দ চালু করুন",
+"Back": "ফিরে যান",
+"A cyclist is riding at about 11 mph.": "একজন সাইকেল আরোহী প্রায় 11 mph গতিতে চলছেন।",
 "Pass your theory test": "আপনার থিওরি টেস্টে পাস করুন",
 "Set your test date": "আপনার টেস্টের তারিখ দিন",
 "in a row": "টানা",

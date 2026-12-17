@@ -32,6 +32,7 @@
     return null;
   }
   I.t = (s) => { const t = look(norm(String(s))); return t != null ? t : s; };
+  I.plain = (s) => { const t = look(norm(String(s))); if (t == null) { rec(norm(String(s))); return null; } const d = document.createElement('div'); d.innerHTML = t.replace(TAG, '').replace(SEE3D, ''); return d.textContent; }; // the translation alone as plain text, or null
 
   function rec(k) {
     if (!collect || k.length < 2 || !/[A-Za-z]{2}/.test(k)) return;
@@ -128,6 +129,6 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   const base = location.pathname.indexOf('/lessons/') >= 0 ? '../' : '';
-  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=28"><\/script>');
+  if (lang && /^[a-z]{2,3}$/.test(lang)) document.write('<script src="' + base + 'js/i18n/' + lang + '.js?v=29"><\/script>');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

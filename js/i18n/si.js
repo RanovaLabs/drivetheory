@@ -1,4 +1,4 @@
-/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4346 of 5446 translated. */
+/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4354 of 5454 translated. */
 window.I18N_DATA = {
 "name": "සිංහල (Sinhala)",
 "dir": "ltr",
@@ -4587,7 +4587,6 @@ window.I18N_DATA = {
 "Another case study": "තවත් සිද්ධි අධ්‍යයනයක්",
 "Review again": "නැවත බලන්න",
 "Another session": "තවත් සැසියක්",
-"Back": "ආපසු",
 "Back to the start": "ආරම්භයට ආපසු",
 "See my score": "මගේ ලකුණු බලන්න",
 "Practice round complete.": "පුහුණු වටය සම්පූර්ණයි.",
@@ -4894,6 +4893,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "පාඩම් ප්‍රශ්නාවලි, පුහුණු වට සහ ආදර්ශ පරීක්ෂණ සියල්ල ගණන් ගනී.",
 "Set your test date to see a countdown.": "ඉතිරි දින ගණන බැලීමට ඔබේ පරීක්ෂණ දිනය සකසන්න.",
 "This reloads the page and you will lose the test you are doing. Change it now?": "මෙයින් පිටුව නැවත පූරණය වන අතර ඔබ දැන් කරන පරීක්ෂණය අහිමි වේ. දැන් වෙනස් කරන්නද?",
+"Video sound": "වීඩියෝ ශබ්දය",
+"Voice and sounds": "කටහඬ සහ ශබ්ද",
+"Voice only": "කටහඬ පමණයි",
+"Sounds only": "ශබ්ද පමණයි",
+"Mute": "ශබ්දය නිහඬ කරන්න",
+"Turn sound on": "ශබ්දය ක්‍රියාත්මක කරන්න",
+"Back": "ආපසු",
+"A cyclist is riding at about 11 mph.": "පාපැදිකරුවෙක් 11 mph පමණ වේගයෙන් යයි.",
 "Pass your theory test": "ඔබේ න්‍යාය පරීක්ෂණය සමත් වන්න",
 "Set your test date": "ඔබේ පරීක්ෂණ දිනය යොදන්න",
 "in a row": "එක දිගට",

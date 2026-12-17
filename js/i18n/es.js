@@ -1,4 +1,4 @@
-/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4919 of 5446 translated. */
+/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4927 of 5454 translated. */
 window.I18N_DATA = {
 "name": "Español (Spanish)",
 "dir": "ltr",
@@ -5175,7 +5175,6 @@ window.I18N_DATA = {
 "Another case study": "Otro caso práctico",
 "Review again": "Repasar otra vez",
 "Another session": "Otra sesión",
-"Back": "Atrás",
 "Back to the start": "Volver al principio",
 "See my score": "Ver mi puntuación",
 "Practice round complete.": "Ronda de práctica terminada.",
@@ -5467,6 +5466,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "Cuentan los cuestionarios de las lecciones, las rondas de práctica y los exámenes de prueba.",
 "Set your test date to see a countdown.": "Indique la fecha de su examen para ver una cuenta atrás.",
 "This reloads the page and you will lose the test you are doing. Change it now?": "Esto vuelve a cargar la página y perderá el examen que está haciendo. ¿Cambiarlo ahora?",
+"Video sound": "Sonido de los vídeos",
+"Voice and sounds": "Voz y sonidos",
+"Voice only": "Solo voz",
+"Sounds only": "Solo sonidos",
+"Mute": "Silenciar",
+"Turn sound on": "Activar el sonido",
+"Back": "Atrás",
+"A cyclist is riding at about 11 mph.": "Un ciclista circula a unas 11 mph.",
 "Pass your theory test": "Aprueba tu examen teórico",
 "Set your test date": "Pon la fecha de tu examen",
 "in a row": "seguidos",

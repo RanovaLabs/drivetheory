@@ -1,4 +1,4 @@
-/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4919 of 5446 translated. */
+/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4927 of 5454 translated. */
 window.I18N_DATA = {
 "name": "العربية (Arabic)",
 "dir": "rtl",
@@ -5175,7 +5175,6 @@ window.I18N_DATA = {
 "Another case study": "دراسة حالة أخرى",
 "Review again": "راجع مرة أخرى",
 "Another session": "جلسة أخرى",
-"Back": "رجوع",
 "Back to the start": "العودة إلى البداية",
 "See my score": "اعرض نتيجتي",
 "Practice round complete.": "اكتملت جولة التدريب.",
@@ -5467,6 +5466,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "الاختبارات القصيرة للدروس وجولات التدريب والاختبارات التجريبية كلها تُحتسب.",
 "Set your test date to see a countdown.": "حدّد موعد اختبارك لترى العد التنازلي.",
 "This reloads the page and you will lose the test you are doing. Change it now?": "سيؤدي هذا إلى إعادة تحميل الصفحة وستفقد الاختبار الذي تجريه الآن. هل تريد التغيير الآن؟",
+"Video sound": "صوت الفيديو",
+"Voice and sounds": "التعليق الصوتي والمؤثرات",
+"Voice only": "التعليق الصوتي فقط",
+"Sounds only": "المؤثرات فقط",
+"Mute": "كتم الصوت",
+"Turn sound on": "تشغيل الصوت",
+"Back": "رجوع",
+"A cyclist is riding at about 11 mph.": "راكب دراجة يسير بسرعة نحو 11 mph.",
 "Pass your theory test": "اجتز اختبارك النظري",
 "Set your test date": "حدّد موعد اختبارك",
 "in a row": "على التوالي",

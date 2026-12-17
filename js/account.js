@@ -80,7 +80,9 @@ const snapshot = () => { const o = {}; SYNC.forEach((k) => { const v = read(k, u
 /* ---- talking to the Worker ---- */
 const acct = () => read(ACC, null);
 async function api(path, opt = {}) {
-  const a = acct(), res = await fetch(url() + path, { method: opt.method || 'GET', keepalive: !!opt.keepalive, headers: { 'Content-Type': 'application/json', ...(a && a.token ? { Authorization: 'Bearer ' + a.token } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+  const a = acct(), stop = window.AbortController ? new AbortController() : null, late = setTimeout(() => stop && stop.abort(), 20000); let res; // a connection that hangs counts as none
+  try { res = await fetch(url() + path, { signal: stop ? stop.signal : undefined, method: opt.method || 'GET', keepalive: !!opt.keepalive, headers: { 'Content-Type': 'application/json', ...(a && a.token ? { Authorization: 'Bearer ' + a.token } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined }); }
+  catch (e) { console.warn('network', e); return { status: 0, body: { error: 'network' } }; } finally { clearTimeout(late); }
   const body = await res.json().catch(() => ({}));
   if (res.status === 401 && a) { signOutLocal(); render(); }
   return { status: res.status, body };
@@ -134,6 +136,7 @@ const schedule = () => { if (applying || !acct()) return; clearTimeout(timer); t
 const SP = Storage.prototype, setI = SP.setItem, remI = SP.removeItem;
 SP.setItem = function (k, v) { setI.call(this, k, v); if (this === LS && SYNC.includes(k)) schedule(); };
 SP.removeItem = function (k) { remI.call(this, k); if (this === LS && SYNC.includes(k)) schedule(); };
+window.addEventListener('online', () => { if (acct()) sync(); }); // back on the internet: save what was done without it
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer) { clearTimeout(timer); timer = 0; sync({ keepalive: true }); } });
 
 /* ---- signing in ---- */
@@ -175,14 +178,14 @@ async function signIn(provider) {
     await finish(provider, got);
   } catch (e) {
     const m = String(e && (e.message || e.error) || e);
-    setMsg(/cancel|closed|1001|popup_closed|user/i.test(m) ? '' : 'Sign-in didn’t work. Please try again.');
+    setMsg(navigator.onLine === false || /Could not load/.test(m) ? 'That didn’t work. Please check your connection and try again.' : /cancel|closed|1001|popup_closed|user/i.test(m) ? '' : 'Sign-in didn’t work. Please try again.');
     console.warn('sign in', e);
   }
 }
 async function finish(provider, got) {
   setMsg('Signing in…');
   const r = await api('/auth', { method: 'POST', body: { provider, idToken: got.idToken, code: got.code || undefined } });
-  if (r.status !== 200) { setMsg('Sign-in didn’t work. Please try again.'); return; }
+  if (r.status !== 200) { setMsg(r.status ? 'Sign-in didn’t work. Please try again.' : 'That didn’t work. Please check your connection and try again.'); return; }
   const u = r.body.user, last = read(LAST, null), same = last && last.uid === u.id;
   // same account as last time on this device: carry on from where it left off, so nothing is counted twice
   write(ACC, { token: r.body.token, user: { id: u.id, provider, name: got.name || u.name || '', email: u.email || '' }, base: same ? last.base : {}, version: same ? last.version : undefined });
@@ -264,7 +267,7 @@ function render() {
   on('acctT', () => signIn('test'));
   on('acctSync', async () => { const b = document.getElementById('acctSync'); b.disabled = true; const ch = await sync({ pull: true }); b.disabled = false; if (ch) location.reload(); });
   on('acctOut', signOut); on('acctDel', deleteAccount);
-  const slot = document.getElementById('acctGslot'); if (slot) googleWeb(slot).catch((e) => console.warn('google', e));
+  const slot = document.getElementById('acctGslot'); if (slot) googleWeb(slot).catch((e) => { console.warn('google', e); setMsg('That didn’t work. Please check your connection and try again.'); });
   renderStatus();
 }
 

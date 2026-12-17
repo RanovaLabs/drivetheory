@@ -32,10 +32,10 @@ function tractor(W) {
 }
 
 function cyclist(W) {
-  K.street(W, { z0: 320, z1: -520, centre: 'double' }); K.town(W, { z0: 280, z1: -480, seed: 9 });
+  K.street(W, { z0: 320, z1: -520 }); K.town(W, { z0: 280, z1: -480, seed: 9 });
   W.sign(DT.SIGN.speed(30), -K.HW - 1.2, 260, 0, { w: 0.75 });
   const vS = DT.mph(11), tOut = 6.5, xC = -K.HW + 0.85;
-  const gap = 1.5, xPass = xC + 0.3 + gap + 0.9;
+  const gap = 1.55, xPass = xC + 0.3 + gap + 0.9;
   const r = overtakeRun(W, { make: () => K.cyclist({ top: 0x00897b }), vSlow: vS, zSlow0: 140, xSlow: xC, gap0: 12, tOut, vPass: DT.mph(22), acc: 1.4, xFollow: -LN, xPass, outLen: 24, inLen: 26, clear: 9 });
   const me = K.me(W, r.path, r.m, { signals: [[0, null], [tOut - 1.6, 'right'], [r.tIn, null]] });
   // live gap label: side-to-side space between you and the cyclist
@@ -43,14 +43,13 @@ function cyclist(W) {
   W.updaters.push(() => {
     const side = Math.abs(me.x - r.slow.x) - 0.9 - 0.3, along = Math.abs(me.z - r.slow.z);
     const show = along < 7 && side > 0.6; lab.visible = zoneM.visible = show;
-    if (show) { lab.position.set((me.x + r.slow.x) / 2, 3.2, r.slow.z); const ft = DT.toFt(side); lab.set(`Gap ${ft.toFixed(1)} ft`, ft >= 4.9 ? 'rgba(30,142,62,.92)' : 'rgba(198,40,40,.92)'); zoneM.scale.x = side / gap; zoneM.position.set(r.slow.x + 0.3 + side / 2, 0.1, r.slow.z); }
+    if (show) { lab.position.set((me.x + r.slow.x) / 2, 3.2, r.slow.z); const ft = DT.toFt(side); lab.set(`About ${Math.round(ft)} ft`, ft >= 4.95 ? 'rgba(30,142,62,.92)' : 'rgba(198,40,40,.92)'); zoneM.scale.x = side / gap; zoneM.position.set(r.slow.x + 0.3 + side / 2, 0.1, r.slow.z); }
   });
   K.car(W, K.south(LN, -520), DT.motion(DT.mph(28), 0, 520 + r.zL0 - (vS + DT.mph(28)) * 3.5).cruise(3000), { color: 0x6d4c41 });
   return { duration: Math.ceil(r.tIn + 5), focus: me, camera: 'above', overview: { follow: true, yaw: 0.35, pitch: 0.7, dist: 30 },
     steps: [
-      { t: 0, text: 'A cyclist is riding at about 11 mph. There are <b>double white lines</b> with the solid line on your side.' },
-      { t: 2, text: 'Normally you must not cross a solid line on your side — but you <b>may</b> to pass a cyclist going at 10 mph or less, if it is safe.' },
-      { t: 3.5, text: 'Wait until the car coming the other way has passed.' },
+      { t: 0, text: 'A cyclist is riding at about 11 mph.' },
+      { t: 2, text: 'Wait until the car coming the other way has passed.' },
       { t: tOut - 2.4, tag: 'M', text: 'Mirrors, then signal right.' },
       { t: tOut, tag: 'M', text: 'Move out wide. At speeds up to 30 mph leave <b>at least 5 feet</b>; more at higher speeds.' },
       { t: r.tBack - 1.6, text: 'Pass slowly and smoothly. Watch for the cyclist moving out to avoid a drain or pothole.' },
@@ -60,7 +59,7 @@ function cyclist(W) {
 
 window.SCENES = [
   { id: 'tractor', title: 'Overtaking a tractor', summary: 'Wait for a safe gap, then <b>mirrors – signal – manoeuvre</b>, pass briskly and don’t cut in.', build: tractor },
-  { id: 'cyclist', title: 'Passing a cyclist', summary: 'Leave <b>at least 5 feet</b> at up to 30 mph — even across a solid white line if they are doing 10 mph or less.', build: cyclist },
+  { id: 'cyclist', title: 'Passing a cyclist', summary: 'Leave <b>at least 5 feet</b> at up to 30 mph, and more at higher speeds.', build: cyclist },
 ];
 
 window.LESSON = {

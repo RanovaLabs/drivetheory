@@ -653,7 +653,7 @@ DT.vehicle = function (opt = {}) {
     chev = new T.Sprite(new T.SpriteMaterial({ map: ct, depthTest: false, transparent: true, fog: false })); chev.scale.set(1.6, 1.6, 1); chev.position.set(0, H + 1.4, 0); chev.renderOrder = 30; chev.visible = false; g.add(chev);
   }
   g.userData = {
-    length: L, width: W, height: H,
+    siren: opt.blueOn || null, length: L, width: W, height: H,
     // first-person eye point in local space (x right, z rearwards); the car interior replaces the cabin shell
     eye: interior ? { x: 0.38, y: 1.27, z: 0.12 } : { x: 0.45, y: Math.min(H - 0.35, H * 0.82), z: frontZ + 1.2 },
     cleanEye: interior ? { x: 0.36, y: 1.36, z: -0.2 } : null,
@@ -790,7 +790,7 @@ class Player {
     this.t = 0; this.dur = 10; this.playing = false; this.camMode = 'above'; this.orbit = { tx: 0, tz: 0, yaw: 0, pitch: 0.9, dist: 80 }; this.snap = true;
     this._drag(); new ResizeObserver(() => this._size()).observe(this.vp); this._size();
     this.scenarios = []; this.last = performance.now(); this.rt = 0;
-    this.setEnv('day');
+    this.setEnv('day'); if (window.DT_SOUND) DT_SOUND.attach(this); // voice and driving sounds (js/sound.js)
     const loop = (now) => { const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now; this.rt += dt; this._tick(dt); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     document.addEventListener('keydown', (e) => { if (e.code === 'Space' && document.activeElement === document.body) { e.preventDefault(); this.toggle(); } });
@@ -893,10 +893,10 @@ class Player {
     if (this.onload) this.onload(def, sc);
     if (this._auto !== false) this.play();
   }
-  play() { if (this.t >= this.dur - 0.01) this.seek(0); this.playing = true; this.playBtn.textContent = '❚❚ Pause'; }
-  pause() { this.playing = false; this.playBtn.textContent = this.t >= this.dur - 0.01 ? '↺ Again' : '▶ Play'; }
+  play() { if (this.t >= this.dur - 0.01) this.seek(0); this.playing = true; this.playBtn.textContent = '❚❚ Pause'; if (this.sound) this.sound.play(); }
+  pause() { this.playing = false; this.playBtn.textContent = this.t >= this.dur - 0.01 ? '↺ Again' : '▶ Play'; if (this.sound) this.sound.pause(); }
   toggle() { this.playing ? this.pause() : this.play(); }
-  seek(t) { this._drawn = 0; this.t = DT.clamp(t, 0, this.dur); this.snap = true; this._apply(); this._camera(0); this.renderer.render(this.scene, this.cam); }
+  seek(t) { if (this.sound) this.sound.seek(); this._drawn = 0; this.t = DT.clamp(t, 0, this.dur); this.snap = true; this._apply(); this._camera(0); this.renderer.render(this.scene, this.cam); }
   _apply() {
     if (!this.world) return; this.world.update(this.t, this.rt); if (this.sc.update) this.sc.update(this.t, this.rt);
     this.slider.value = Math.round(this.t / this.dur * 1000); this.timeEl.textContent = this.t.toFixed(1) + ' / ' + this.dur.toFixed(0) + ' s';
@@ -914,8 +914,8 @@ class Player {
     // a still picture (before the first play, and behind the hazard clip list) is drawn a few times and then left alone, so the phone stays quick
     const c = this.root.classList, still = !this.playing && (c.contains('still') || c.contains('hp-idle'));
     if (!still) this._drawn = 0; else if ((this._drawn = (this._drawn || 0) + 1) > 4) return;
-    if (this.playing) { this.t += dt * parseFloat(this.rate.value); if (this.t >= this.dur) { this.t = this.dur; this._apply(); this.pause(); } }
-    this._apply(); this._camera(dt);
+    if (this.playing) { const nt = this.t + dt * parseFloat(this.rate.value); this.t = this.sound ? this.sound.until(nt) : nt; if (this.t >= this.dur) { this.t = this.dur; this._apply(); this.pause(); } }
+    this._apply(); this._camera(dt); if (this.sound) this.sound.tick();
     if (this.rain.visible) { const p = this.cam.position; this.rain.position.set(p.x, p.y - 20 + ((-this.rt * 22) % 20 + 20) % 20 - 10, p.z); }
     this.renderer.render(this.scene, this.cam);
   }

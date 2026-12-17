@@ -209,7 +209,7 @@ html.i18n-only.i18n-ur .v2 #quiz{line-height:2}
 /* "Unlock everything" (js/plan.js) */
 .v2 .lock{flex:none;vertical-align:-.16em}
 .v2 .pick .lock{margin-inline-start:auto;color:var(--muted2)}
-.v2 .player[data-locked] :is(.tabs,.fs-btn){display:none!important}
+.v2 .player[data-locked] :is(.tabs,.fs-btn,.snd-btn){display:none!important}
 .v2 .player[data-locked] .poster span{padding:0}
 .plan-dlg{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;padding:26px 24px 20px;border:0;border-radius:26px;background:var(--card);color:var(--ink);overflow:auto;text-align:center}
 .plan-dlg::backdrop{background:rgba(10,15,25,.6)}

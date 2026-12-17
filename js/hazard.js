@@ -60,14 +60,14 @@ function click() {
   if (!run || run.state !== 'play') return; const t = P.t; run.clicks.push(t);
   const f = document.createElement('span'); f.className = 'flag'; f.textContent = '⚑'; f.style.left = (t / P.dur * 100) + '%'; bar.append(f);
 }
-P.vp.addEventListener('pointerdown', (e) => { if (e.target.closest('.fs-btn,.poster,.hp-back')) return; if (!run || run.state === 'review' || wrap.classList.contains('hp-idle')) return; e.stopPropagation(); e.preventDefault(); click(); }, true);
+P.vp.addEventListener('pointerdown', (e) => { if (e.target.closest('.fs-btn,.snd-btn,.poster,.hp-back')) return; if (!run || run.state === 'review' || wrap.classList.contains('hp-idle')) return; e.stopPropagation(); e.preventDefault(); click(); }, true);
 P.vp.addEventListener('wheel', (e) => { if (run && run.state !== 'review') { e.stopPropagation(); e.preventDefault(); } }, { capture: true, passive: false });
 window.addEventListener('keydown', (e) => { if (run && run.state === 'play' && (e.code === 'Space' || e.key === ' ')) { e.preventDefault(); e.stopImmediatePropagation(); click(); } }, true);
 setInterval(() => { if (run && run.state === 'play' && !P.playing && P.t >= P.dur - 0.01) finish(); }, 100);
 
 /* ---- review replays: notes pop up as the hazard starts and at each of your clicks ---- */
 let review = null, toastT = 0;
-function note(html, ms) { toast.innerHTML = html; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), ms || 1800); }
+function note(html, ms) { if (window.DT_SOUND) DT_SOUND.say(html.replace('⚑', '')); toast.innerHTML = html; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), ms || 1800); }
 function replay(cam) {
   window.HP_REVEAL = true;
   if (cam === 'above') { // closer than the usual bird's eye: just behind and above your car, looking up the road
@@ -104,6 +104,7 @@ function finish() {
     <p class="section-note">Green: 5 points. Red: 1 point. ⚑ Your taps.</p></div>
     <div class="mock-nav hp-nav"><button class="btn sec" id="watch">Watch again, hazard marked</button><button class="btn sec" id="above">Watch from above</button><button class="btn sec" id="when">Show when to click</button>${next ? `<button class="btn" id="next">Next clip →</button>` : `<button class="btn" id="list">See all my scores</button>`}</div>`;
   review = { hz, clicks: run.clicks.slice(), ch, last: 0 };
+  if (window.DT_SOUND) DT_SOUND.say(hz.map((h) => esc(h.what) + '.').join(' ').replace(/\.\./g, '.')); // what the hazard was
   box.querySelector('#watch').onclick = () => replay('driver');
   box.querySelector('#above').onclick = () => replay('above');
   box.querySelector('#when').onclick = showWhen;
@@ -113,7 +114,7 @@ function finish() {
 
 /* ---- clip list and totals ---- */
 function list() {
-  run = null; queue = []; review = null; window.HP_REVEAL = false; P.pause(); toast.classList.remove('on'); wrap.classList.remove('hp-test', 'hp-review'); wrap.classList.add('hp-idle'); bar.innerHTML = '';
+  if (window.DT_SOUND) DT_SOUND.hush(); run = null; queue = []; review = null; window.HP_REVEAL = false; P.pause(); toast.classList.remove('on'); wrap.classList.remove('hp-test', 'hp-review'); wrap.classList.add('hp-idle'); bar.innerHTML = '';
   const done = Object.keys(results), got = done.reduce((a, k) => a + results[k].pts, 0), max = done.reduce((a, k) => a + results[k].max, 0);
   box.innerHTML = `
     <div class="picks hp-list">${HP_CLIPS.map((c, i) => `<button type="button" class="pick" data-id="${c.id}"${PLAN.clip(i) ? '' : ' data-locked'}><i>${i + 1}</i><h2>${esc(c.title)}</h2>${best[c.id] !== undefined ? `<b>${best[c.id]} / ${c.id === 'country' ? 10 : 5}</b>` : ''}${PLAN.clip(i) ? '' : PLAN.lock(22)}</button>`).join('')}</div>

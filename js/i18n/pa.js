@@ -1,4 +1,4 @@
-/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4919 of 5446 translated. */
+/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4927 of 5454 translated. */
 window.I18N_DATA = {
 "name": "ਪੰਜਾਬੀ (Punjabi)",
 "dir": "ltr",
@@ -5175,7 +5175,6 @@ window.I18N_DATA = {
 "Another case study": "ਇੱਕ ਹੋਰ ਕੇਸ ਸਟੱਡੀ",
 "Review again": "ਦੁਬਾਰਾ ਦੁਹਰਾਓ",
 "Another session": "ਇੱਕ ਹੋਰ ਸੈਸ਼ਨ",
-"Back": "ਪਿੱਛੇ",
 "Back to the start": "ਸ਼ੁਰੂ ਵਿੱਚ ਵਾਪਸ",
 "See my score": "ਮੇਰੇ ਅੰਕ ਦੇਖੋ",
 "Practice round complete.": "ਅਭਿਆਸ ਦੌਰ ਪੂਰਾ।",
@@ -5467,6 +5466,14 @@ window.I18N_DATA = {
 "Lesson quizzes, practice rounds and mock tests all count.": "ਪਾਠ ਕੁਇਜ਼, ਅਭਿਆਸ ਦੌਰ ਅਤੇ ਮੌਕ ਟੈਸਟ ਸਭ ਗਿਣੇ ਜਾਂਦੇ ਹਨ।",
 "Set your test date to see a countdown.": "ਕਾਊਂਟਡਾਊਨ ਦੇਖਣ ਲਈ ਆਪਣੀ ਟੈਸਟ ਦੀ ਤਾਰੀਖ਼ ਸੈੱਟ ਕਰੋ।",
 "This reloads the page and you will lose the test you are doing. Change it now?": "ਇਸ ਨਾਲ ਪੰਨਾ ਦੁਬਾਰਾ ਲੋਡ ਹੋਵੇਗਾ ਅਤੇ ਜੋ ਟੈਸਟ ਤੁਸੀਂ ਦੇ ਰਹੇ ਹੋ ਉਹ ਗੁਆਚ ਜਾਵੇਗਾ। ਹੁਣੇ ਬਦਲਣਾ ਹੈ?",
+"Video sound": "ਵੀਡੀਓ ਦੀ ਆਵਾਜ਼",
+"Voice and sounds": "ਬੋਲ ਅਤੇ ਧੁਨੀਆਂ",
+"Voice only": "ਸਿਰਫ਼ ਬੋਲ",
+"Sounds only": "ਸਿਰਫ਼ ਧੁਨੀਆਂ",
+"Mute": "ਆਵਾਜ਼ ਬੰਦ ਕਰੋ",
+"Turn sound on": "ਆਵਾਜ਼ ਚਾਲੂ ਕਰੋ",
+"Back": "ਪਿੱਛੇ",
+"A cyclist is riding at about 11 mph.": "ਇੱਕ ਸਾਈਕਲ ਸਵਾਰ ਲਗਭਗ 11 mph 'ਤੇ ਚੱਲ ਰਿਹਾ ਹੈ।",
 "Pass your theory test": "ਆਪਣਾ ਥਿਊਰੀ ਟੈਸਟ ਪਾਸ ਕਰੋ",
 "Set your test date": "ਆਪਣੇ ਟੈਸਟ ਦੀ ਤਾਰੀਖ ਪਾਓ",
 "in a row": "ਲਗਾਤਾਰ",
