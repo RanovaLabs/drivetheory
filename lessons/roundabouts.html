@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Roundabouts — Drive Theory 3D</title>
 <link rel="stylesheet" href="../css/style.css?v=45">
-<link rel="stylesheet" href="../css/view.css?v=2">
-<script src="../js/app.js?v=46"></script>
+<link rel="stylesheet" href="../css/view.css?v=3">
+<script src="../js/app.js?v=48"></script>
 </head>
 <body class="v2">
 <header class="topbar"><div class="wrap">
@@ -65,16 +65,15 @@
   <div class="nextprev"><a href="../index.html#lessons"><small>Back to</small>All lessons</a><a class="next" href="junctions.html"><small>Next lesson</small>Junctions &amp; box junctions</a></div>
 </main>
 <footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
+<script src="../js/view.js?v=3"></script>
 <script src="../js/vendor/three.min.js?v=149"></script>
 <script src="../js/progress.js?v=108"></script>
 <script src="../js/topics.js?v=109"></script>
-<script src="../js/engine.js?v=110"></script>
+<script src="../js/engine.js?v=111"></script>
 <script src="../js/scenes/roundabouts.js?v=108"></script>
 <script src="../js/quizcore.js?v=108"></script>
-<script src="../js/view.js?v=2"></script>
 <script>
-const P = window.P = new DT.Player('#player');
-VIEW.lesson(P, () => P.setScenarios(SCENES), QUIZ_CORE.roundabouts);
+VIEW.lesson((P) => P.setScenarios(SCENES), QUIZ_CORE.roundabouts);
 </script>
 </body>
 </html>

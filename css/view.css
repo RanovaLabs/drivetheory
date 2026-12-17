@@ -81,6 +81,10 @@ html:not(.dark) body.v2[data-show=home] .topbar{--ink2:#0c2238;--soft:#ffffffb3}
 .v2 .player .controls button{min-height:44px}
 .v2 .player :is(.steps,.hint,.scen-sum,.controls select:last-child){display:none!important}
 .v2 .player .tabs button.on,.v2 .player .controls button:not(.sec),html.dark .v2 .player .tabs button.on,html.dark .v2 .player .controls button:not(.sec){background:var(--go);border-color:var(--go);color:var(--goink)}
+/* until the 3D scene is built (js/view.js) */
+.v2 #player[aria-busy] .viewport{filter:none}
+.v2 #player[aria-busy] .viewport::after{content:'';position:absolute;inset:0;margin:auto;width:44px;height:44px;border:5px solid #ffffff80;border-top-color:#fff;border-radius:50%;animation:v-spin .9s linear infinite}
+@keyframes v-spin{to{transform:rotate(1turn)}}
 .v2 .poster{position:absolute;inset:0;z-index:7;border:0;padding:0;width:100%;display:grid;place-items:center;cursor:pointer;background:none}
 .v2 .poster span{width:84px;height:84px;border-radius:50%;background:#fffffff2;color:#101418;display:grid;place-items:center;padding-inline-start:6px;transition:transform .15s}
 .v2 .poster:hover span{transform:scale(1.06)}
@@ -226,3 +230,7 @@ html.i18n-only.i18n-ur .v2 #quiz{line-height:2}
 #planMsg:empty{display:none}
 .plan-card{margin:0 0 24px}
 .plan-have{display:flex;gap:10px;align-items:center;font-weight:700;margin:0}
+.no-buy [data-buy]{display:none}
+.hp-back{display:none;position:absolute;left:10px;top:10px;z-index:6;width:44px;height:44px;border:0;border-radius:50%;place-items:center;background:rgba(15,22,35,.72);color:#fff;cursor:pointer}
+.hp-review .hp-back{display:grid}
+.hp-review .hud{left:64px;top:14px}

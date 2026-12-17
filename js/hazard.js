@@ -1,14 +1,14 @@
 /* Hazard perception practice page. Click (or tap, or press Space) when you see a hazard developing.
  * Scoring follows the DVSA idea: each hazard's window is split into five parts, worth 5, 4, 3, 2 and 1;
  * your first click inside the window counts. Clicking too often (a pattern, or constant clicking) scores 0 for the clip. */
-(function () {
+VIEW.player('hp hp-idle', function (P) {
 'use strict';
-const P = window.P = new DT.Player('#player'); P._auto = false; P.cleanDriver = true; // clear windscreen view, like the real test
+P._auto = false; P.cleanDriver = true; // clear windscreen view, like the real test
 const box = document.getElementById('hp'), wrap = document.querySelector('.player');
-wrap.classList.add('hp', 'hp-idle');
 const bar = document.createElement('div'); bar.className = 'hp-bar'; wrap.querySelector('.stagebox').after(bar);
 const over = document.createElement('div'); over.className = 'hp-over'; P.vp.append(over);
 const toast = document.createElement('div'); toast.className = 'hp-toast'; P.vp.append(toast);
+const back = document.createElement('button'); back.type = 'button'; back.className = 'hp-back'; back.setAttribute('aria-label', 'Back'); back.innerHTML = VIEW.icon('left', 24); P.vp.append(back);
 const BEST = 'dt-hp-best', MAX_CLICKS = 12;
 const best = JSON.parse(localStorage.getItem(BEST) || '{}');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -31,21 +31,36 @@ function score(hz, clicks) {
 }
 window.HP_SCORE = { score, cheat }; // exposed for testing
 
+/* ---- back to the clips: the arrow on the result, or the phone's own Back ---- */
+let listY = 0;
+const inClip = () => !!(history.state && history.state.dtClip);
+function leave() { if (inClip()) history.back(); else { list(); scrollTo(0, listY); } } // going back runs the line below
+window.addEventListener('popstate', () => {
+  if (inClip()) { if (!run) history.back(); } // the clip was already closed (in full screen)
+  else if (run && !history.state) { list(); requestAnimationFrame(() => scrollTo(0, listY)); }
+});
+if (inClip()) history.replaceState(null, ''); // after a reload no clip is open
+back.onclick = leave;
+
 /* ---- running a clip ---- */
 function start(id) {
   if (!open(id)) { if (run) list(); PLAN.ask('clip'); return; }
-  window.HP_REVEAL = false; review = null; toast.classList.remove('on'); P.load(id); P.pause(); P.setCam('driver'); P.seek(0);
-  run = { id, clicks: [], state: 'count' }; wrap.classList.remove('hp-idle', 'hp-review'); wrap.classList.add('hp-test');
-  bar.innerHTML = ''; box.innerHTML = `<p class="hp-now"><b>${esc(P.def.title)}</b></p>`;
-  let n = 3; over.textContent = n; over.style.display = 'grid';
-  const iv = setInterval(() => { n--; if (n > 0) { over.textContent = n; return; } clearInterval(iv); over.style.display = 'none'; run.state = 'play'; P.play(); }, 800);
-  P.vp.scrollIntoView({ block: 'center' });
+  if (!run) { listY = scrollY; if (!history.state) history.pushState({ dtClip: 1 }, ''); }
+  window.HP_REVEAL = false; review = null; toast.classList.remove('on'); P.pause();
+  const me = run = { id, clicks: [], state: 'load' }; wrap.classList.remove('hp-idle', 'hp-review'); wrap.classList.add('hp-test');
+  bar.innerHTML = ''; box.innerHTML = `<p class="hp-now"><b>${esc(HP_CLIPS.find((c) => c.id === id).title)}</b></p>`;
+  over.textContent = '…'; over.style.display = 'grid'; P.vp.scrollIntoView({ block: 'center' });
+  DT.afterPaint(() => { if (run !== me) return; P.load(id); P.pause(); P.setCam('driver'); P.seek(0); me.state = 'count'; count(me); }); // the answer to the tap shows first, then the clip is built
+}
+function count(me) {
+  let n = 3; over.textContent = n;
+  const iv = setInterval(() => { n--; if (n > 0) { over.textContent = n; return; } clearInterval(iv); if (run !== me) return; over.style.display = 'none'; me.state = 'play'; P.play(); }, 800);
 }
 function click() {
   if (!run || run.state !== 'play') return; const t = P.t; run.clicks.push(t);
   const f = document.createElement('span'); f.className = 'flag'; f.textContent = '⚑'; f.style.left = (t / P.dur * 100) + '%'; bar.append(f);
 }
-P.vp.addEventListener('pointerdown', (e) => { if (e.target.closest('.fs-btn,.poster')) return; if (!run || run.state === 'review' || wrap.classList.contains('hp-idle')) return; e.stopPropagation(); e.preventDefault(); click(); }, true);
+P.vp.addEventListener('pointerdown', (e) => { if (e.target.closest('.fs-btn,.poster,.hp-back')) return; if (!run || run.state === 'review' || wrap.classList.contains('hp-idle')) return; e.stopPropagation(); e.preventDefault(); click(); }, true);
 P.vp.addEventListener('wheel', (e) => { if (run && run.state !== 'review') { e.stopPropagation(); e.preventDefault(); } }, { capture: true, passive: false });
 window.addEventListener('keydown', (e) => { if (run && run.state === 'play' && (e.code === 'Space' || e.key === ' ')) { e.preventDefault(); e.stopImmediatePropagation(); click(); } }, true);
 setInterval(() => { if (run && run.state === 'play' && !P.playing && P.t >= P.dur - 0.01) finish(); }, 100);
@@ -93,7 +108,7 @@ function finish() {
   box.querySelector('#above').onclick = () => replay('above');
   box.querySelector('#when').onclick = showWhen;
   const nb = box.querySelector('#next'); if (nb) nb.onclick = () => start(queue.shift());
-  const lb = box.querySelector('#list'); if (lb) lb.onclick = list;
+  const lb = box.querySelector('#list'); if (lb) lb.onclick = leave;
 }
 
 /* ---- clip list and totals ---- */
@@ -112,4 +127,4 @@ const test = () => { for (const k in results) delete results[k]; if (PLAN.free()
 const poster = VIEW.poster('Start a test'); P.vp.append(poster); poster.onclick = document.getElementById('test').onclick = test;
 if (PLAN.free()) document.getElementById('test').textContent = 'Play the 3 free clips';
 list();
-})();
+});

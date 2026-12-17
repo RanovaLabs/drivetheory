@@ -5175,6 +5175,7 @@ window.I18N_DATA = {
 "Another case study": "Alt studiu de caz",
 "Review again": "Recapitulează din nou",
 "Another session": "Altă sesiune",
+"Back": "Înapoi",
 "Back to the start": "Înapoi la început",
 "See my score": "Vezi-mi scorul",
 "Practice round complete.": "Runda de exersare s-a încheiat.",

@@ -5175,6 +5175,7 @@ window.I18N_DATA = {
 "Another case study": "আরেকটি কেস স্টাডি",
 "Review again": "আবার রিভিউ করুন",
 "Another session": "আরেকটি সেশন",
+"Back": "ফিরে যান",
 "Back to the start": "শুরুতে ফিরে যান",
 "See my score": "আমার নম্বর দেখুন",
 "Practice round complete.": "অনুশীলন পর্ব শেষ।",

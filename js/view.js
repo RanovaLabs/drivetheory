@@ -25,10 +25,19 @@ V.poster = (label) => {
   b.innerHTML = '<span><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500l14 8.500-14 8.500z"/></svg></span>'; return b;
 };
 
-/* load: puts the first scene in the player P */
-V.lesson = function (P, load, questions) {
+/* shows the page with an empty picture first, then builds the 3D player; make(P) sets it up */
+V.player = function (cls, make) {
+  const el = $('#player'); el.classList.add('player', ...cls.split(' ')); el.innerHTML = '<div class="stagebox"><div class="viewport"></div></div>'; el.setAttribute('aria-busy', 'true');
+  DT.afterPaint(() => { el.innerHTML = ''; el.removeAttribute('aria-busy'); make(window.P = new DT.Player(el)); window.dispatchEvent(new Event('dt-player')); });
+};
+
+/* load: puts the first scene in the player P; before: anything the page needs to do to P first */
+V.lesson = function (load, questions, before) {
   V.tab('home');
-  const meta = LESSONS.find((L) => location.pathname.endsWith('/' + L.id + '.html')); V.points(meta.points);
+  const meta = LESSONS.find((L) => location.pathname.endsWith('/' + L.id + '.html')); V.points(meta.points); $('#quiz').hidden = true;
+  V.player('still', (P) => { if (before) before(P); lesson(P, meta, () => load(P), questions); });
+};
+function lesson(P, meta, load, questions) {
   /* a still from the middle of the scene, with a play button, until it first plays; after that, choosing another scene plays it */
   const poster = V.poster('Play');
   const play = P.play, cam = P.setCam; let mode = null;
@@ -90,5 +99,5 @@ V.lesson = function (P, load, questions) {
   if (history.state && history.state.dtQuiz) history.replaceState(null, ''); // after a reload the quiz is closed
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) history.back(); });
   root.addEventListener('click', (e) => { if (e.target.closest('.see3d')) { opener = null; close(); history.replaceState(null, ''); } }, true); // "See it in 3D" shows the scene on the page
-};
+}
 })();

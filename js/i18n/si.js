@@ -4587,6 +4587,7 @@ window.I18N_DATA = {
 "Another case study": "තවත් සිද්ධි අධ්‍යයනයක්",
 "Review again": "නැවත බලන්න",
 "Another session": "තවත් සැසියක්",
+"Back": "ආපසු",
 "Back to the start": "ආරම්භයට ආපසු",
 "See my score": "මගේ ලකුණු බලන්න",
 "Practice round complete.": "පුහුණු වටය සම්පූර්ණයි.",

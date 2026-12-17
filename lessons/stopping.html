@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stopping distances — Drive Theory 3D</title>
 <link rel="stylesheet" href="../css/style.css?v=45">
-<link rel="stylesheet" href="../css/view.css?v=2">
-<script src="../js/app.js?v=46"></script>
+<link rel="stylesheet" href="../css/view.css?v=3">
+<script src="../js/app.js?v=48"></script>
 </head>
 <body class="v2">
 <header class="topbar"><div class="wrap">
@@ -57,19 +57,18 @@
   <div class="nextprev"><a href="crossings.html"><small>Previous</small>Pedestrian crossings</a><a class="next" href="motorways.html"><small>Next lesson</small>Motorways</a></div>
 </main>
 <footer><div class="wrap">Study aid only. If anything differs from the Highway Code, the Highway Code is right.</div></footer>
+<script src="../js/view.js?v=3"></script>
 <script src="../js/vendor/three.min.js?v=149"></script>
 <script src="../js/progress.js?v=108"></script>
 <script src="../js/topics.js?v=109"></script>
-<script src="../js/engine.js?v=110"></script>
+<script src="../js/engine.js?v=111"></script>
 <script src="../js/scenes/stopping.js?v=108"></script>
 <script src="../js/quizcore.js?v=108"></script>
-<script src="../js/view.js?v=2"></script>
 <script>
-const P = window.P = new DT.Player('#player');
+let P; // made once the page is on the screen (VIEW.lesson below)
 let mph = 30, cond = 'dry', mode = 'stop';
 const tabs = [{ id: 'stop', title: 'Stopping distance', build: () => {} }, { id: 'two', title: 'Two-second rule', build: () => {} }];
-P.tabs.innerHTML = '';
-tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t.title; b.dataset.id = t.id; b.onclick = () => { mode = t.id; go(); }; P.tabs.append(b); });
+const addTabs = () => tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t.title; b.dataset.id = t.id; b.onclick = () => { mode = t.id; go(); }; P.tabs.append(b); });
 function opts() {
   P.opts.innerHTML = '';
   if (mode !== 'stop') return;
@@ -101,7 +100,7 @@ STOP_TABLE.forEach(r => {
   tr.onclick = () => { mode = 'stop'; mph = r.mph; go(); document.getElementById('player').scrollIntoView({ behavior: 'smooth' }); };
   tb.append(tr);
 });
-VIEW.lesson(P, go, QUIZ_CORE.stopping);
+VIEW.lesson(go, QUIZ_CORE.stopping, (player) => { P = player; addTabs(); });
 </script>
 </body>
 </html>

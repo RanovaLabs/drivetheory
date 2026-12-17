@@ -5175,6 +5175,7 @@ window.I18N_DATA = {
 "Another case study": "Astudiaeth achos arall",
 "Review again": "Adolygu eto",
 "Another session": "Sesiwn arall",
+"Back": "Yn ôl",
 "Back to the start": "Yn ôl i’r dechrau",
 "See my score": "Gweld fy sgôr",
 "Practice round complete.": "Rownd ymarfer wedi’i chwblhau.",

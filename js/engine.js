@@ -717,8 +717,9 @@ function makeSky() {
     const A = p(a0, -5, R), B = p(a1, -5, R), C = p(a1, heights[i + 1], R + 60), D = p(a0, heights[i], R + 60); hp.push(...A, ...B, ...C, ...A, ...C, ...D); }
   const hg = new T.BufferGeometry(); hg.setAttribute('position', new T.Float32BufferAttribute(hp, 3)); hg.computeVertexNormals(); const hills = new T.Mesh(hg, Object.assign(hm, { side: T.DoubleSide })); g.add(hills);
   // clouds
-  const ct = DT.canvasTex('cloud', 256, 128, (c) => { const r2 = rnd(8); for (let k = 0; k < 40; k++) { const x = 40 + r2() * 176, y = 50 + r2() * 40, rr = 18 + r2() * 30; const gr = c.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 256, 128); } });
-  const clouds = new T.Group(); for (let k = 0; k < 26; k++) { const s = new T.Sprite(new T.SpriteMaterial({ map: ct, transparent: true, depthWrite: false, fog: false, opacity: 0.9 })); const a = r() * 6.28, d = 700 + r() * 900; s.position.set(Math.cos(a) * d, 260 + r() * 260, Math.sin(a) * d); const sc = 380 + r() * 420; s.scale.set(sc, sc * 0.4, 1); clouds.add(s); } g.add(clouds);
+  const ct = DT.canvasTex('cloud', 256, 128, (c) => { c.fillStyle = '#000'; c.fillRect(0, 0, 256, 128); const r2 = rnd(8); for (let k = 0; k < 40; k++) { const x = 40 + r2() * 176, y = 50 + r2() * 40, rr = 18 + r2() * 30; const gr = c.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 256, 128); } });
+  if ('colorSpace' in ct) ct.colorSpace = T.NoColorSpace || ''; else ct.encoding = T.LinearEncoding; // a mask on solid black, not a see-through picture: iPhones show coloured specks in those
+  const clouds = new T.Group(); for (let k = 0; k < 26; k++) { const s = new T.Sprite(new T.SpriteMaterial({ alphaMap: ct, transparent: true, depthWrite: false, fog: false, opacity: 0.9 })); const a = r() * 6.28, d = 700 + r() * 900; s.position.set(Math.cos(a) * d, 260 + r() * 260, Math.sin(a) * d); const sc = 380 + r() * 420; s.scale.set(sc, sc * 0.4, 1); clouds.add(s); } g.add(clouds);
   g.userData = { u, hills, clouds, hm };
   return g;
 }
@@ -734,6 +735,12 @@ function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.
 
 const FS_ICON = '<svg class="fs-in" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const FS_TURNED = window.matchMedia('(orientation:portrait) and (max-width:600px)'); // full screen on an upright phone is drawn sideways (same query in style.css)
+
+/* Building a 3D scene keeps a phone busy for a moment. Run it once the page has been drawn, so the last page isn't left frozen on the screen. */
+DT.afterPaint = (fn) => {
+  let done = false; const go = () => { if (!done) { done = true; fn(); } };
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 0))); setTimeout(go, 400); // the second is for pages opened in the background, which get no frames
+};
 
 class Player {
   constructor(mount, opt = {}) {
@@ -767,7 +774,8 @@ class Player {
     if ('outputColorSpace' in R) R.outputColorSpace = 'srgb'; else R.outputEncoding = T.sRGBEncoding;
     R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
     R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-    this.vp.prepend(R.domElement);
+    this.vp.prepend(R.domElement); document.addEventListener('visibilitychange', () => { this._drawn = 0; });
+    R.domElement.addEventListener('webglcontextrestored', () => setTimeout(() => { if (this.env) this.setEnv(this.env); this._drawn = 0; }, 0)); // phones can take the picture's memory away (a long time in the background, or short of memory): make the reflections again
     const S = this.scene = new T.Scene(); S.fog = new T.Fog(0xd6e6f2, 220, 1700);
     this.cam = new T.PerspectiveCamera(48, 16 / 9, 0.1, 5000);
     this.sky = makeSky(); S.add(this.sky);
@@ -830,7 +838,7 @@ class Player {
     this._size(); if (!on) this.vp.scrollIntoView({ block: 'center' });
   }
   _size() {
-    const w = this.vp.clientWidth, h = this.vp.clientHeight; if (!w || !h) return;
+    const w = this.vp.clientWidth, h = this.vp.clientHeight; if (!w || !h) return; this._drawn = 0;
     const pr = Math.min(this.qual.value === 'high' ? Math.min(2, window.devicePixelRatio || 1) : 1, Math.max(0.75, Math.sqrt(5e6 / (w * h)))); // full screen on a big monitor: fewer pixels, so it stays smooth
     if (this.renderer.getPixelRatio() !== pr) this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
@@ -856,7 +864,7 @@ class Player {
   }
   _target() { const f = this.sc && this.sc.focus; const ov = this.sc && this.sc.overview; if (ov && typeof ov.target === 'function' && this.camMode !== 'follow' && this.camMode !== 'driver') return ov.target(this.t); if (f && (this.camMode !== 'above' || (this.sc.overview && this.sc.overview.follow))) return { x: f.x, z: f.z }; const o = (this.sc && this.sc.overview) || {}; return { x: o.x || 0, z: o.z || 0 }; }
   setCam(k, keep) {
-    this.camMode = k; for (const b of this.cams.children) b.classList.toggle('on', b.dataset.k === k);
+    this.camMode = k; this._drawn = 0; for (const b of this.cams.children) b.classList.toggle('on', b.dataset.k === k);
     if (!keep && k === 'free') { const o = (this.sc && this.sc.overview) || {}; const tg = this._target(); this.orbit = { tx: tg.x, tz: tg.z, yaw: typeof o.yaw === 'function' ? o.yaw(this.t) : o.yaw || 0, pitch: typeof o.pitch === 'function' ? o.pitch(this.t) : o.pitch || 0.9, dist: typeof o.dist === 'function' ? o.dist(this.t) : o.dist || 80, followFocus: !!o.follow }; }
     this.snap = true;
   }
@@ -888,7 +896,7 @@ class Player {
   play() { if (this.t >= this.dur - 0.01) this.seek(0); this.playing = true; this.playBtn.textContent = '❚❚ Pause'; }
   pause() { this.playing = false; this.playBtn.textContent = this.t >= this.dur - 0.01 ? '↺ Again' : '▶ Play'; }
   toggle() { this.playing ? this.pause() : this.play(); }
-  seek(t) { this.t = DT.clamp(t, 0, this.dur); this.snap = true; this._apply(); this._camera(0); this.renderer.render(this.scene, this.cam); }
+  seek(t) { this._drawn = 0; this.t = DT.clamp(t, 0, this.dur); this.snap = true; this._apply(); this._camera(0); this.renderer.render(this.scene, this.cam); }
   _apply() {
     if (!this.world) return; this.world.update(this.t, this.rt); if (this.sc.update) this.sc.update(this.t, this.rt);
     this.slider.value = Math.round(this.t / this.dur * 1000); this.timeEl.textContent = this.t.toFixed(1) + ' / ' + this.dur.toFixed(0) + ' s';
@@ -903,6 +911,9 @@ class Player {
     }
   }
   _tick(dt) {
+    // a still picture (before the first play, and behind the hazard clip list) is drawn a few times and then left alone, so the phone stays quick
+    const c = this.root.classList, still = !this.playing && (c.contains('still') || c.contains('hp-idle'));
+    if (!still) this._drawn = 0; else if ((this._drawn = (this._drawn || 0) + 1) > 4) return;
     if (this.playing) { this.t += dt * parseFloat(this.rate.value); if (this.t >= this.dur) { this.t = this.dur; this._apply(); this.pause(); } }
     this._apply(); this._camera(dt);
     if (this.rain.visible) { const p = this.cam.position; this.rain.position.set(p.x, p.y - 20 + ((-this.rt * 22) % 20 + 20) % 20 - 10, p.z); }

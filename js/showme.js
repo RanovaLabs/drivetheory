@@ -48,7 +48,8 @@ function show(q) {
 window.DT_SHOWME = { show, best, strong, words };
 
 function start() {
-  if (!window.P || /showme-dev/.test(location.search)) return;
+  if (/showme-dev/.test(location.search)) return;
+  if (!window.P) { window.addEventListener('dt-player', start, { once: true }); return; } // the player comes just after the page (js/view.js)
   const q = new URLSearchParams(location.search).get('q');
   if (q) show(q);
   const quiz = document.getElementById('quiz'); if (!quiz) return;

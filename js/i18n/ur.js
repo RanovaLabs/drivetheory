@@ -5175,6 +5175,7 @@ window.I18N_DATA = {
 "Another case study": "ایک اور کیس اسٹڈی",
 "Review again": "دوبارہ دہرائیں",
 "Another session": "ایک اور سیشن",
+"Back": "واپس",
 "Back to the start": "شروع پر واپس",
 "See my score": "میرا اسکور دیکھیں",
 "Practice round complete.": "مشق کا راؤنڈ مکمل۔",

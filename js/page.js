@@ -26,6 +26,5 @@ main.innerHTML = `
   </details>
   <div id="quiz"></div>
   <div class="nextprev">${prev ? `<a href="${prev.id}.html"><small>Previous</small>${prev.title}</a>` : `<a href="../index.html#lessons"><small>Back to</small>All lessons</a>`}${next ? `<a class="next" href="${next.id}.html"><small>Next</small>${next.title}</a>` : `<a class="next" href="../index.html#lessons"><small>Back to</small>All lessons</a>`}</div>`;
-const P = window.P = new DT.Player('#player');
-VIEW.lesson(P, () => (L.setup ? L.setup(P) : P.setScenarios(SCENES)), L.quiz);
+VIEW.lesson((P) => (L.setup ? L.setup(P) : P.setScenarios(SCENES)), L.quiz);
 })();

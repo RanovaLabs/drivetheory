@@ -24,7 +24,9 @@ const A = () => window.DT_ACCOUNT, uid = () => (A() && A().user() ? A().user().i
 
 const on = () => test() || (native ? !!S.price : WEB);
 const USED = ['dt-lessons', 'dt-stats', 'dt-days', 'dt-mock-best', 'dt-signs-best', 'dt-hp-best'];
-if (!S.start && (native || on())) save({ start: USED.some((k) => localStorage.getItem(k)) ? 'early' : 'new' });
+const sells = native && !!(C.Plugins && C.Plugins.NativePurchases); // iPhone 1.0 has nothing to buy, so its users count as early ones later
+if (native && !sells) document.documentElement.classList.add('no-buy'); // hides what the privacy page says about buying
+if (!S.start && (sells || on())) save({ start: USED.some((k) => localStorage.getItem(k)) ? 'early' : 'new' });
 const fromAccount = () => (S.acct && S.acct.paid && S.acct.uid === uid() ? S.acct.why : '');
 const why = () => (S.store ? 'bought' : fromAccount() === 'bought' ? 'bought' : S.start === 'early' || fromAccount() ? 'early' : '');
 const free = () => on() && !why();

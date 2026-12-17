@@ -5175,6 +5175,7 @@ window.I18N_DATA = {
 "Another case study": "Kolejne studium przypadku",
 "Review again": "Powtórz jeszcze raz",
 "Another session": "Kolejna sesja",
+"Back": "Wstecz",
 "Back to the start": "Wróć na początek",
 "See my score": "Pokaż mój wynik",
 "Practice round complete.": "Runda ćwiczeń zakończona.",
