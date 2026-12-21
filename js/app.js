@@ -15,7 +15,7 @@ document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? 
 /* Accounts and progress sync (js/account.js): loaded before the page so the Progress page can show the account card */
 document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/account.js?v=11"><\/script>');
 /* Voice and driving sounds in the 3D scenes (js/sound.js): before js/engine.js makes a player */
-if (location.pathname.indexOf('/lessons/') >= 0) document.write('<script src="../js/sound.js?v=1"><\/script>');
+if (location.pathname.indexOf('/lessons/') >= 0) document.write('<script src="../js/sound.js?v=2"><\/script>');
 /* The one-time unlock and what is free without it (js/plan.js) */
 document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/plan.js?v=2"><\/script>');
 /* AI tutor panel (js/tutor.js) and read-aloud buttons (js/speak.js), loaded after the page so it can see which lesson this is */

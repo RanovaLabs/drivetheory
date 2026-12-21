@@ -51,7 +51,7 @@ function filter(W) {
   const { d } = K.crossroads(W, 0); dress(W);
   const L = K.signalSet(W, 0, d);
   const arr = [K.arrowLamp(W, -HW - 0.7, d, 0, 'left'), K.arrowLamp(W, HW + 0.7, -HW - 1.2, 0, 'left')];
-  const path = K.leftTurn(0, 6, 300), s = (z) => 300 - z, sArc = path.nearestS(-LN, LN + 6);
+  const path = K.leftTurn(0, 4 + LN, 300), s = (z) => 300 - z, sArc = path.nearestS(-LN, LN + 4 + LN);
   const m = DT.motion(V30, 0, s(150)).cruiseTo(s(70)).speedToAt(DT.mph(10), sArc - 2).cruise(18).speedTo(DT.mph(25), 50).cruise(500);
   const tF = m.timeAt(s(70)) - 1.5, tOff = m.timeAt(sArc + 22) + 1;
   const tLeft = m.timeAt(s(110));

@@ -54,7 +54,7 @@ window.DTtest = async function (ids, opt = {}) {
         P.slider.value = 500; P.slider.dispatchEvent(new w.Event('input')); if (Math.abs(P.t - P.dur / 2) > 0.1) note(tag + 'slider seek off');
         if (steps.length > 1) { const li = P.stepsEl.children[steps.length - 1]; li.click(); await sleep(30); if (Math.abs(P.t - steps[steps.length - 1].t) > 0.3) note(tag + 'step click seeks to ' + P.t.toFixed(2) + ' not ' + steps[steps.length - 1].t.toFixed(2)); }
         for (const b of P.cams.children) { b.click(); if (P.camMode !== b.dataset.k) note(tag + 'camera button ' + b.dataset.k); }
-        P.setCam(sc.camera || 'above');
+        P.setCam(P._startCam());
         // seek through the whole scene: captions, NaN, caption text
         let nan = 0, noCap = 0;
         for (let t = 0; t <= P.dur; t += P.dur / 40) { P.seek(t); P._camera(0.016);

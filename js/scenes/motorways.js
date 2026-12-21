@@ -28,7 +28,7 @@ function joining(W) {
   const slip = DT.smooth([[-80, 700], [-62, 560], [-40, 420], [-25, 320], [-17, 255], [-14.6, 215]], 1);
   slipRibbon(W, slip);
   W.poly([[-16.25, 215], [-12.95, 215], [-12.95, 98], [-12.95, 60], [-16.25, 98]], C.road, 2);
-  const path = DT.smoothPath([...slip.slice(0, -1), [-14.6, 215], [-14.6, 150], [-14.45, 120], [-13.2, 102], [-11.6, 88], [L1, 74], [L1, 40], [L1, ZS - 300]]);
+  const path = DT.path([...DT.smooth([[-80, 700], [-62, 560], [-40, 420], [-25, 320], [-17.6, 262], [-15.1, 222], [-14.6, 185], [-14.6, 143]], 1).slice(0, -1), ...Array.from({ length: 71 }, (_, k) => [-14.6 + (L1 + 14.6) * DT.smoothstep(0, 70, k), 142 - k]), [L1, ZS - 300]]);
   const S = (z) => path.nearestS(path.p.reduce((b, q) => Math.abs(q[1] - z) < Math.abs(b[1] - z) ? q : b)[0], z);
   const m = DT.motion(DT.mph(40)).speedToAt(DT.mph(56), S(230)).cruiseTo(S(70)).speedTo(DT.mph(62), 140).cruise(1400);
   const tSig = m.timeAt(S(250)), tAlong = m.timeAt(S(190)), tMerge = m.timeAt(S(118)), tIn = m.timeAt(S(74));

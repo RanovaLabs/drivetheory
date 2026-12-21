@@ -31,7 +31,7 @@ function roadside(W) {
   const om = DT.motion(v50, tPass - 260 / v50 - 4.5, sAt).cruiseTo(ps(-LN, zTri + 120)).speedTo(DT.mph(30), 90).cruise(70).speedTo(DT.mph(45), 90).cruise(2000);
   K.car(W, pp, om, { color: 0x2e5fa8, signals: [[0, null], [om.timeAt(ps(-LN, zTri + 90)), 'right'], [om.timeAt(ps(LN - 0.35, zStop + 30)), null]] });
   const tCar = om.timeAt(ps(-LN, zTri + 40));
-  return { duration: Math.ceil(Math.max(tCar + 6, wk.m.t + 2)), focus: me, camera: 'above',
+  return { duration: Math.ceil(Math.max(tCar + 6, wk.m.t + 2)), focus: me, camera: 'above', behind: false, // the triangle goes down behind the car
     overview: { target: (t) => t < tOut ? { x: me.x, z: me.z + 6 } : { x: -2, z: DT.lerp(zStop + 8, (zStop + zTri) / 2, DT.smoothstep(tOut, tOut + 6, t)) }, yaw: (t) => t < tOut ? 0.95 : 1.2, pitch: (t) => t < tOut ? 0.55 : 0.78, dist: (t) => t < tOut ? 32 : 50 },
     steps: [
       { t: 0, text: 'Your car starts to lose power on a country road. Don’t stop in the road if you can help it.' },

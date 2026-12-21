@@ -1,4 +1,4 @@
-/* Sound for the 3D scenes: a voice that reads each step's caption, and driving sounds made as they play (no sound files).
+/* Sound for the 3D scenes: a voice that reads each step's caption, and soft road sounds made as they play (no sound files, and no engine: it grated).
  * js/engine.js calls attach(player) once and then play / pause / seek / until / tick. Settings (dt-settings.sound):
  * '' or 'all' = voice and sounds, 'voice', 'fx' = driving sounds only, 'off'. The speaker button on the picture mutes it all.
  * The voice is the device's own: the browser's speech (web, iOS app) or the text-to-speech plugin (Android app). With
@@ -71,8 +71,6 @@ function graph() {
   const osc = (type, to) => { const o = x.createOscillator(); o.type = type; o.connect(to); o.start(); return o; };
   const pan = () => { if (!x.createStereoPanner) return null; const p = x.createStereoPanner(); p.connect(out); return p; };
   A = { x, out, buf };
-  const ef = x.createBiquadFilter(); ef.type = 'lowpass'; ef.frequency.value = 300; ef.Q.value = 0.8; const eg = gain(); ef.connect(eg); // the engine
-  A.engine = { f: ef, g: eg, a: osc('sawtooth', ef), b: osc('triangle', ef), c: osc('sawtooth', ef) };
   A.road = noise('bandpass', 420, 0.5); A.rain = noise('highpass', 2600, 0.3); A.passPan = pan(); A.pass = noise('bandpass', 330, 0.6, A.passPan);
   A.sirenPan = pan(); const sf = x.createBiquadFilter(); sf.type = 'lowpass'; sf.frequency.value = 1900; A.siren = { g: gain(A.sirenPan) }; sf.connect(A.siren.g); A.siren.o = osc('square', sf);
   const af = x.createBiquadFilter(); af.type = 'lowpass'; af.frequency.value = 2400; A.alarm = { g: gain() }; af.connect(A.alarm.g); A.alarm.o = osc('square', af);
@@ -93,16 +91,10 @@ function click(hi) { // the indicator's tick and tock
   const s = A.x.createBufferSource(), f = A.x.createBiquadFilter(), g = A.x.createGain(), t = A.x.currentTime; s.buffer = A.buf; f.type = 'bandpass'; f.frequency.value = hi ? 2300 : 1500; f.Q.value = 5;
   g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.035); s.connect(f); f.connect(g); g.connect(A.out); s.start(t, Math.random()); s.stop(t + 0.05);
 }
-const GEARS = [0, 9, 18, 29, 41, 200]; // mph at which the car changes up
 function fx(P, held) {
-  const f = P.sc && P.sc.focus, W = P.world, cam = P.cam, v = f && !held ? f.v : 0, mph = DT.toMph(v);
-  const car = f && f.obj.userData.setLights, big = car && f.obj.userData.length > 6;
-  let g = 1; while (mph >= GEARS[g]) g++;
-  const rpm = mph < 1 ? 0 : g === 5 ? 0.45 + (mph - 41) / 90 : 0.25 + 0.6 * (mph - GEARS[g - 1]) / (GEARS[g] - GEARS[g - 1]), pull = held ? 0 : DT.clamp((f && f.acc) || 0, 0, 2) / 2;
-  const hz = (big ? 30 : 42) * (1 + rpm * 1.9), E = A.engine;
-  set(E.a.frequency, hz); set(E.b.frequency, hz * 2); set(E.c.frequency, hz * 1.5 + 1.3); set(E.f.frequency, 240 + rpm * 480 + pull * 420);
-  set(E.g.gain, car ? 0.13 + rpm * 0.1 + pull * 0.12 : 0);
-  set(A.road.g.gain, car ? Math.min(0.3, v * v * 0.0005 + v * 0.004) : 0); set(A.road.f.frequency, 300 + v * 14);
+  const f = P.sc && P.sc.focus, W = P.world, cam = P.cam, v = f && !held ? f.v : 0;
+  const car = f && f.obj.userData.setLights;
+  set(A.road.g.gain, car ? Math.min(0.16, v * 0.006) : 0); set(A.road.f.frequency, 300 + v * 14);
   set(A.rain.g.gain, P.rain.visible ? 0.09 : 0, 0.3);
   /* other traffic, the siren: louder the nearer they are, from the side they are on */
   const at = f || { x: cam.position.x, z: cam.position.z }, e = cam.matrixWorld.elements; let near = 0, nearX = 0, sir = 0, sirX = 0;

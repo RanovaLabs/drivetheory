@@ -2,19 +2,21 @@
  * Learner drives north in the left lane (x = -1.825). */
 (function () {
 const C = DT.COL, HW = 3.65, LN = 1.825, V30 = DT.mph(30);
+// ZL / SL: give way line at the zebra / stop line at the lights, metres from the middle of the crossing. GAP: room a waiting car leaves behind its line.
+const ZL = 3.3, SL = 4.3, GAP = 1.3;
 
 function build(W, kind) {
   W.road([0, -280], [0, 280], 2 * HW, { pave: 3.2 });
   W.dash([[0, 21], [0, 280]], 0.12, 3, 6); W.dash([[0, -21], [0, -280]], 0.12, 3, 6);
   // zig-zags both sides of the crossing: kerb side and centre
-  for (const sgn of [1, -1]) for (const x of [-HW + 0.3, 0, HW - 0.3]) W.zigzag(sgn * 3.3, sgn * 20.5, x);
+  for (const sgn of [1, -1]) for (const x of [-HW + 0.3, 0, HW - 0.3]) W.zigzag(sgn * ((kind === 'zebra' ? ZL : SL) + 0.6), sgn * 20.5, x);
   if (kind === 'zebra') {
     for (let k = 0; k < 6; k++) W.rect(-3.05 + k * 1.2, 0, 0.6, 3.0, 0, C.white, 3);
-    W.dash([[-HW, 2.6], [0, 2.6]], 0.2, 0.6, 0.3); W.dash([[0, -2.6], [HW, -2.6]], 0.2, 0.6, 0.3);
+    W.dash([[-HW, ZL], [0, ZL]], 0.2, 0.6, 0.3); W.dash([[0, -ZL], [HW, -ZL]], 0.2, 0.6, 0.3);
     W.belisha(-HW - 0.6, 0); W.belisha(HW + 0.6, 0);
   } else {
     W.dash([[-HW, 1.5], [HW, 1.5]], 0.2, 0.2, 0.45); W.dash([[-HW, -1.5], [HW, -1.5]], 0.2, 0.2, 0.45);
-    W.line([-HW, 3.0], [0, 3.0], 0.3); W.line([0, -3.0], [HW, -3.0], 0.3);
+    W.line([-HW, SL], [0, SL], 0.3); W.line([0, -SL], [HW, -SL], 0.3);
     // tactile paving at the dropped kerbs
     W.rect(-HW - 0.9, 0, 1.2, 3.0, 0, 0xc98a7a, 2); W.rect(HW + 0.9, 0, 1.2, 3.0, 0, 0xc98a7a, 2);
   }
@@ -30,7 +32,7 @@ function pedWalk(W, pts, look, plan) { // plan: function(motion) building the ti
 
 function zebra(W) {
   build(W, 'zebra');
-  const path = DT.path([[-LN, 220], [-LN, -280]]), sLine = path.nearestS(-LN, 2.6 + 0.35 + 2.15);
+  const path = DT.path([[-LN, 220], [-LN, -280]]), sLine = path.nearestS(-LN, ZL + GAP + 2.15);
   const m = DT.motion(V30, 0, 90).cruiseTo(path.nearestS(-LN, 85)).speedToAt(DT.mph(10), sLine - 12).stopAt(sLine);
   const tStop = m.t;
   // pedestrian walks along the pavement, waits at the kerb, then crosses when the car has stopped
@@ -40,12 +42,12 @@ function zebra(W) {
     const pm = DT.motion(1.3, 0, sKerb - 1.3 * 6).cruiseTo(sKerb - 0.4).speedTo(0, 0.4).waitUntil(tStop - 0.8).accelTo(1.3, 1.2).cruise(400);
     pm.tFar = pm.timeAt(sFar); return pm;
   });
-  const tClear = P.m.tFar;
-  m.waitUntil(tClear + 0.5).speedTo(DT.mph(12), 12).speedTo(V30, 60).cruise(200);
+  const tClear = P.m.tFar, tGo = tClear + 1.8; // on the far pavement, then a moment more
+  m.waitUntil(tGo).speedTo(DT.mph(12), 12).speedTo(V30, 60).cruise(200);
   // a car coming the other way also stops
-  const op = DT.path([[LN, -240], [LN, 280]]), oLine = op.nearestS(LN, -(2.6 + 0.35 + 2.15));
+  const op = DT.path([[LN, -240], [LN, 280]]), oLine = op.nearestS(LN, -(ZL + GAP + 2.15));
   const om = DT.motion(V30, 0, op.nearestS(LN, -150)).cruiseTo(op.nearestS(LN, -70)).stopAt(oLine + 0.0);
-  const oStop = om.t; om.waitUntil(Math.max(oStop, tClear + 1.0)).speedTo(V30, 60).cruise(300);
+  const oStop = om.t; om.waitUntil(Math.max(oStop, tGo + 0.5)).speedTo(V30, 60).cruise(300);
   W.actor(DT.vehicle({ color: 0x3b6ea5 }), op, om);
   const me = W.actor(DT.vehicle({ color: 0xd32f2f, learner: true }), path, m);
   const Tz = (z) => m.timeAt(path.nearestS(-LN, z));
@@ -57,7 +59,7 @@ function zebra(W) {
       { t: tStop - 1.5, tag: 'Stop', text: 'You <b>should give way</b> to people waiting to cross, and you <b>must give way</b> once they step onto the crossing.' },
       { t: tStop, text: 'Stop at the broken give way line. Don’t wave them across — just wait patiently.' },
       { t: tClear - 2, text: 'Wait until they have cleared the crossing. There’s no island, so it’s one crossing.' },
-      { t: tClear + 0.5, tag: 'Go', text: 'Clear: check again for anyone else approaching, then move off.' },
+      { t: tGo, tag: 'Go', text: 'Clear: check again for anyone else approaching, then move off.' },
     ] };
 }
 
@@ -65,9 +67,9 @@ function lightsCrossing(kind) {
   return (W) => {
     build(W, kind);
     const puffin = kind === 'puffin';
-    const A = W.trafficLight(-HW - 0.75, 3.3, [0, 180], { ped: { face: puffin ? 168 : 270 }, button: true });
-    const B = W.trafficLight(HW + 0.75, -3.3, [180, 0], { ped: { face: puffin ? -12 : 90 }, button: true });
-    const path = DT.path([[-LN, 220], [-LN, -280]]), sLine = path.nearestS(-LN, 3.0 + 0.35 + 2.15);
+    const A = W.trafficLight(-HW - 0.75, 2.6, [0, 180], { ped: { face: puffin ? 168 : 270 }, button: true });
+    const B = W.trafficLight(HW + 0.75, -2.6, [180, 0], { ped: { face: puffin ? -12 : 90 }, button: true });
+    const path = DT.path([[-LN, 220], [-LN, -280]]), sLine = path.nearestS(-LN, SL + GAP + 2.15);
     const m = DT.motion(V30, 0, 100).cruiseTo(path.nearestS(-LN, 66)).stopAt(sLine);
     const tStop = m.t;
     const v = puffin ? 0.75 : 1.2;
@@ -83,7 +85,7 @@ function lightsCrossing(kind) {
     if (!puffin) {
       const tFlash = tRed + 7, tGreen = tFlash + 6;
       sched = [[0, 'green', 'red'], [tAmber, 'amber', 'red'], [tRed, 'red', 'green'], [tFlash, 'flash', 'flash'], [tGreen, 'green', 'red']];
-      tGo = Math.max(tFlash, tClear + 0.4);
+      tGo = Math.max(tFlash, tClear + 1.8);
       steps = [
         { t: 0, text: 'A <b>pelican</b> crossing: traffic lights, a solid stop line and two rows of studs.' },
         { t: 1, text: 'A pedestrian presses the button. The lights will change soon.' },
@@ -112,7 +114,7 @@ function lightsCrossing(kind) {
     }
     W.lightSchedule([A, B], sched.map(q => q[2] === 'off' ? [q[0], q[1], 'red'] : q));
     m.waitUntil(tGo).speedTo(DT.mph(12), 12).speedTo(V30, 60).cruise(200);
-    const op = DT.path([[LN, -240], [LN, 280]]), oLine = op.nearestS(LN, -(3.0 + 0.35 + 2.15));
+    const op = DT.path([[LN, -240], [LN, 280]]), oLine = op.nearestS(LN, -(SL + GAP + 2.15));
     const om = DT.motion(V30, 0, op.nearestS(LN, -110)).cruiseTo(op.nearestS(LN, -50)).stopAt(oLine);
     om.waitUntil(Math.max(om.t, tGo + 0.4)).speedTo(V30, 60).cruise(300);
     W.actor(DT.vehicle({ color: 0x3b6ea5 }), op, om);

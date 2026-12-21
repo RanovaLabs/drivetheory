@@ -36,22 +36,22 @@ function turnLeft(W) {
   K.town(W, { z0: 260, z1: -380, skip: (sx, z) => sx < 0 && Math.abs(z - zj) < 22 });
   for (let x = -40; x > -150; x -= 14) { W.house(x, zj - 16, 0, { w: 9, d: 8 }); W.house(x - 6, zj + 16, 180, { w: 9, d: 8 }); }
   W.sign(DT.SIGN.text('jn', [{ t: 'Elm Road', size: 64 }], '#fff', '#111', 512, 160), -HW - 4.5, zj + 9, 0, { w: 1.6, ph: 0.5, h: 1.0 });
-  const path = K.leftTurn(zj, 6), cz = zj + LN + 6, sArc = path.nearestS(-LN, cz);
+  const path = K.leftTurn(zj), cz = zj + LN + 4 + LN, sArc = path.nearestS(-LN, cz);
   const s = (z) => path.nearestS(-LN, z);
-  const m = DT.motion(V30, 0, s(170)).cruiseTo(s(22)).speedToAt(DT.mph(12), sArc - 7).stopAt(sArc - 0.5);
+  const m = DT.motion(V30, 0, s(170)).cruiseTo(s(22)).speedToAt(DT.mph(12), sArc - 7).stopAt(sArc - 2);
   const tStop = m.t;
   // a pedestrian walking north along the pavement reaches the side road and starts to cross as you arrive
   const xw = -5.3, vw = 1.35, sKerb = 30 - 7.6, sFar = 30 + HW + 0.6;
   const s0w = sKerb - vw * (tStop - 2.2);
   const ped = K.walker(W, [[xw, zj + 30], [xw, zj - 60]], { top: 0x7b1fa2 }, () => DT.motion(vw, 0, s0w).cruise(300));
-  const tGo = ped.m.timeAt(sFar) + 0.3;
+  const tGo = ped.m.timeAt(sFar) + 1.5;
   m.waitUntil(tGo).accelTo(DT.mph(10), 1.6).cruise(20).speedTo(DT.mph(20), 40).cruise(300);
   const tM = m.timeAt(s(75)), tS = m.timeAt(s(52)), tP = m.timeAt(s(38)), tSp = m.timeAt(s(23)), tL = m.timeAt(sArc - 12);
   const tOut = m.timeAt(sArc + 18);
   const me = K.me(W, path, m, { signals: [[0, null], [tS, 'left'], [tOut, null]] });
   K.mirrors(W, me, [[tM, tM + 1.6, 'mirrors'], [tL + 0.6, tL + 1.6, 'blindL']]);
   K.car(W, K.south(LN, -420), DT.motion(V30, 0, 120).cruise(900), { color: 0xf5f5f5 });
-  const fm = DT.motion(V30, 0, s(250)).cruiseTo(s(55)).stopAt(sArc - 7.4);
+  const fm = DT.motion(V30, 0, s(250)).cruiseTo(s(55)).stopAt(sArc - 9);
   fm.waitUntil(Math.max(fm.t, tGo + 1.8)).accelTo(DT.mph(10), 1.6).cruise(20).speedTo(DT.mph(20), 40).cruise(300);
   K.car(W, path, fm, { color: 0x546e7a, signals: [[0, null], [fm.timeAt(s(40)), 'left'], [fm.timeAt(sArc + 18), null]] });
   return { duration: Math.ceil(tOut + 3), focus: me, camera: 'above', overview: { x: -5, z: zj + 6, yaw: 0.75, pitch: 0.62, dist: 38 },

@@ -56,7 +56,7 @@ function emerge(W) {
   K.town(W, { z0: 300, z1: -500, seed: 62, skip: (sx, z) => sx < 0 && Math.abs(z - zj) < 22 });
   for (let x = -40; x > -150; x -= 14) { W.house(x, zj - 16, 0, { w: 9, d: 8 }); W.house(x - 6, zj + 16, 180, { w: 9, d: 8 }); }
   K.parked(W, -HW - 6.5, zj + LN + 0.1, 270, { color: 0x6d4c41 }); // parked in the side road, partly hiding the junction
-  const R = 5, x0 = -LN - R, zl = zj - LN;
+  const R = 4 + LN, x0 = -LN - R, zl = zj - LN;
   const ep = DT.path([[-90, zl], [x0 - 0.01, zl], ...arcPts(x0, zl - R, R, 90, 0), [-LN, -900]]), sWait = 90 + x0 - 0.6;
   const path = K.north(-LN, 400), s = (z) => 400 - z, v = V30;
   const zMeAtGo = zj + 46, tGo = (130 - zMeAtGo) / v, tCreep = tGo - 1.6;
@@ -152,16 +152,16 @@ function zebra(W) {
   const zZ = -40, v = V30;
   K.street(W, { z0: 320, z1: -520 }); K.town(W, { z0: 300, z1: -500, seed: 66, skip: (sx, z) => Math.abs(z - zZ) < 7 });
   for (let k = 0; k < 6; k++) W.rect(-3.05 + k * 1.2, zZ, 0.6, 3.0, 0, C.white, 3);
-  W.dash([[-HW, zZ + 2.6], [0, zZ + 2.6]], 0.2, 0.6, 0.3); W.dash([[0, zZ - 2.6], [HW, zZ - 2.6]], 0.2, 0.6, 0.3);
-  for (const sgn of [1, -1]) for (const x of [-HW + 0.3, HW - 0.3]) W.zigzag(zZ + sgn * 3.3, zZ + sgn * 20.5, x);
+  W.dash([[-HW, zZ + 3.3], [0, zZ + 3.3]], 0.2, 0.6, 0.3); W.dash([[0, zZ - 3.3], [HW, zZ - 3.3]], 0.2, 0.6, 0.3);
+  for (const sgn of [1, -1]) for (const x of [-HW + 0.3, HW - 0.3]) W.zigzag(zZ + sgn * 3.9, zZ + sgn * 20.5, x);
   W.belisha(-HW - 0.6, zZ); W.belisha(HW + 0.6, zZ);
   const xw = -HW - 1.5, vw = 1.4, sw0 = 6;
   const pp = DT.path([[xw, zZ - 16], [xw, zZ], [HW + 1.5, zZ], [HW + 1.5, zZ + 40]]);
   const ped = W.actor(DT.person({ top: 0x6a1b9a, legs: 0x263238 }), pp, DT.motion(vw, 0, sw0).cruise(200), { walker: true });
-  const tStep = (16 + 1.5 - sw0) / vw, tClear = (16 + 1.5 + HW + 0.8 - sw0) / vw;
+  const tStep = (16 + 1.5 - sw0) / vw, tClear = (16 + 1.5 + 2 * HW + 0.8 - sw0) / vw;
   W.actor(DT.person({ top: 0x00897b, legs: 0x37474f }), DT.path([[HW + 1.5, 120], [HW + 1.5, -400]]), DT.motion(1.3, 0, 0).cruise(400), { walker: true });
   const path = K.north(-LN, 400), s = (z) => 400 - z;
-  const m = DT.motion(v, 0, s(zZ + 38) - v * tStep).cruiseUntil(tStep - 0.6).stopAt(s(zZ + 5.4)).waitUntil(tClear + 0.3).accelTo(DT.mph(22), 1.5).cruise(600);
+  const m = DT.motion(v, 0, s(zZ + 38) - v * tStep).cruiseUntil(tStep - 0.6).stopAt(s(zZ + 6.75)).waitUntil(tClear + 1.5).accelTo(DT.mph(22), 1.5).cruise(600);
   const me = K.me(W, path, m, ME);
   const t0 = tStep - 1.8, t1 = tStep + 1.2;
   mark(W, 'Pedestrian crossing', t0, t1, () => ({ x: ped.x, z: ped.z }));
@@ -240,7 +240,7 @@ function door(W) {
 function cutin(W) {
   const lanes = dual(W), v = DT.mph(55), vc = v + 4.5, tCut = 7.5, zMe0 = 200;
   const zc0 = zMe0 - 10.5 + 4.5 * tCut, zCut = zc0 - vc * tCut;
-  const cp = K.lanePath([[lanes[1], 400], [lanes[1], zCut], [lanes[0], zCut - 34], [lanes[0], -1500]]);
+  const cp = K.lanePath([[lanes[1], 400], [lanes[1], zCut], [lanes[0], zCut - 44], [lanes[0], -1500]]);
   const car = K.car(W, cp, DT.motion(vc, 0, 400 - zc0).cruise(3000), { color: 0x283593, signals: [[0, null], [tCut - 1.0, 'left'], [tCut + 1.6, null]] });
   K.car(W, K.north(lanes[0], 400), DT.motion(v, 0, 400 - (zMe0 - 150)).cruise(3000), { color: 0x9e9e9e });
   K.car(W, K.north(lanes[1], 400), DT.motion(v + 3, 0, 400 - (zMe0 - 120)).cruise(3000), { color: 0x6d4c41 });
@@ -380,7 +380,7 @@ function phone(W) {
   const man = DT.person({ top: 0x5d4037, legs: 0x212121 });
   const ph = new T.Mesh(new T.BoxGeometry(0.08, 0.15, 0.02), new T.MeshStandardMaterial({ color: 0x111111, emissive: 0x3060a0, emissiveIntensity: 0.6 })); ph.position.set(0.05, 1.32, -0.3); ph.rotation.x = -0.9; man.add(ph);
   const ped = W.actor(man, pp, DT.motion(vw, 0, 0).cruise(400), { walker: true });
-  const tTurn = 11 / vw, tOut = (11 + (xp + 0.9 - xw)) / vw, tPast = (11 + (xL + 2.6 - xw)) / vw;
+  const tTurn = 11 / vw, tOut = (11 + (xp + 0.9 - xw)) / vw, tPast = (11 + (hw + 0.8 - xw)) / vw + 1.2;
   const path = K.north(xL, 400), s = (z) => 400 - z;
   const m = DT.motion(v, 0, s(zP + 62) - v * tTurn).cruiseUntil(tTurn + 0.7).stopAt(s(zP + 9)); m.waitUntil(Math.max(m.t + 0.4, tPast)).accelTo(DT.mph(20), 1.4).cruise(600);
   const me = K.me(W, path, m, ME);

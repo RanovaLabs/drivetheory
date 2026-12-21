@@ -69,8 +69,8 @@ K.lanePath = (anchors, step = 1) => {
 
 
 /* turning paths. Main road runs north-south; you head north at x = -LN.
- * left turn into a road on the left at z = zj (westbound lane at z = zj + LN) */
-K.leftTurn = (zj, R = 6, z0 = 400, x = -LN) => { const cx = x - R, cz = zj + LN + R; return DT.path([[x, z0], ...DT.arc(cx, cz, R, 0, -90, 0.4), [-600, zj + LN]]); };
+ * left turn (round the same centre as the 4 m corner kerb, so the gap to the kerb stays even) into a road on the left at z = zj (westbound lane at z = zj + LN) */
+K.leftTurn = (zj, R = 4 + LN, z0 = 400, x = -LN) => { const cx = x - R, cz = zj + LN + R; return DT.path([[x, z0], ...DT.arc(cx, cz, R, 0, -90, 0.4), [-600, zj + LN]]); };
 /* right turn into a road on the right at z = zj (eastbound lane at z = zj - LN) */
 K.rightTurn = (zj, R = 9, z0 = 400, x = -LN) => { const cx = x + R, cz = zj - LN + R; return DT.path([[x, z0], ...DT.arc(cx, cz, R, 180, 270, 0.4), [600, zj - LN]]); };
 /* mirror / blind-spot overlays on a car. windows: [[t0, t1, 'mirrors'|'blindR'|'blindL'|'all']] */
@@ -155,7 +155,7 @@ K.overtake = function (W, o) {
 K.dynLabel = (W, scale = 8) => {
   const cv = document.createElement('canvas'); cv.width = 640; cv.height = 128; const tex = new T.CanvasTexture(cv);
   if ('colorSpace' in tex) tex.colorSpace = 'srgb'; else tex.encoding = T.sRGBEncoding;
-  const s = new T.Sprite(new T.SpriteMaterial({ map: tex, depthTest: false, transparent: true, fog: false })); s.scale.set(scale, scale / 5, 1); s.renderOrder = 25; W.add(s);
+  const s = new T.Sprite(new T.SpriteMaterial({ map: tex, depthTest: false, transparent: true, fog: false })); s.scale.set(scale, scale / 5, 1); s.renderOrder = 25; W.add(s); W.labels.push(s);
   let last = '';
   s.set = (txt, bg) => { if (txt + bg === last) return; last = txt + bg; const c = cv.getContext('2d'); c.clearRect(0, 0, 640, 128); let fs = 46; c.font = 'bold 46px Arial'; while (fs > 24 && c.measureText(txt).width > 590) { fs -= 2; c.font = 'bold ' + fs + 'px Arial'; } const w = Math.min(630, c.measureText(txt).width + 44);
     c.fillStyle = bg || 'rgba(15,22,35,.85)'; c.beginPath(); if (c.roundRect) c.roundRect((640 - w) / 2, 18, w, 92, 20); else c.rect((640 - w) / 2, 18, w, 92); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 320, 66); tex.needsUpdate = true; };

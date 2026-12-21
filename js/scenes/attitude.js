@@ -14,8 +14,8 @@ function tailgate(W) {
   let tB = tOut; for (let t = tOut; t < tOut + 20; t += 0.05) { if ((Z0 - own.at(t).s) < path.at(m.at(t).s).z - 4.3 - 5) { tB = t; break; } }
   const zB = Z0 - own.at(tB).s;
   const own2 = DT.motion(m.at(tOut).v, tOut, sOf(zA)).speedTo(DT.mph(58), 55).cruiseTo(sOf(zB) + 20).speedTo(v45, 70).cruise(3000);
-  const tIn = own2.timeAt(sOf(zB) + 28);
-  const tp = K.lanePath([[-LN, Z0], [-LN, zA], [LN, zA - 28], [LN, zB], [-LN, zB - 28], [-LN, -3000]]);
+  const tIn = own2.timeAt(sOf(zB) + 42);
+  const tp = K.lanePath([[-LN, Z0], [-LN, zA], [LN, zA - 42], [LN, zB], [-LN, zB - 42], [-LN, -3000]]);
   const tgAt = (t) => t < tOut ? (() => { const q = m.at(t); return { s: q.s - dBack, v: q.v, a: q.a }; })() : own2.at(t);
   const tg = K.car(W, tp, { segs: own2.segs, at: tgAt }, { color: 0x263238, signals: [[0, null], [tOut - 1.5, 'right'], [own2.timeAt(sOf(zA) + 30), null], [own2.timeAt(sOf(zB) - 4), 'left'], [tIn, null]] });
   // after being cut up, drop back again calmly

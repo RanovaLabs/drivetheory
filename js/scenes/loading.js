@@ -42,7 +42,7 @@ function towing(W) {
   for (const [z, c, ty] of [[-300, 0x2e7d32], [-700, 0x9e9e9e, 'lorry'], [-1100, 0x1565c0]]) { const p = K.south(LN, -1600, 1200); K.car(W, p, DT.motion(DT.mph(48), 0, p.nearestS(LN, z)).cruise(3000), { color: c, v: { type: ty } }); }
   const lab = K.dynLabel(W, 10);
   W.updaters.push((t) => { lab.position.set(me.x, 4.6, (me.z + ca.z) / 2); const mph = Math.round(DT.toMph(me.v)); lab.set(`${mph} mph · limit 50 when towing`, mph <= 50 ? 'rgba(30,142,62,.92)' : 'rgba(198,40,40,.92)'); });
-  return { duration: 26, focus: me, camera: 'above', overview: { follow: true, target: () => ({ x: me.x, z: me.z + 5 }), yaw: 0.85, pitch: 0.38, dist: 30 },
+  return { duration: 26, focus: me, camera: 'above', back: 21, overview: { follow: true, target: () => ({ x: me.x, z: me.z + 5 }), yaw: 0.85, pitch: 0.38, dist: 30 },
     steps: [
       { t: 0, tag: '50 mph', text: 'Towing a caravan on a single carriageway: the national speed limit for you is <b>50 mph</b>, not 60.' },
       { t: 3, text: 'You are much longer and heavier. Leave a bigger gap, and allow more room at junctions and on bends.' },

@@ -32,7 +32,7 @@ function h3(W) {
   const bike = DT.canvasTex('bikedecal2', 256, 256, (c) => { c.strokeStyle = '#fff'; c.lineWidth = 12; c.beginPath(); c.arc(70, 160, 46, 0, 7); c.stroke(); c.beginPath(); c.arc(186, 160, 46, 0, 7); c.stroke(); c.beginPath(); c.moveTo(70, 160); c.lineTo(118, 90); c.lineTo(186, 160); c.moveTo(118, 90); c.lineTo(160, 90); c.lineTo(132, 160); c.stroke(); });
   for (const z of [140, 40, -120]) W.decal(bike, xC, z, 270, 1.3, 1.0);
   K.town(W, { hw, z0: 300, z1: -400, seed: 52, skip: (sx, z) => sx < 0 && Math.abs(z - zj) < 22 });
-  const path = K.leftTurn(zj, 6.5, 400, xL), cz = zj + LN + 6.5, sArc = path.nearestS(xL, cz), s = (z) => path.nearestS(xL, z);
+  const path = K.leftTurn(zj, 7, 400, xL), cz = zj + LN + 7, sArc = path.nearestS(xL, cz), s = (z) => path.nearestS(xL, z);
   const m = DT.motion(DT.mph(25), 0, s(150)).cruiseTo(s(zj + 75)).speedToAt(DT.mph(8), sArc - 8).stopAt(sArc - 1.5);
   const tStop = m.t;
   const cp = K.north(xC, 400), vC = 5.6, cs = (z) => 400 - z;

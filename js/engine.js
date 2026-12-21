@@ -88,6 +88,24 @@ class Path {
     }
     return { x: a[0] + (b[0] - a[0]) * t, z: a[1] + (b[1] - a[1]) * t, h };
   }
+  /* Where a vehicle's body is at s: eased into and out of bends, and pointing along the line between its axles (f metres either side),
+   * so it turns in gradually instead of spinning on its middle. k = how sharply it is turning (per metre, + = right). */
+  pose(s, f, w, stops = []) {
+    if (this.p.length < 3) return Object.assign(this.at(s), { k: 0 });
+    if (!this.cusps) { // points where a reversing move starts: no easing across them
+      this.cusps = [];
+      for (let i = 1; i < this.p.length - 1; i++) { const a = this.p[i - 1], b = this.p[i], c = this.p[i + 1], ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1]; if (ux * vx + uz * vz < -0.4 * Math.hypot(ux, uz) * Math.hypot(vx, vz)) this.cusps.push(this.c[i]); }
+    }
+    let cusp = Infinity, stop = Infinity; for (const c of this.cusps) cusp = Math.min(cusp, Math.abs(s - c));
+    if (stops.end != null && s <= stops.end + 0.01) cusp = Math.min(cusp, Math.abs(s - stops.end)); // parked for good: end up square
+    for (const c of stops) stop = Math.min(stop, Math.abs(s - c)); // a waiting car stays straight, wheels too: it only turns in as it moves off
+    f = Math.min(f, cusp / 2); w = Math.min(w, cusp / 2); if (f < 0.05) return Object.assign(this.at(s), { k: 0 });
+    const ff = Math.min(f, stop / 2), wf = Math.min(w, stop / 2); // how far ahead the body may already lean into the bend
+    const ease = (u, r) => { let x = 0, z = 0, n = 0; for (let k = -4; k <= 4; k++) { const g = 5 - Math.abs(k), e = this.at(u + r * k / 4); x += e.x * g; z += e.z * g; n += g; } return [x / n, z / n]; };
+    const A = ease(s - f, w), M = ease(s, wf), B = ease(s + ff, wf), dir = (a, b) => Math.atan2(b[0] - a[0], a[1] - b[1]);
+    let d = ff < 0.05 ? 0 : dir(M, B) - dir(A, M); while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    return { x: M[0], z: M[1], h: dir(A, B), k: 2 * d / (f + ff) * DT.smoothstep(0, 1.5, Math.min(cusp, stop)) };
+  }
   nearestS(x, z) {
     let best = Infinity, bs = 0;
     for (let i = 0; i < this.p.length - 1; i++) {
@@ -258,7 +276,7 @@ function quadGeo(a, b, c, d) { const g = new T.BufferGeometry(); g.setAttribute(
 
 /* ---------------- world builder ---------------- */
 class World {
-  constructor(group) { this.g = group; this.actors = []; this.updaters = []; this.lights = []; this.nightLamps = []; }
+  constructor(group) { this.g = group; this.actors = []; this.updaters = []; this.lights = []; this.nightLamps = []; this.kerbs = []; this.tarmac = []; this.labels = []; }
   add(o) { this.g.add(o); return o; }
   flat(positions, color, layer = 3, opt) {
     // make every triangle face up so lighting is right (normals would flip on back faces)
@@ -310,22 +328,41 @@ class World {
     const C = [cx + sx * r, cz + sz * r], a0 = Math.atan2(-sz, 0), a1 = Math.atan2(0, -sx); let d = a1 - a0; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
     const P = [], y = LAYER_Y[layer], n = 14; let prev = null;
     for (let k = 0; k <= n; k++) { const a = a0 + d * k / n, p = [C[0] + r * Math.cos(a), C[1] + r * Math.sin(a)]; if (prev) P.push(cx, y, cz, prev[0], y, prev[1], p[0], y, p[1]); prev = p; }
-    this.kerb(DT.arc(C[0], C[1], r + 0.13, a0 / D2R, (a0 + d) / D2R, 0.5));
+    this.kerb(DT.arc(C[0], C[1], r - 0.13, a0 / D2R, (a0 + d) / D2R, 0.4));
+    this.tarmac.push((x, z) => { const u = (x - cx) * sx, v = (z - cz) * sz; return u >= -0.01 && v >= -0.01 && u <= r && v <= r && Math.hypot(x - C[0], z - C[1]) > r - 0.125; });
     return this.flat(P, color, layer);
   }
-  /* raised kerb stone strip along a polyline */
-  kerb(pts, w = 0.26, h = 0.13) {
-    const P = []; const L = DT.offset(pts, -w / 2), R = DT.offset(pts, w / 2);
+  /* raised kerb stone strip along a polyline; drawn by finish(), which leaves gaps where another road joins */
+  kerb(pts) { this.kerbs.push(pts); }
+  finish() {
+    const on = (p) => this.tarmac.some(f => f(p[0], p[1])), P = [];
+    for (const pts of this.kerbs) {
+      let run = []; const end = () => { if (run.length > 1) this.kerbRun(run, P); run = []; };
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.1)), at = (k) => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n];
+        for (let k = 0; k < n; k++) {
+          if (on(at(k + 0.5))) { end(); continue; }
+          if (!run.length) run.push(at(k));
+          if (k === n - 1) run.push(b); else if (on(at(k + 1.5))) run.push(at(k + 1));
+        }
+      }
+      end();
+    }
+    this.kerbs = []; if (!P.length) return;
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
+    const m = new T.Mesh(g, DT.lit(0xd6d2ca, { roughness: 0.9, side: T.DoubleSide })); m.receiveShadow = true; this.add(m);
+  }
+  kerbRun(pts, P, w = 0.26, h = 0.13) {
+    const L = DT.offset(pts, -w / 2), R = DT.offset(pts, w / 2);
     for (let i = 0; i < pts.length - 1; i++) {
       const a = L[i], b = L[i + 1], c = R[i + 1], d = R[i];
       P.push(a[0], h, a[1], d[0], h, d[1], c[0], h, c[1], a[0], h, a[1], c[0], h, c[1], b[0], h, b[1]);
       for (const [p, q] of [[a, b], [d, c]]) P.push(p[0], 0, p[1], q[0], 0, q[1], q[0], h, q[1], p[0], 0, p[1], q[0], h, q[1], p[0], h, p[1]);
     }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
-    const m = new T.Mesh(g, DT.lit(0xd6d2ca, { roughness: 0.9, side: T.DoubleSide })); m.receiveShadow = true; return this.add(m);
   }
   road(a, b, width, opt = {}) {
-    const pave = opt.pave === undefined ? 2.5 : opt.pave;
+    const pave = opt.pave === undefined ? 2.5 : opt.pave, len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / len, uz = (b[1] - a[1]) / len;
+    this.tarmac.push((x, z) => { const dx = x - a[0], dz = z - a[1], s = dx * ux + dz * uz; return s > 0 && s < len && Math.abs(dx * uz - dz * ux) < width / 2; });
     if (pave > 0) { this.ribbon([a, b], width + 2 * pave, opt.paveColor || COL.pave, 1); this.kerb(DT.offset([a, b], width / 2 + 0.13)); this.kerb(DT.offset([a, b], -width / 2 - 0.13)); }
     return this.ribbon([a, b], width, opt.color || COL.road, 2);
   }
@@ -346,7 +383,7 @@ class World {
   }
   label(txt, x, y, z, opt = {}) {
     const s = new T.Sprite(new T.SpriteMaterial({ map: DT.labelTex(txt, opt.bg, opt.fg), depthTest: opt.depthTest !== undefined ? opt.depthTest : false, transparent: true, fog: false }));
-    const sc = opt.scale || 6; s.scale.set(sc, sc / 4, 1); s.position.set(x, y, z); s.renderOrder = 20; return this.add(s);
+    const sc = opt.scale || 6; s.scale.set(sc, sc / 4, 1); s.position.set(x, y, z); s.renderOrder = 20; this.labels.push(s); return this.add(s);
   }
   /* ----- 3D props ----- */
   sign(tex, x, z, facingHeading, opt = {}) {
@@ -481,16 +518,20 @@ class World {
     const a = { obj, path, motion, signals: opt.signals || [], gears: opt.gears || [], beams: opt.beams || [], parked: !!opt.parked, name: opt.name || '', walker: !!opt.walker, yOff: opt.y || 0, s: 0, v: 0, sig: null };
     this.add(shadows(obj)); this.actors.push(a); return a;
   }
+  _stops(a) { // places along its path where it stands still
+    if (a._sm !== a.motion || a._sn !== (a.motion.segs || []).length) { a._sm = a.motion; a._sn = (a.motion.segs || []).length; a._st = (a.motion.segs || []).filter(q => q.v0 < 0.01 && !q.a).map(q => q.s0); a._st.end = a.motion.v === 0 && a._st.length ? a._st[a._st.length - 1] : null; }
+    return a._st;
+  }
   update(t, rt) {
     for (const a of this.actors) {
       const m = a.motion.at(t); a.s = m.s; a.v = m.v; a.acc = m.a;
-      const q = a.path.at(m.s);
+      const u = a.obj.userData, body = !a.walker && u.length > 1.2, f = body ? Math.min(2.2, u.length * 0.32) : 0, q = body ? a.path.pose(m.s, f, Math.min(3, 0.6 + u.length * 0.4), this._stops(a)) : a.path.at(m.s);
       let rev = false; for (const e of a.gears) if (e[0] <= t) rev = e[1] === 'R';
       const h = q.h + (rev ? Math.PI : 0);
       a.obj.position.set(q.x, a.yOff, q.z); a.obj.rotation.y = -h; a.h = h; a.x = q.x; a.z = q.z; a.rev = rev;
       let sig = null; for (const e of a.signals) if (e[0] <= t) sig = e[1]; a.sig = sig;
       let beam = null; for (const e of a.beams) if (e[0] <= t) beam = e[1];
-      const u = a.obj.userData;
+      if (u.steer) u.steer(Math.atan(2 * f * q.k) * (rev ? -1 : 1));
       if (u.setLights) u.setLights(sig, !a.parked && (m.a < -0.15 || (m.v < 0.05 && t > 0.05 && a.motion.segs && a.motion.segs.length > 0 && m.a <= 0)), Math.floor(t * 3) % 2 === 0, (rev ? -1 : 1) * m.s, { rev, beam, rt, t });
       if (u.walk) u.walk(m.s, m.v);
     }
@@ -596,14 +637,14 @@ DT.vehicle = function (opt = {}) {
     axles = [-hz + 2.3, hz - 2.6]; lampY = 0.75;
   }
   // wheels: tyre + alloy rim
-  const wheels = []; const tg = new T.CylinderGeometry(wheelR, wheelR, 0.24, 28); tg.rotateZ(Math.PI / 2);
+  const wheels = [], front = []; const tg = new T.CylinderGeometry(wheelR, wheelR, 0.24, 28); tg.rotateZ(Math.PI / 2);
   const rg = new T.CylinderGeometry(wheelR * 0.62, wheelR * 0.62, 0.25, 18); rg.rotateZ(Math.PI / 2);
   const tyre = DT.lit(0x161616, { roughness: 0.9 }), rim = DT.lit(0xb6bbc1, { metalness: 0.9, roughness: 0.3 });
   for (const z of axles) for (const sx of [-1, 1]) {
     const wg = new T.Group(); wg.position.set(sx * (W / 2 - 0.12), wheelR, z);
     wg.add(new T.Mesh(tg, tyre)); const rm = new T.Mesh(rg, rim); wg.add(rm);
     for (let k = 0; k < 5; k++) { const sp = new T.Mesh(new T.BoxGeometry(0.26, wheelR * 1.1, 0.05), rim); sp.rotation.x = k * Math.PI / 5 * 2; sp.position.x = sx * 0.01; wg.add(sp); sp.rotation.order = 'YXZ'; sp.rotation.y = Math.PI / 2; }
-    body.add(wg); wheels.push(wg);
+    body.add(wg); wheels.push(wg); wg.rotation.order = 'YXZ'; if (z === axles[0]) front.push(wg);
   }
   // lights
   const lamp = (col, ei) => new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: ei, roughness: 0.2 });
@@ -653,6 +694,7 @@ DT.vehicle = function (opt = {}) {
     chev = new T.Sprite(new T.SpriteMaterial({ map: ct, depthTest: false, transparent: true, fog: false })); chev.scale.set(1.6, 1.6, 1); chev.position.set(0, H + 1.4, 0); chev.renderOrder = 30; chev.visible = false; g.add(chev);
   }
   g.userData = {
+    steer(a) { const y = -DT.clamp(a, -0.6, 0.6); this.wheelAngle = y; for (const w of front) w.rotation.y = y; },
     siren: opt.blueOn || null, length: L, width: W, height: H,
     // first-person eye point in local space (x right, z rearwards); the car interior replaces the cabin shell
     eye: interior ? { x: 0.38, y: 1.27, z: 0.12 } : { x: 0.45, y: Math.min(H - 0.35, H * 0.82), z: frontZ + 1.2 },
@@ -750,7 +792,7 @@ class Player {
     const box = el('div', 'stagebox'); this.vp = el('div', 'viewport'); this.stepsEl = el('ol', 'steps'); box.append(this.vp, this.stepsEl);
     this.hud = el('div', 'hud'); this.spd = el('div', 'box', '0 mph'); this.sigEl = el('div', 'box sig', '<span class="l">◀</span><span style="font-size:.8rem;color:#ccc">signal</span><span class="r">▶</span>'); this.hud.append(this.spd, this.sigEl);
     this.cap = el('div', 'caption'); this.cams = el('div', 'camsel');
-    [['above', 'Bird’s eye'], ['follow', 'Behind car'], ['driver', 'Driver'], ['free', 'Free look']].forEach(([k, n]) => { const b = el('button', '', n); b.dataset.k = k; b.onclick = () => this.setCam(k); this.cams.append(b); });
+    [['follow', 'Behind car'], ['above', 'Bird’s eye'], ['driver', 'Driver'], ['free', 'Free look']].forEach(([k, n]) => { const b = el('button', '', n); b.dataset.k = k; b.onclick = () => this.setCam(k); this.cams.append(b); });
     this.fsBtn = el('button', 'fs-btn', FS_ICON + '<span class="fs-in">Full screen</span><span class="fs-out">Exit full screen</span>'); this.fsBtn.type = 'button';
     this.fsBtn.onclick = (e) => { if (e.detail) this.fsBtn.blur(); this.full(!this.isFull); }; // blur after a tap, so Space still plays, or marks a hazard
     this.vp.append(this.hud, this.cap, this.cams, this.fsBtn);
@@ -863,6 +905,20 @@ class Player {
     this.setCam('free', true);
   }
   _target() { const f = this.sc && this.sc.focus; const ov = this.sc && this.sc.overview; if (ov && typeof ov.target === 'function' && this.camMode !== 'follow' && this.camMode !== 'driver') return ov.target(this.t); if (f && (this.camMode !== 'above' || (this.sc.overview && this.sc.overview.follow))) return { x: f.x, z: f.z }; const o = (this.sc && this.sc.overview) || {}; return { x: o.x || 0, z: o.z || 0 }; }
+  /* behind the car you are close to the floating labels: keep them small enough to read in one look, and inside the picture */
+  _fitLabels() {
+    const L = this.world && this.world.labels; if (!L || !L.length) return;
+    const c = this.cam, near = this.camMode === 'follow', tan = Math.tan(c.fov * D2R / 2); c.updateMatrixWorld();
+    for (const s of L) {
+      const b = s.userData.base || (s.userData.base = [s.scale.x, s.scale.y]); let k = 1, cy = 0.5;
+      if (near && s.visible) {
+        const v = s.position.clone().applyMatrix4(c.matrixWorldInverse), d = -v.z;
+        if (d > 1) { const half = d * tan; k = Math.min(1, 1.15 * half * Math.min(c.aspect, 1.6) / b[0]); const top = v.y + b[1] * k / 2 - 0.68 * half; if (top > 0 && d < 40) cy += top / (b[1] * k); }
+      }
+      s.scale.set(b[0] * k, b[1] * k, 1); s.center.y = cy;
+    }
+  }
+  _startCam() { const sc = this.sc; return sc.camera === 'driver' ? 'driver' : sc.focus && sc.behind !== false ? 'follow' : sc.camera || 'above'; }
   setCam(k, keep) {
     this.camMode = k; this._drawn = 0; for (const b of this.cams.children) b.classList.toggle('on', b.dataset.k === k);
     if (!keep && k === 'free') { const o = (this.sc && this.sc.overview) || {}; const tg = this._target(); this.orbit = { tx: tg.x, tz: tg.z, yaw: typeof o.yaw === 'function' ? o.yaw(this.t) : o.yaw || 0, pitch: typeof o.pitch === 'function' ? o.pitch(this.t) : o.pitch || 0.9, dist: typeof o.dist === 'function' ? o.dist(this.t) : o.dist || 80, followFocus: !!o.follow }; }
@@ -880,7 +936,7 @@ class Player {
     if (this.group) { this.scene.remove(this.group); this.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
     this.group = new T.Group(); this.scene.add(this.group);
     const W = new World(this.group); this.world = W;
-    const sc = def.build(W) || {}; this.sc = sc; this.def = def;
+    const sc = def.build(W) || {}; W.finish(); this.sc = sc; this.def = def;
     this.setEnv(sc.env || 'day');
     if (sc.fog && !sc.env) this.scene.fog.far = Math.max(this.scene.fog.far, sc.fog);
     this.dur = sc.duration || 20; this.sum.innerHTML = def.summary || '';
@@ -888,7 +944,7 @@ class Player {
     this.steps.forEach((s) => { const li = el('li', '', (s.tag ? '<span class="tag">' + s.tag + '</span>' : '') + s.text); li.onclick = () => { this.seek(Math.max(0, s.t)); }; this.stepsEl.append(li); s.li = li; });
     this.stepsEl.style.display = this.steps.length ? '' : 'none';
     this.hud.style.display = sc.focus ? '' : 'none';
-    this.setCam(sc.camera || 'above');
+    this.setCam(this._startCam()); // behind the car, except hazard clips (driver's view)
     this.seek(0); this.pause();
     if (this.onload) this.onload(def, sc);
     if (this._auto !== false) this.play();
@@ -928,7 +984,8 @@ class Player {
     let pos, look, done = false;
     if ((this.camMode === 'follow' || this.camMode === 'driver') && f) {
       const fx = Math.sin(f.h), fz = -Math.cos(f.h);
-      if (this.camMode === 'follow') { const bk = f.obj.userData.length > 6 ? 16 : 9.5; pos = new T.Vector3(f.x - fx * bk, 3.9, f.z - fz * bk); look = new T.Vector3(f.x + fx * 9, 1.1, f.z + fz * 9); }
+      if (this.camMode === 'follow') { const bk = this.sc.back || (f.obj.userData.length > 6 ? 16 : 9.5); pos = new T.Vector3(f.x - fx * bk, this.sc.back ? 6.2 : 3.9, f.z - fz * bk); // sc.back: further back and higher, to see over a caravan
+        look = new T.Vector3(f.x + fx * 9, 1.1, f.z + fz * 9); }
       else {
         const rx = Math.cos(f.h), rz = Math.sin(f.h), e = (this.cleanDriver && f.obj.userData.cleanEye) || f.obj.userData.eye || { x: 0.38, y: 1.2, z: 0 }, yo = f.yOff || 0;
         pos = new T.Vector3(f.x + rx * e.x - fx * e.z, e.y + yo, f.z + rz * e.x - fz * e.z); look = new T.Vector3(pos.x + fx * 30, e.y + yo - 0.45, pos.z + fz * 30);
@@ -945,6 +1002,7 @@ class Player {
       if (this.camMode === 'free') { c.position.copy(pos); c.lookAt(look); this._look = look; done = true; }
     }
     if (!done) { if (!this._look) this._look = look.clone(); c.position.lerp(pos, k); this._look.lerp(look, k); c.lookAt(this._look); }
+    this._fitLabels();
     // sky follows the camera; the sun's shadow box follows what we look at
     this.sky.position.copy(c.position);
     const lk = this._look || new T.Vector3(); const mid = lk.clone().lerp(c.position, 0.25); mid.y = 0;
