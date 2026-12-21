@@ -544,6 +544,111 @@ DT.trail = (m, gap) => ({ segs: m.segs, at: (t) => { const q = m.at(t); return {
 
 /* ---------------- vehicles ---------------- */
 const plateTex = (rear) => DT.canvasTex('plate' + rear, 256, 56, (c) => { c.fillStyle = rear ? '#f5c518' : '#f4f4f0'; c.fillRect(0, 0, 256, 56); c.fillStyle = '#1b3d9a'; c.fillRect(0, 0, 22, 56); c.fillStyle = '#111'; c.font = 'bold 40px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('LD26 RVL', 138, 30); });
+/* ---------------- the car's shape ----------------
+ * One smooth skin: phi goes round the car from the middle of the nose (0) along the right side to the middle of the tail (PI), negative on the left;
+ * v goes up from the sill (0) to the shoulder (1), then in over the bonnet and boot (1 to 2). Lamps, grille, seams and plates are pieces cut from
+ * the same skin and lifted a few millimetres, so they follow the curves and never fight with the paint. Shapes are shared by all cars. */
+const lerpTab = (t, x) => { if (x <= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) if (x <= t[i][0]) { const a = t[i - 1], b = t[i], k = (x - a[0]) / (b[0] - a[0]), q = k * k * (3 - 2 * k); return a[1] + (b[1] - a[1]) * (0.5 * k + 0.5 * q); } return t[t.length - 1][1]; };
+const pw = (x, e) => Math.sign(x) * Math.pow(Math.abs(x), e);
+const phiX = (x) => Math.asin(pw(x, 2.5)), phiZ = (z) => Math.acos(-pw(DT.clamp(z, -1, 1), 2.5)); // where on the outline: across the nose, along the side
+/* triangles from a grid of points; pick(i, j) says which material a cell uses (-1 = leave out) */
+function skin(rows, pick) {
+  const m = rows[0].length, pos = [], uv = [], parts = [];
+  rows.forEach((R, i) => R.forEach((q, j) => { pos.push(q[0], q[1], q[2]); uv.push(j / (m - 1), i / (rows.length - 1)); }));
+  for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < m - 1; j++) { const k = pick ? pick(i, j) : 0; if (k < 0) continue; const a = i * m + j, b = a + 1, c = a + m, d = c + 1; (parts[k] = parts[k] || []).push(a, c, b, b, c, d); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  const idx = []; parts.forEach((q, k) => { if (!q) return; g.addGroup(idx.length, q.length, k); for (const x of q) idx.push(x); }); g.setIndex(idx); g.computeVertexNormals();
+  // the grid closes on itself at the tail: share the normals there so no line shows
+  const N = g.attributes.normal, P = g.attributes.position;
+  for (let i = 0; i < rows.length; i++) { const a = i * m, b = a + m - 1; if (Math.hypot(P.getX(a) - P.getX(b), P.getY(a) - P.getY(b), P.getZ(a) - P.getZ(b)) > 1e-4) continue; const v = new T.Vector3(N.getX(a) + N.getX(b), N.getY(a) + N.getY(b), N.getZ(a) + N.getZ(b)).normalize(); N.setXYZ(a, v.x, v.y, v.z); N.setXYZ(b, v.x, v.y, v.z); }
+  return g;
+}
+/* several shapes in one, so a car takes fewer drawing steps: [[geometry, x, y, z, rx], ...] */
+function fuse(list) {
+  const pos = [], nor = [];
+  for (const [g0, x = 0, y = 0, z = 0, rx = 0] of list) { const g = g0.index ? g0.toNonIndexed() : g0.clone(); if (rx) g.rotateX(rx); g.translate(x, y, z); for (const v of g.attributes.position.array) pos.push(v); for (const v of g.attributes.normal.array) nor.push(v); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); return g;
+}
+const shapeCache = {}, shaped = (k, f) => shapeCache[k] || (shapeCache[k] = f());
+function carShape(W, L) {
+  return shaped('car' + W + '|' + L, () => {
+    const hl = L / 2, hw = W / 2, k = L / 4.3, ax = 1.38 * k, R = 0.405, wy = 0.33;
+    const top = [[-2.15, 0.70], [-1.95, 0.775], [-1.5, 0.865], [-1.0, 0.935], [0, 0.955], [1.4, 0.975], [2.15, 0.95]];     // shoulder height along the car
+    const nose = [[0.2, 0.13], [0.34, 0.03], [0.5, 0], [0.62, 0.015], [0.72, 0.07], [0.8, 0.13]], tail = [[0.2, 0.12], [0.36, 0.02], [0.55, 0], [0.7, 0.02], [0.84, 0.05], [0.96, 0.12]]; // how far the bumpers fall back
+    const wide = [[0.2, 0.945], [0.34, 0.975], [0.55, 1], [0.66, 0.995], [0.82, 0.975], [0.98, 0.93]];
+    const rim = (z) => lerpTab(top, z / k), arch = (z) => { const d = Math.min(Math.abs(z - ax), Math.abs(z + ax)); return d < R ? Math.max(0.235, wy + Math.sqrt(R * R - d * d)) : 0.235; };
+    const on = (phi, y, inset = 0) => { // a point on the side, nose or tail at height y
+      const xn = pw(Math.sin(phi), 0.4), zn = -pw(Math.cos(phi), 0.4), e = DT.smoothstep(0.8, 1, Math.abs(zn));
+      return [xn * hw * lerpTab(wide, y) - Math.sign(xn) * inset, y, zn * hl - Math.sign(zn) * e * (lerpTab(zn < 0 ? nose : tail, y) + inset)];
+    };
+    const zOf = (phi) => -pw(Math.cos(phi), 0.4) * hl;
+    const at = (phi, v) => {
+      const z = zOf(phi), lo = arch(z), hi = rim(z);
+      if (v <= 1) return on(phi, lo + (hi - lo) * v);
+      const u = v - 1, q = on(phi, hi), zc = DT.clamp(q[2], -hl * 0.72, hl * 0.72), x = q[0] * (1 - u), zz = q[2] + (zc - q[2]) * u; // in over the bonnet
+      return [x, rim(zz) + 0.05 * Math.sqrt(Math.min(1, u * 2.2)) * (1 - 0.35 * Math.pow(x / hw, 2)) * DT.smoothstep(0, 0.12, u + 0.02), zz];
+    };
+    // columns: closer together at the corners and round the wheel arches
+    const half = [0, 0.14, 0.28, 0.42, 0.54, 0.64, 0.72, 0.79, 0.84].map(phiX), zs = [];
+    for (const c of [-ax, ax]) { zs.push(c - R - 0.002, c + R + 0.002); for (let i = 0; i <= 14; i++) zs.push(c - R * Math.cos(i / 14 * Math.PI) * 0.9999); }
+    for (let i = -4; i <= 4; i++) zs.push(i * (ax - R - 0.08) / 4);
+    zs.sort((a, b) => a - b); const side = zs.map(z => phiZ(z / hl)), last = half[half.length - 1];
+    const cols = [...half, ...side.filter(a => a > last + 0.01 && a < Math.PI - last - 0.01), ...half.slice().reverse().map(a => Math.PI - a)];
+    const loop = [...cols.slice(1).reverse().map(a => -a), ...cols], V = [0, 0.05, 0.13, 0.25, 0.38, 0.5, 0.62, 0.74, 0.85, 0.94, 1, 1.02, 1.05, 1.1, 1.2, 1.36, 1.55, 1.78, 2];
+    const rows = [loop.map(p => { const q = at(p, 0); return on(p, q[1], 0.07); }), ...V.map(v => loop.map(p => at(p, v)))];
+    const body = skin(rows, (i) => i === 0 ? 1 : 0);
+    /* a piece of the skin between two places round the car and two heights */
+    const piece = (p0, p1, y0, y1, up = 0.006, n = 10, m = 3) => {
+      const rowsP = []; const N = (p, y) => { const a = on(p - 0.004, y), b = on(p + 0.004, y), c = on(p, y - 0.01), d = on(p, y + 0.01); return new T.Vector3(d[0] - c[0], d[1] - c[1], d[2] - c[2]).cross(new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2])).normalize(); };
+      for (let i = 0; i <= m; i++) { const R0 = []; for (let j = 0; j <= n; j++) { const t = j / n, p = p0 + (p1 - p0) * t, lo = typeof y0 === 'function' ? y0(t) : y0, hi = typeof y1 === 'function' ? y1(t) : y1, y = lo + (hi - lo) * i / m, q = on(p, y), v = N(p, y); if (v.x * q[0] + v.z * q[2] < 0) v.negate(); R0.push([q[0] + v.x * up, q[1] + v.y * up, q[2] + v.z * up]); } rowsP.push(R0); }
+      return skin(rowsP);
+    };
+    const both = (f) => fuse([[f(1)], [f(-1)]]), pr = (s, a, b) => s > 0 ? [a, b] : [-b, -a];
+    const mir = (a, b, ...rest) => both((s) => piece(...pr(s, a, b), ...rest.map(q => typeof q === 'function' && s < 0 ? (t) => q(1 - t) : q)));
+    const one = (s, a, b, ...rest) => piece(...pr(s, a, b), ...rest.map(q => typeof q === 'function' && s < 0 ? (t) => q(1 - t) : q));
+    const zz = (z) => phiZ(z * k / hl), seam = (z, lo, hi) => { const d = 0.006; return mir(zz(z - d), zz(z + d), lo, hi, 0.003, 1, 6); };
+    const hy = [(t) => 0.60 + 0.04 * t, (t) => 0.675 + 0.055 * Math.sqrt(t)]; // the headlamp sweeps up and back
+    const P2 = {
+      black: fuse([[piece(-phiX(0.5), phiX(0.5), 0.55, 0.635, 0.005, 12, 2)], [piece(-phiX(0.62), phiX(0.62), 0.27, 0.40, 0.005, 14, 3)], [piece(Math.PI - phiX(0.7), Math.PI + phiX(0.7) - 1e-6, 0.25, 0.37, 0.005, 14, 3)],
+        [mir(phiX(0.52), zz(-1.83), (t) => hy[0](t) - 0.012, (t) => hy[1](t) + 0.010, 0.004, 14, 3)],
+        [mir(Math.PI - phiX(0.885), Math.PI - phiX(0.595), 0.64, 0.905, 0.004, 12, 5)],
+        [seam(-0.97, 0.27, 0.93)], [seam(0.33, 0.27, 0.95)], [seam(0.93, 0.72, 0.965)], [mir(zz(-0.97), zz(0.93), 0.268, 0.274, 0.003, 12, 1)], [mir(zz(-0.94), zz(0.94), 0.43, 0.455, 0.008, 12, 1)],
+        [piece(Math.PI - phiX(0.6), Math.PI + phiX(0.6) - 1e-6, 0.452, 0.46, 0.003, 12, 1)]]),
+      chrome: fuse([[piece(-phiX(0.46), phiX(0.46), 0.588, 0.598, 0.010, 12, 1)], [mir(zz(0.16), zz(0.28), 0.80, 0.825, 0.022, 4, 2)], [mir(zz(0.76), zz(0.88), 0.815, 0.84, 0.022, 4, 2)]]),
+      head: mir(phiX(0.55), phiX(0.83), (t) => hy[0](t * 0.7) + 0.004, (t) => hy[1](t * 0.7) - 0.004, 0.010, 10, 3),
+      tail: mir(Math.PI - phiX(0.86), Math.PI - phiX(0.62), 0.70, 0.89, 0.010, 10, 4),
+      rev: mir(Math.PI - phiX(0.74), Math.PI - phiX(0.62), 0.655, 0.695, 0.010, 5, 1),
+      indF: [-1, 1].map(s => one(s, phiX(0.84), zz(-1.85), (t) => hy[0](0.7 + 0.3 * t) + 0.004, (t) => hy[1](0.7 + 0.3 * t) - 0.004, 0.010, 6, 3)),
+      indB: [-1, 1].map(s => one(s, Math.PI - phiX(0.86), Math.PI - phiX(0.75), 0.655, 0.695, 0.010, 6, 1)),
+      rep: [-1, 1].map(s => one(s, zz(-0.90), zz(-0.82), 0.70, 0.725, 0.008, 2, 1)),
+      band: [-1, 1].map(s => one(s, zz(-0.92), zz(0.90), 0.5, 0.7, 0.009, 16, 3)),
+    };
+    // glass and roof: from an outline at the shoulder to a smaller one at the roof
+    const cz0 = 0.44 * k, cl0 = 1.55 * k, cz1 = 0.52 * k, cl1 = 0.88 * k, x0 = hw * 0.885, x1 = hw * 0.665, yB = 0.935, yR = 1.385, E2 = 0.5;
+    const cab = (phi, t) => {
+      const sx = pw(Math.sin(phi), E2), sz = -pw(Math.cos(phi), E2);
+      if (t <= 1) { const b = 0.028 * Math.sin(Math.PI * t), q = t; return [sx * (x0 + (x1 - x0) * q + b), yB + (yR - yB) * t, cz0 + (cz1 - cz0) * q + sz * (cl0 + (cl1 - cl0) * q + b)]; }
+      const u = t - 1, rr = 1 - u; return [sx * x1 * rr, yR + 0.085 * Math.sqrt(1 - rr * rr) * 0.95, cz1 + sz * cl1 * (1 - u * 0.9)];
+    };
+    const px = (x) => Math.asin(pw(x, 2)), pz = (z) => Math.acos(-pw(z, 2)), A0 = px(0.86), A1 = px(0.935), B0 = pz(-0.05), B1 = pz(0.05), C0 = pz(0.62), C1 = Math.PI - px(0.80), eps = 1e-4;
+    const span = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / n), gc = [...[0, 0.2, 0.4, 0.58, 0.72, 0.8].map(px), ...span(A0, A1, 2), ...span(A1, B0, 7), ...span(B0, B1, 1), ...span(B1, C0, 6), ...span(C0, C1, 5), ...[0.80, 0.7, 0.55, 0.38, 0.2, 0].map(x => Math.PI - px(x))];
+    const gl = [...gc.slice(1).reverse().map(a => -a), ...gc], tv = [0, 0.07, 0.2, 0.4, 0.6, 0.78, 0.9, 1, 1.004, 1.02, 1.06, 1.14, 1.28, 1.5, 1.75, 2];
+    const cabin = skin(tv.map(t => gl.map(p => cab(p, t))), (i, j) => { // 0 paint, 1 glass, 2 black trim
+      const a = Math.abs((gl[j] + gl[j + 1]) / 2), t = (tv[i] + tv[i + 1]) / 2; if (t > 0.9) return 0; if (t < 0.07) return 2; if (a > A0 && a < A1) return 0; if (a > C0 && a < C1) return 0; if (a > B0 && a < B1) return 2; return 1;
+    });
+    return Object.assign(P2, { body, cabin, on, ax });
+  });
+}
+/* tyre with rounded shoulders, alloy with five pairs of spokes, disc brake behind; s = +1 right side, -1 left */
+function wheelShape(r, w) {
+  return shaped('wheel' + r, () => {
+    const spin = (pts, n = 32) => { const g = new T.LatheGeometry(pts.map(q => new T.Vector2(q[0], q[1])), n); g.rotateZ(-Math.PI / 2); g.computeVertexNormals(); return g; }, h = w / 2, ri = r * 0.68;
+    const tyre = spin([[ri, -h * 0.86], [ri + 0.015, -h * 0.98], [r - 0.045, -h], [r - 0.018, -h * 0.9], [r, -h * 0.62], [r, 0], [r, h * 0.62], [r - 0.018, h * 0.9], [r - 0.045, h], [ri + 0.015, h * 0.98], [ri, h * 0.86], [ri, -h * 0.86]]);
+    const lip = spin([[ri + 0.004, h * 0.93], [ri - 0.012, h * 0.96], [ri - 0.03, h * 0.82], [ri - 0.034, h * 0.2], [ri - 0.02, -h * 0.9]]), hub = spin([[0, h * 0.8], [r * 0.12, h * 0.79], [r * 0.17, h * 0.68], [r * 0.18, h * 0.3]], 20), sp = [];
+    for (let k = 0; k < 5; k++) for (const o of [-1, 1]) { const g = new T.BoxGeometry(0.028, ri * 0.86, r * 0.085); g.translate(h * 0.66, ri * 0.52, 0); g.rotateX(o * 0.17); sp.push([g, 0, 0, 0, k * Math.PI * 2 / 5]); }
+    return { tyre, rim: fuse([[lip], [hub], ...sp]), back: spin([[0, h * 0.28], [ri - 0.03, h * 0.28]], 24), disc: spin([[0, h * 0.36], [ri * 0.66, h * 0.36], [ri * 0.66, h * 0.3]], 24) };
+  });
+}
 DT.vehicle = function (opt = {}) {
   const type = opt.type || 'car', color = opt.color === undefined ? 0xc62828 : opt.color;
   const g = new T.Group(), body = new T.Group(); g.add(body);
@@ -552,7 +657,8 @@ DT.vehicle = function (opt = {}) {
   const paint = new T.MeshPhysicalMaterial({ color, metalness: 0.45, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.12 });
   const glass = new T.MeshStandardMaterial({ color: 0x15202b, metalness: 0.2, roughness: 0.04, envMapIntensity: 1.8 });
   const plastic = DT.lit(0x1c1d20, { roughness: 0.7 }), chrome = DT.lit(0xc9ccd0, { metalness: 1, roughness: 0.22 });
-  let interior = null;
+  const gloss = DT.lit(0x0e0f11, { roughness: 0.35, metalness: 0.2 }), glassM = DT.lit(0x9fb0bd, { roughness: 0.08, metalness: 0.9 });
+  let interior = null, shape = null;
   const add = (geo, mat, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); body.add(m); return m; };
   const box = (w, h, l, m, x, y, z) => add(new T.BoxGeometry(w, h, l), m, x, y, z);
   const wheelR = type === 'car' || type === 'police' ? 0.33 : 0.48;
@@ -560,9 +666,12 @@ DT.vehicle = function (opt = {}) {
   if (type === 'car' || type === 'police') {
     const lz = L / 4.3; // scale profile for longer cars
     const S = (z) => z * lz;
-    body.add(new T.Mesh(sideExtrude(profile([[S(-2.13), 0.33], [S(-1.80), 0.31], ['arc', S(-1.38), 0.31, 0.42, Math.PI, 0, true], [S(0.96), 0.31], ['arc', S(1.38), 0.31, 0.42, Math.PI, 0, true], [S(2.10), 0.33], [S(2.16), 0.56], [S(2.12), 0.86], [S(1.96), 0.98], [S(-1.10), 0.97], [S(-1.95), 0.80], [S(-2.14), 0.62]]), W, 0.07), paint));
-    const cw = W * 0.84;
-    const cab = new T.Mesh(sideExtrude(profile([[S(-1.10), 0.95], [S(-0.34), 1.40], [S(1.30), 1.43], [S(1.84), 0.96]]), cw, 0.05), paint); cab.userData.cabin = true; body.add(cab);
+    const cw = W * 0.84; shape = carShape(W, L);
+    paint.shadowSide = T.DoubleSide; // the skin has no floor, so both its sides must cast the shadow
+    body.add(new T.Mesh(shape.body, [paint, plastic]));
+    const cab = new T.Mesh(shape.cabin, [paint, glass, gloss]); cab.userData.cabin = true; body.add(cab);
+    add(shape.black, gloss); add(shape.chrome, chrome);
+    box(W * 0.74, 0.52, L * 0.86, DT.lit(0x0b0b0c, { roughness: 1 }), 0, 0.50, 0); // the dark inside of the wheel arches
     // cockpit, shown only in the driver's view (UK: driver sits on the right)
     interior = new T.Group(); interior.visible = false; body.add(interior);
     const fill = (c, r, k) => DT.lit(c, { roughness: r, emissive: c, emissiveIntensity: k }); // a little self-light so the cabin isn't black in its own shadow
@@ -588,23 +697,18 @@ DT.vehicle = function (opt = {}) {
     ib(cw * 0.94, 0.18, 0.14, seat, 0, 1.16, S(1.12)); ib(cw * 0.94, 0.06, 0.5, seat, 0, 1.1, S(0.85)); // rear bench
     ib(cw * 0.94, 0.025, 0.42, trim, 0, 1.06, S(1.55)); // parcel shelf
     for (const sx of [-1, 1]) ibar([sx * (cw / 2 - 0.02), 1.0, S(1.76)], [sx * (cw / 2 - 0.08), 1.41, S(1.3)], 0.06, soft); // C-pillars // rear-view mirror
-    // glass: windscreen, rear window, side windows
-    const wsx = cw / 2 + 0.02;
-    add(quadGeo([-wsx * 0.93, 0.99, S(-1.05) - 0.03], [wsx * 0.93, 0.99, S(-1.05) - 0.03], [wsx * 0.85, 1.40, S(-0.36) - 0.03], [-wsx * 0.85, 1.40, S(-0.36) - 0.03]), glass);
-    add(quadGeo([wsx * 0.93, 0.99, S(1.80) + 0.03], [-wsx * 0.93, 0.99, S(1.80) + 0.03], [-wsx * 0.85, 1.41, S(1.32) + 0.03], [wsx * 0.85, 1.41, S(1.32) + 0.03]), glass);
-    for (const sx of [-1, 1]) {
-      const x = sx * (cw / 2 + 0.055);
-      add(quadGeo([x, 1.0, S(-0.98)], [x, 1.0, S(0.36)], [x, 1.37, S(0.36)], [x, 1.37, S(-0.38)]), glass);
-      add(quadGeo([x, 1.0, S(0.46)], [x, 1.0, S(1.70)], [x, 1.37, S(1.26)], [x, 1.37, S(0.46)]), glass);
-      box(0.18, 0.12, 0.22, paint, sx * (W / 2 + 0.06), 1.02, S(-0.95)); // mirror
-      box(0.02, 0.025, S(1.1), chrome, sx * (W / 2 + 0.005), 0.72, S(0.3)); // trim
+    const shell = shaped('mirror', () => { const m = new T.SphereGeometry(1, 20, 14); m.scale(0.115, 0.075, 0.09); const q = m.attributes.position; for (let i = 0; i < q.count; i++) q.setZ(i, Math.min(q.getZ(i), 0.015)); m.computeVertexNormals(); return m; }), back = shaped('mirrorback', () => { const m = new T.SphereGeometry(1, 20, 10); m.scale(0.104, 0.065, 0.006); return m; });
+    for (const sx of [-1, 1]) { // door mirrors on short arms
+      add(shell, paint, sx * (W / 2 + 0.075), 1.02, S(-0.80)); add(back, glassM, sx * (W / 2 + 0.075), 1.02, S(-0.80) + 0.016);
+      box(0.12, 0.03, 0.05, gloss, sx * (W / 2 - 0.05), 0.965, S(-0.80));
     }
-    box(W * 0.98, 0.16, 0.14, plastic, 0, 0.38, S(-2.12)); box(W * 0.98, 0.16, 0.14, plastic, 0, 0.38, S(2.12));
-    box(W * 0.5, 0.14, 0.04, plastic, 0, 0.56, S(-2.15)); // grille
-    axles = [S(-1.38), S(1.38)]; frontZ = S(-2.16); rearZ = S(2.17); lampY = 0.72;
+    const fin = new T.SphereGeometry(1, 16, 10); fin.scale(0.022, 0.045, 0.085); add(fin, gloss, 0, 1.462, S(1.18)).userData.cabin = true; // aerial
+    for (const sx of [-1, 1]) { const w = box(0.5, 0.012, 0.018, gloss, sx * 0.3 - 0.06, 0.985, S(-1.045)); w.rotation.y = sx * 0.02; w.userData.cabin = true; } // wipers
+    const ex = new T.CylinderGeometry(0.03, 0.03, 0.1, 16); ex.rotateX(Math.PI / 2); add(ex, chrome, -0.48, 0.25, S(2.05));
+    axles = [S(-1.38), S(1.38)]; frontZ = -L / 2; rearZ = L / 2; lampY = 0.67;
     if (type === 'police') { // battenburg-ish side stripe
       const bt = DT.canvasTex('batt', 256, 32, (c) => { for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? '#1f4fd1' : '#ffe600'; c.fillRect(i * 16, 0, 16, 16); c.fillStyle = i % 2 ? '#ffe600' : '#1f4fd1'; c.fillRect(i * 16, 16, 16, 16); } });
-      for (const sx of [-1, 1]) { const st = new T.Mesh(new T.PlaneGeometry(L * 0.86, 0.26), new T.MeshStandardMaterial({ map: bt, roughness: 0.5 })); st.position.set(sx * (W / 2 + 0.075), 0.66, 0); st.rotation.y = sx * Math.PI / 2; body.add(st); }
+      for (const g2 of shape.band) add(g2, new T.MeshStandardMaterial({ map: bt, roughness: 0.5, side: T.DoubleSide }));
     }
   } else if (type === 'van' || type === 'ambulance') {
     const hz = L / 2;
@@ -637,39 +741,40 @@ DT.vehicle = function (opt = {}) {
     axles = [-hz + 2.3, hz - 2.6]; lampY = 0.75;
   }
   // wheels: tyre + alloy rim
-  const wheels = [], front = []; const tg = new T.CylinderGeometry(wheelR, wheelR, 0.24, 28); tg.rotateZ(Math.PI / 2);
-  const rg = new T.CylinderGeometry(wheelR * 0.62, wheelR * 0.62, 0.25, 18); rg.rotateZ(Math.PI / 2);
-  const tyre = DT.lit(0x161616, { roughness: 0.9 }), rim = DT.lit(0xb6bbc1, { metalness: 0.9, roughness: 0.3 });
+  const wheels = [], front = [], WS = wheelShape(wheelR, shape ? 0.21 : 0.26), tyre = DT.lit(0x17181a, { roughness: 0.88 }), rim = DT.lit(0xc2c7cc, { metalness: 0.85, roughness: 0.28, side: T.DoubleSide }), dark = DT.lit(0x08090a, { roughness: 0.9 }), disc = DT.lit(0x70757a, { metalness: 0.8, roughness: 0.4 });
   for (const z of axles) for (const sx of [-1, 1]) {
-    const wg = new T.Group(); wg.position.set(sx * (W / 2 - 0.12), wheelR, z);
-    wg.add(new T.Mesh(tg, tyre)); const rm = new T.Mesh(rg, rim); wg.add(rm);
-    for (let k = 0; k < 5; k++) { const sp = new T.Mesh(new T.BoxGeometry(0.26, wheelR * 1.1, 0.05), rim); sp.rotation.x = k * Math.PI / 5 * 2; sp.position.x = sx * 0.01; wg.add(sp); sp.rotation.order = 'YXZ'; sp.rotation.y = Math.PI / 2; }
+    const wg = new T.Group(), side = new T.Group(); wg.position.set(sx * (W / 2 - (shape ? 0.135 : 0.12)), wheelR, z); if (sx < 0) side.rotation.y = Math.PI; wg.add(side);
+    side.add(new T.Mesh(WS.tyre, tyre), new T.Mesh(WS.rim, rim), new T.Mesh(WS.back, dark), new T.Mesh(WS.disc, disc));
     body.add(wg); wheels.push(wg); wg.rotation.order = 'YXZ'; if (z === axles[0]) front.push(wg);
   }
   // lights
   const lamp = (col, ei) => new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: ei, roughness: 0.2 });
-  const headM = lamp(0xfdf6e3, 0.6), brakeM = lamp(0xd01818, 0.25), indL = lamp(0xff9f00, 0.03), indR = lamp(0xff9f00, 0.03), revM = lamp(0xffffff, 0.02);
+  const headM = lamp(0xfdf6e3, 0.6), brakeM = lamp(shape ? 0xb80c10 : 0xd01818, 0.25), indL = lamp(0xff9f00, 0.03), indR = lamp(0xff9f00, 0.03), revM = lamp(0xffffff, 0.02);
   const glows = { brake: [], L: [], R: [], head: [], rev: [] };
+  if (shape) { add(shape.head, headM); add(shape.tail, brakeM); add(shape.rev, revM); [indL, indR].forEach((m, i) => { add(shape.indF[i], m); add(shape.indB[i], m); add(shape.rep[i], m); }); }
   for (const sx of [-1, 1]) {
+    if (!shape) {
     box(0.36, 0.13, 0.06, headM, sx * (W / 2 - 0.3), lampY, frontZ - 0.01);
     box(0.34, 0.15, 0.06, brakeM, sx * (W / 2 - 0.28), lampY + 0.06, rearZ + 0.01);
     box(0.12, 0.07, 0.06, revM, sx * (W / 2 - 0.55), lampY - 0.04, rearZ + 0.012);
     const im = sx < 0 ? indL : indR;
     box(0.16, 0.1, 0.06, im, sx * (W / 2 - 0.07), lampY - 0.04, frontZ - 0.012); box(0.14, 0.1, 0.06, im, sx * (W / 2 - 0.07), lampY + 0.08, rearZ + 0.012);
     box(0.03, 0.06, 0.16, im, sx * (W / 2 + 0.035), lampY + 0.05, frontZ + 0.75);
-    const gB = DT.glow(0xff2a1a, 0.9); gB.position.set(sx * (W / 2 - 0.28), lampY + 0.06, rearZ + 0.08); gB.userData.face = 1; body.add(gB); glows.brake.push(gB);
-    for (const [zz, yy] of [[frontZ - 0.08, lampY - 0.04], [rearZ + 0.08, lampY + 0.08]]) { const gI = DT.glow(0xffa000, 0.9); gI.position.set(sx * (W / 2 - 0.07), yy, zz); gI.userData.face = zz < 0 ? -1 : 1; body.add(gI); (sx < 0 ? glows.L : glows.R).push(gI); }
+    }
+    const gB = DT.glow(0xff2a1a, 0.9); gB.position.set(sx * (W / 2 - (shape ? 0.22 : 0.28)), shape ? 0.8 : lampY + 0.06, rearZ + 0.08); gB.userData.face = 1; body.add(gB); glows.brake.push(gB);
+    for (const [zz, yy] of (shape ? [[frontZ + 0.05, 0.67], [rearZ + 0.05, 0.675]] : [[frontZ - 0.08, lampY - 0.04], [rearZ + 0.08, lampY + 0.08]])) { const gI = DT.glow(0xffa000, 0.9); gI.position.set(sx * (W / 2 - (shape ? 0.12 : 0.07)), yy, zz); gI.userData.face = zz < 0 ? -1 : 1; body.add(gI); (sx < 0 ? glows.L : glows.R).push(gI); }
     const gH = DT.glow(0xfff6dd, 1.3); gH.position.set(sx * (W / 2 - 0.3), lampY, frontZ - 0.1); gH.visible = false; gH.userData.face = -1; body.add(gH); glows.head.push(gH);
-    const gR = DT.glow(0xffffff, 0.6); gR.position.set(sx * (W / 2 - 0.55), lampY - 0.04, rearZ + 0.08); gR.userData.face = 1; body.add(gR); glows.rev.push(gR);
+    const gR = DT.glow(0xffffff, 0.6); gR.position.set(sx * (W / 2 - 0.55), shape ? 0.675 : lampY - 0.04, rearZ + 0.08); gR.userData.face = 1; body.add(gR); glows.rev.push(gR);
   }
   // number plates (UK: white front, yellow rear)
-  const pf = new T.Mesh(new T.PlaneGeometry(0.52, 0.11), new T.MeshStandardMaterial({ map: plateTex(false), roughness: 0.4 })); pf.position.set(0, 0.5, frontZ - 0.1); pf.rotation.y = Math.PI; body.add(pf);
-  const pr = new T.Mesh(new T.PlaneGeometry(0.52, 0.11), new T.MeshStandardMaterial({ map: plateTex(true), roughness: 0.4 })); pr.position.set(0, type === "car" ? 0.58 : 0.7, rearZ + 0.1); body.add(pr);
+  const pf = new T.Mesh(new T.PlaneGeometry(0.52, 0.11), new T.MeshStandardMaterial({ map: plateTex(false), roughness: 0.4 })); pf.position.set(0, shape ? 0.475 : 0.5, frontZ - (shape ? 0.012 : 0.1)); pf.rotation.y = Math.PI; body.add(pf);
+  const pr = new T.Mesh(new T.PlaneGeometry(0.52, 0.11), new T.MeshStandardMaterial({ map: plateTex(true), roughness: 0.4 })); pr.position.set(0, shape ? 0.60 : 0.7, rearZ + (shape ? 0.012 : 0.1)); body.add(pr);
   if (opt.learner) {
     const lt = DT.canvasTex('lplate', 64, 64, (c) => { c.fillStyle = '#fff'; c.fillRect(0, 0, 64, 64); c.fillStyle = '#d32f2f'; c.fillRect(18, 8, 11, 46); c.fillRect(18, 43, 30, 11); });
     const lm = new T.MeshStandardMaterial({ map: lt, roughness: 0.5 });
-    const f = new T.Mesh(new T.PlaneGeometry(0.28, 0.28), lm); f.position.set(-0.42, 0.62, frontZ - 0.05); f.rotation.y = Math.PI; body.add(f);
-    const r = new T.Mesh(new T.PlaneGeometry(0.28, 0.28), lm); r.position.set(0.45, 0.78, rearZ + 0.04); body.add(r);
+    // stood clear of the paint and turned to match it: level with the bodywork, the two flicker
+    const put = (x, y, back) => { const q = shape ? shape.on(back ? Math.PI - phiX(x / (W / 2)) : phiX(x / (W / 2)), y) : [x, y, back ? rearZ + 0.08 : frontZ - 0.08], m = new T.Mesh(new T.PlaneGeometry(0.2, 0.2), lm); m.position.set(q[0], y, q[2] + (back ? 0.022 : -0.022)); m.rotation.order = 'YXZ'; m.rotation.y = back ? 0.04 * Math.sign(x) : Math.PI - 0.05 * Math.sign(x); body.add(m); };
+    put(-0.44, 0.475, false); put(0.40, 0.76, true);
   }
   // blue lights (emergency)
   let blues = null;
@@ -707,7 +812,7 @@ DT.vehicle = function (opt = {}) {
     setLights(sig, brake, blink, s, x = {}) {
       const l = (sig === 'left' || sig === 'hazard') && blink, r = (sig === 'right' || sig === 'hazard') && blink;
       indL.emissiveIntensity = l ? 2.4 : 0.03; indR.emissiveIntensity = r ? 2.4 : 0.03; glows.L.forEach(q => q.visible = l); glows.R.forEach(q => q.visible = r);
-      const fog = x.beam === 'fog'; brakeM.emissiveIntensity = brake || fog ? 2.6 : (x.beam ? 0.9 : 0.25); glows.brake.forEach(q => { q.visible = brake || !!x.beam; q.scale.setScalar(fog ? 1.7 : brake ? 1.1 : 0.5); });
+      const fog = x.beam === 'fog'; brakeM.emissiveIntensity = brake || fog ? (shape ? 1.5 : 2.6) : (x.beam ? 0.9 : 0.25); glows.brake.forEach(q => { q.visible = brake || !!x.beam; q.scale.setScalar(fog ? 1.7 : brake ? 1.1 : 0.5); });
       revM.emissiveIntensity = x.rev ? 2 : 0.02; glows.rev.forEach(q => q.visible = !!x.rev);
       for (const w of wheels) w.rotation.x = -s / wheelR;
       if (chev) { chev.visible = (sig === 'left' || sig === 'right') && blink; chev.material.rotation = sig === 'right' ? Math.PI : 0; }
