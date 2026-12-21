@@ -1,4 +1,4 @@
-/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4927 of 5454 translated. */
+/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "العربية (Arabic)",
 "dir": "rtl",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "تشغيل الصوت",
 "Back": "رجوع",
 "A cyclist is riding at about 11 mph.": "راكب دراجة يسير بسرعة نحو 11 mph.",
+"No voice? Close and reopen your browser.": "لا يوجد صوت؟ أغلق المتصفح ثم افتحه مجددًا.",
 "Pass your theory test": "اجتز اختبارك النظري",
 "Set your test date": "حدّد موعد اختبارك",
 "in a row": "على التوالي",

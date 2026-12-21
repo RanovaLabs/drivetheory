@@ -1,4 +1,4 @@
-/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4927 of 5454 translated. */
+/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "বাংলা (Bengali)",
 "dir": "ltr",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "শব্দ চালু করুন",
 "Back": "ফিরে যান",
 "A cyclist is riding at about 11 mph.": "একজন সাইকেল আরোহী প্রায় 11 mph গতিতে চলছেন।",
+"No voice? Close and reopen your browser.": "কণ্ঠ শোনা যাচ্ছে না? ব্রাউজার বন্ধ করে আবার খুলুন।",
 "Pass your theory test": "আপনার থিওরি টেস্টে পাস করুন",
 "Set your test date": "আপনার টেস্টের তারিখ দিন",
 "in a row": "টানা",

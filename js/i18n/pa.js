@@ -1,4 +1,4 @@
-/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4927 of 5454 translated. */
+/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "ਪੰਜਾਬੀ (Punjabi)",
 "dir": "ltr",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "ਆਵਾਜ਼ ਚਾਲੂ ਕਰੋ",
 "Back": "ਪਿੱਛੇ",
 "A cyclist is riding at about 11 mph.": "ਇੱਕ ਸਾਈਕਲ ਸਵਾਰ ਲਗਭਗ 11 mph 'ਤੇ ਚੱਲ ਰਿਹਾ ਹੈ।",
+"No voice? Close and reopen your browser.": "ਆਵਾਜ਼ ਨਹੀਂ ਆ ਰਹੀ? ਆਪਣਾ ਬ੍ਰਾਊਜ਼ਰ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।",
 "Pass your theory test": "ਆਪਣਾ ਥਿਊਰੀ ਟੈਸਟ ਪਾਸ ਕਰੋ",
 "Set your test date": "ਆਪਣੇ ਟੈਸਟ ਦੀ ਤਾਰੀਖ ਪਾਓ",
 "in a row": "ਲਗਾਤਾਰ",

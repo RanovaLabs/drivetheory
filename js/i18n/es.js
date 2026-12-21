@@ -1,4 +1,4 @@
-/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4927 of 5454 translated. */
+/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "Español (Spanish)",
 "dir": "ltr",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "Activar el sonido",
 "Back": "Atrás",
 "A cyclist is riding at about 11 mph.": "Un ciclista circula a unas 11 mph.",
+"No voice? Close and reopen your browser.": "¿No se oye la voz? Cierra el navegador y vuelve a abrirlo.",
 "Pass your theory test": "Aprueba tu examen teórico",
 "Set your test date": "Pon la fecha de tu examen",
 "in a row": "seguidos",

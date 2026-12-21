@@ -1,4 +1,4 @@
-/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4927 of 5454 translated. */
+/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "Română (Romanian)",
 "dir": "ltr",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "Activează sunetul",
 "Back": "Înapoi",
 "A cyclist is riding at about 11 mph.": "Un biciclist merge cu aproximativ 11 mph.",
+"No voice? Close and reopen your browser.": "Nu se aude vocea? Închideți și redeschideți browserul.",
 "Pass your theory test": "Treci testul teoretic",
 "Set your test date": "Setează data testului",
 "in a row": "la rând",

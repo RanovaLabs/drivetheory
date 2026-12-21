@@ -1,4 +1,4 @@
-/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4927 of 5454 translated. */
+/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "Polski (Polish)",
 "dir": "ltr",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "Włącz dźwięk",
 "Back": "Wstecz",
 "A cyclist is riding at about 11 mph.": "Rowerzysta jedzie około 11 mph.",
+"No voice? Close and reopen your browser.": "Brak głosu? Zamknij i ponownie otwórz przeglądarkę.",
 "Pass your theory test": "Zdaj egzamin teoretyczny",
 "Set your test date": "Ustaw datę egzaminu",
 "in a row": "z rzędu",

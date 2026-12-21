@@ -33,6 +33,7 @@ if (WS) WS.getVoices(); // some browsers only load the list once it has been ask
 const plain = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
 const english = (s) => s.replace(/(\d)\s*mph\b/gi, '$1 miles an hour').replace(/\bmph\b/gi, 'miles an hour').replace(/→/g, ' becomes ').replace(/\bft\b/g, 'feet').replace(/\bMSM\b/g, 'mirrors, signal, manoeuvre').replace(/[⚑⚠🚨]/gu, '');
 let job = null, jobs = 0; // what is being said: { id, until: give up waiting for it after this time }
+let deaf = 0; // times in a row the browser's voice never began: it can jam for every site until it is reopened
 const speaking = () => { if (job && performance.now() > job.until) job = null; return !!job; };
 function hush() { if (!job) return; job = null; try { if (TTS) TTS.stop().catch(() => {}); else WS.cancel(); } catch (e) { /* nothing playing */ } }
 function say(text, speed) {
@@ -52,9 +53,9 @@ function say(text, speed) {
     if (job !== me) return;
     if (TTS) { TTS.speak(Object.assign({ text: words, lang, rate, category: 'playback' }, voice ? { voice: voice.i } : {})).then(end, again); return; }
     const u = me.u = new SpeechSynthesisUtterance(words); u.lang = lang; u.rate = rate; if (voice) u.voice = voice; // kept on the job: Chrome forgets to say it has ended otherwise
-    let started = false; u.onstart = () => { started = true; }; u.onend = () => { if (me.u === u) end(); }; u.onerror = () => { if (me.u === u) again(); };
+    let started = false; u.onstart = () => { started = true; deaf = 0; note(false); }; u.onend = () => { if (me.u === u) end(); }; u.onerror = () => { if (me.u === u) again(); };
     WS.speak(u); if (WS.paused) WS.resume();
-    setTimeout(() => { if (started || job !== me || me.u !== u) return; me.u = null; WS.cancel(); if (voice && !voice.localService) again(); else end(); }, 2500); // it never began
+    setTimeout(() => { if (started || job !== me || me.u !== u) return; me.u = null; WS.cancel(); if (++deaf >= 2) note(true); if (voice && !voice.localService && !me.tried) again(); else end(); }, 2500); // it never began
   };
   if (window.DT_SPEAK && WS && WS.speaking) { DT_SPEAK.stop(); setTimeout(go, 60); } else go(); // a question being read aloud gives way
 }
@@ -117,7 +118,14 @@ function quiet(P) { if (P && live !== P) return; live = null; if (A) set(A.out.g
 /* ---------------- the player ---------------- */
 const ON = '<path d="M4 9.500v5h3.500l5 4v-13l-5 4z"/><path d="M16 9a4.200 4.200 0 0 1 0 6M18.600 6.500a8 8 0 0 1 0 11"/>', OFF = '<path d="M4 9.500v5h3.500l5 4v-13l-5 4z"/><path d="M16.500 9.500l5 5M21.500 9.500l-5 5"/>';
 const tr = (s) => (window.DT_I18N ? (DT_I18N.plain && DT_I18N.plain(s)) || s : s);
-function paint() { for (const P of players) { const on = mode() !== 'off', b = P.sound.btn, t = tr(on ? 'Mute' : 'Turn sound on'); b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${on ? ON : OFF}</svg>`; b.title = t; b.setAttribute('aria-label', t); } }
+function paint() { for (const P of players) { const on = mode() !== 'off', b = P.sound.btn, t = tr(on ? 'Mute' : 'Turn sound on'); b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${on ? ON : OFF}</svg>${on ? '' : '<span></span>'}`; if (!on) b.lastChild.textContent = t; b.title = t; if (!voiceOn()) note(false); b.setAttribute('aria-label', t); } }
+/* a short line on the picture when the voice doesn't answer, so the silence isn't a mystery */
+function note(on) {
+  if (native) return;
+  for (const P of players) { let n = P.vp.querySelector('.snd-note'); if (!on || P.cleanDriver) { if (n) n.remove(); continue; } if (n) continue;
+    n = document.createElement('div'); n.className = 'snd-note'; n.setAttribute('role', 'status'); n.setAttribute('data-noi18n', ''); n.textContent = tr('No voice? Close and reopen your browser.'); P.vp.append(n); }
+}
+window.addEventListener('storage', (e) => { if (e.key !== 'dt-settings') return; const was = mode(); S = read(); if (mode() === was) return; if (!voiceOn()) hush(); if (!fxOn()) quiet(); paint(); }); // changed in another tab
 function change(m) {
   S = read(); if (m === 'off' && mode() !== 'off') S.soundWas = mode(); S.sound = m; try { localStorage.setItem('dt-settings', JSON.stringify(S)); } catch (e) { /* storage full */ }
   if (!voiceOn()) hush(); if (!fxOn()) quiet(); wake(); paint();
@@ -134,7 +142,7 @@ function attach(P) {
     pause() { quiet(P); if (P.t < P.dur - 0.01) { hush(); said = null; } }, // at the end the last sentence is finished; after a pause the step is read again
     seek() { hush(); said = null; moved = performance.now(); },
     until(t) { // the scene's next time: not past the next step while this one is still being read
-      const n = P.steps && P.steps[P._cur + 1]; this.held = !!(n && talks() && said && t >= n.t - 0.002 && speaking()); return this.held ? Math.max(P.t, n.t - 0.002) : t;
+      const n = P.steps && P.steps[P._cur + 1]; this.held = !!(n && deaf < 2 && talks() && said && t >= n.t - 0.002 && speaking()); return this.held ? Math.max(P.t, n.t - 0.002) : t; // a voice that doesn't answer isn't waited for
     },
     tick() {
       if (!P.playing) return; if (performance.now() - moved > 250) caption();

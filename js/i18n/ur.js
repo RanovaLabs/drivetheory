@@ -1,4 +1,4 @@
-/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4927 of 5454 translated. */
+/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "اردو (Urdu)",
 "dir": "rtl",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "آواز چلائیں",
 "Back": "واپس",
 "A cyclist is riding at about 11 mph.": "ایک سائیکل سوار تقریباً 11 mph پر چل رہا ہے۔",
+"No voice? Close and reopen your browser.": "آواز نہیں آ رہی؟ اپنا براؤزر بند کر کے دوبارہ کھولیں۔",
 "Pass your theory test": "اپنا تھیوری ٹیسٹ پاس کریں",
 "Set your test date": "اپنے ٹیسٹ کی تاریخ درج کریں",
 "in a row": "لگاتار",

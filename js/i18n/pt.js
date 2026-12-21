@@ -1,4 +1,4 @@
-/* Português (Portuguese) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pt/. 4927 of 5454 translated. */
+/* Português (Portuguese) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pt/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "Português (Portuguese)",
 "dir": "ltr",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "Ligar o som",
 "Back": "Voltar",
 "A cyclist is riding at about 11 mph.": "Um ciclista circula a cerca de 11 mph.",
+"No voice? Close and reopen your browser.": "Sem voz? Feche e volte a abrir o navegador.",
 "Pass your theory test": "Passe no seu teste teórico",
 "Set your test date": "Defina a data do teste",
 "in a row": "seguidos",

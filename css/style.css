@@ -102,6 +102,9 @@ table.data tr.hl td{background:#fff4d6;font-weight:600}
 .hp .fs-btn{top:auto;bottom:10px}
 .snd-btn{position:absolute;right:10px;top:86px;z-index:8;display:grid;place-items:center;width:40px;height:38px;border:0;background:rgba(15,22,35,.62);color:#fff;border-radius:8px;padding:0;cursor:pointer}
 .hp .snd-btn{top:auto;bottom:52px}
+.snd-btn:has(span){display:flex;align-items:center;gap:7px;width:auto;padding:0 12px 0 10px;background:#fff;color:#101828;font:600 14px/1 inherit;font-family:inherit}
+.snd-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;max-width:calc(100% - 40px);padding:10px 16px;border-radius:10px;background:rgba(15,22,35,.88);color:#fff;font-size:15px;text-align:center;pointer-events:none}
+@media(min-width:700px){.snd-note{top:27%}}
 html.fs-on{overflow:hidden}
 .player.fs{background:#000}
 html.fs-on .player.fs{position:fixed;inset:0;z-index:1000;width:auto;height:auto;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}

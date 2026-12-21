@@ -1,4 +1,4 @@
-/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4927 of 5454 translated. */
+/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4928 of 5455 translated. */
 window.I18N_DATA = {
 "name": "Cymraeg (Welsh)",
 "dir": "ltr",
@@ -5474,6 +5474,7 @@ window.I18N_DATA = {
 "Turn sound on": "Troi’r sain ymlaen",
 "Back": "Yn ôl",
 "A cyclist is riding at about 11 mph.": "Mae beiciwr yn reidio ar tua 11 mya.",
+"No voice? Close and reopen your browser.": "Dim llais? Caewch eich porwr a'i agor eto.",
 "Pass your theory test": "Pasiwch eich prawf theori",
 "Set your test date": "Gosodwch ddyddiad eich prawf",
 "in a row": "yn olynol",

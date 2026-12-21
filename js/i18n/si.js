@@ -1,4 +1,4 @@
-/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4354 of 5454 translated. */
+/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4355 of 5455 translated. */
 window.I18N_DATA = {
 "name": "සිංහල (Sinhala)",
 "dir": "ltr",
@@ -4901,6 +4901,7 @@ window.I18N_DATA = {
 "Turn sound on": "ශබ්දය ක්‍රියාත්මක කරන්න",
 "Back": "ආපසු",
 "A cyclist is riding at about 11 mph.": "පාපැදිකරුවෙක් 11 mph පමණ වේගයෙන් යයි.",
+"No voice? Close and reopen your browser.": "හඬ ඇසෙන්නේ නැද්ද? ඔබේ බ්‍රව්සරය වසා නැවත විවෘත කරන්න.",
 "Pass your theory test": "ඔබේ න්‍යාය පරීක්ෂණය සමත් වන්න",
 "Set your test date": "ඔබේ පරීක්ෂණ දිනය යොදන්න",
 "in a row": "එක දිගට",

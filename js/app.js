@@ -9,13 +9,13 @@
 })();
 /* Translations (js/i18n.js): loaded only when a language other than English is chosen, before the page is parsed */
 (function () { let L = '', c = false; try { L = (JSON.parse(localStorage.getItem('dt-settings')) || {}).lang || ''; c = /[?&]i18ncollect/.test(location.search) || !!localStorage.getItem('dt-i18n-collect'); } catch (e) { /* none */ }
-  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=28"><\/script>'); })();
+  if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=29"><\/script>'); })();
 /* Language and settings buttons in the top bar (js/settings.js) */
 document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/settings.js?v=2"><\/script>');
 /* Accounts and progress sync (js/account.js): loaded before the page so the Progress page can show the account card */
 document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/account.js?v=11"><\/script>');
 /* Voice and driving sounds in the 3D scenes (js/sound.js): before js/engine.js makes a player */
-if (location.pathname.indexOf('/lessons/') >= 0) document.write('<script src="../js/sound.js?v=2"><\/script>');
+if (location.pathname.indexOf('/lessons/') >= 0) document.write('<script src="../js/sound.js?v=3"><\/script>');
 /* The one-time unlock and what is free without it (js/plan.js) */
 document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/plan.js?v=2"><\/script>');
 /* AI tutor panel (js/tutor.js) and read-aloud buttons (js/speak.js), loaded after the page so it can see which lesson this is */
