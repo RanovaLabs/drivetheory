@@ -10,8 +10,8 @@
  * WEB is on. Nobody is ever stopped with no way to go on. They are a fair-use nudge kept on the device, not a lock. */
 (function () {
 'use strict';
-const WEB = false; // the website's free limits: switch on the day the app with the purchase is public (see NEEDS-YOU.md)
-const STORES = { play: '', apple: '' }; // links to the app's public store pages, shown on the website
+const WEB = true; // the website's free limits: on since the app with the purchase went public (24 December 2026)
+const STORES = { play: 'https://play.google.com/store/apps/details?id=com.ranovalabs.drivetheory', apple: '' }; // links to the app's public store pages, shown on the website
 const PRODUCT = 'unlock_everything', PRICE = '£4.99', LESSONS_FREE = 5, CLIPS_FREE = 3, DAY = 10, MOCK_AFTER = 10;
 const KEY = 'dt-plan', DAYS = 864e5;
 const C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform()), ios = native && C.getPlatform() === 'ios';

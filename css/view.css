@@ -30,8 +30,8 @@ html.app .v2 .tabs4{display:flex}
 @media (max-width:760px){.v2 .tabs4{display:flex}}
 
 /* home: the scene fills the first screen */
-.v2 .hero3d{position:relative;display:flex;flex-direction:column;min-height:min(calc(100svh - 110px),900px);background:#93bbe6 url(../assets/home-tall.jpg) 50% calc(100% - 100px)/auto max(calc(100% - 100px),165vw) no-repeat;color:#0c2238;padding-top:calc(62px + env(safe-area-inset-top))}
-html.dark .v2 .hero3d{color:#fff;background-color:#16202f;background-image:url(../assets/home-tall.jpg)}
+.v2 .hero3d{position:relative;display:flex;flex-direction:column;min-height:min(calc(100svh - 110px),900px);background:#93bbe6 url(../assets/home-tall.jpg?v=3) 50% calc(100% - 100px)/auto max(calc(100% - 100px),165vw) no-repeat;color:#0c2238;padding-top:calc(62px + env(safe-area-inset-top))}
+html.dark .v2 .hero3d{color:#fff;background-color:#16202f;background-image:url(../assets/home-tall.jpg?v=3)}
 body.v2[data-show=home] .topbar{position:absolute;inset:0 0 auto;background:none;border:0}
 html:not(.dark) body.v2[data-show=home] .topbar{--ink2:#0c2238;--soft:#ffffffb3}
 .v2 .hero3d h1{font-size:clamp(2.5rem,11.5vw,3.4rem);line-height:1.02;margin:8px 0 0;text-wrap:balance;max-width:9.500em}
@@ -134,7 +134,7 @@ body.quizzing{overflow:hidden}
 .v2 #quiz{padding-bottom:0}
 .v2 #quiz .exp{scroll-margin-bottom:110px}
 .v2 .qz-end{grid-row:2;align-self:center;display:grid;gap:14px;padding:18px 0}
-.v2 .qz-end .pic{height:min(30vh,240px);border-radius:22px;background:url(../assets/home-wide.jpg?v=2) 78% 55%/cover}
+.v2 .qz-end .pic{height:min(30vh,240px);border-radius:22px;background:url(../assets/home-wide.jpg?v=3) 78% 55%/cover}
 .v2 .qz-end .big{font-size:4rem;line-height:1;font-weight:800}
 .v2 .qz-end p{margin:0;font-size:1.1rem}
 .v2 .qz-rows{display:grid;margin:4px 0 8px}
@@ -184,8 +184,8 @@ body.v2.testing .mock-nav{position:sticky;bottom:0;background:var(--bg);padding:
 
 /* computers: the wide scene with the start card on it */
 @media (min-width:761px){
-  .v2 .hero3d{min-height:clamp(540px,78vh,760px);background-image:url(../assets/home-wide.jpg?v=2);background-position:60% 50%;background-size:cover;padding-top:76px;padding-bottom:40px}
-  html.dark .v2 .hero3d{background-image:url(../assets/home-wide.jpg?v=2)}
+  .v2 .hero3d{min-height:clamp(540px,78vh,760px);background-image:url(../assets/home-wide.jpg?v=3);background-position:60% 50%;background-size:cover;padding-top:76px;padding-bottom:40px}
+  html.dark .v2 .hero3d{background-image:url(../assets/home-wide.jpg?v=3)}
   .v2 .hero3d>.wrap{width:100%}
   .v2 .hero3d h1{font-size:clamp(2.6rem,4.4vw,3.6rem);margin-top:4px;max-width:none}
   .v2 .sheet-wrap{margin-top:auto}
