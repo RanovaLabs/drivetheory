@@ -16,7 +16,7 @@ const CONFIG = {
   googleWeb: '628351488247-qugl61anf6ah39ru9dn6eqh3d44opve3.apps.googleusercontent.com',           // Google Cloud "Web application" client id (website + Android)
   googleIOS: '628351488247-eormm3epdk30t37bdploke764ka3o20v.apps.googleusercontent.com',           // Google Cloud "iOS" client id (iPhone app)
   appleServices: 'com.ranovalabs.drivetheory.web',       // Apple Services ID (website + Android), e.g. com.ranovalabs.drivetheory.signin
-  appleReturn: 'https://ranovalabs.github.io/drivetheory/', // the website's address, registered with the Services ID
+  appleReturn: 'https://ranovalabs.co.uk/drivetheory/', // the website's address, registered with the Services ID
 };
 
 const LS = window.localStorage;
