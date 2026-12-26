@@ -2,7 +2,7 @@
 (function () {
 const T = THREE, K = DT.kit, LN = K.LN, C = DT.COL, S = DT.SIGN;
 /* red-bordered warning triangle sign face with a drawn symbol */
-const warnTri = (key, draw) => DT.canvasTex('hw' + key, 256, 256, (c) => {
+const warnTri = (key, draw) => DT.signTex(key, (c) => {
   c.fillStyle = '#d32f2f'; c.beginPath(); c.moveTo(128, 10); c.lineTo(248, 228); c.lineTo(8, 228); c.closePath(); c.fill();
   c.fillStyle = '#fff'; c.beginPath(); c.moveTo(128, 50); c.lineTo(214, 206); c.lineTo(42, 206); c.closePath(); c.fill(); c.fillStyle = '#111'; c.strokeStyle = '#111'; draw(c);
 });
@@ -53,7 +53,7 @@ function ford(W) {
   const g = new T.Group(); const post = new T.Mesh(new T.BoxGeometry(0.16, 1.9, 0.06), DT.lit(0xffffff)); post.position.y = 0.95; g.add(post);
   for (let k = 0; k < 6; k++) { const mk = new T.Mesh(new T.BoxGeometry(0.17, 0.035, 0.065), DT.lit(0x111111)); mk.position.y = 0.3 + k * 0.25; g.add(mk); }
   g.position.set(-hw - 0.5, 0, zF + len / 2 - 0.4); W.add(DT.shadows(g));
-  W.sign(fordSign(), -hw - 1.3, zF + 80, 0, { w: 1.0, h: 2.0 }); W.sign(S.text('fordp', [{ t: 'Ford', size: 80 }], '#fff', '#111', 320, 140), -hw - 1.3, zF + 80, 0, { w: 0.8, ph: 0.35, h: 1.3 });
+  W.sign(fordSign(), -hw - 1.3, zF + 80, 0, { w: 1.0, h: 2.0 });
   const path = K.north(-LN, 400), s = (z) => 400 - z, v5 = DT.mph(5), v20 = DT.mph(20), v12 = DT.mph(12);
   const m = DT.motion(DT.mph(40), 0, s(220)).cruiseTo(s(zF + 90)).speedToAt(v5, s(zF + len / 2 + 3));
   const tSlow = m.timeAt(s(zF + 90)), tIn = m.t; m.cruiseTo(s(zF - len / 2 - 2.5)); const tOut = m.t;
