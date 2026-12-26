@@ -2,12 +2,19 @@
  * so you have to read the symbol, not just the shape. A round is 20 signs; then you can retry the ones you missed. */
 (function () {
 'use strict';
-const root = document.getElementById('sq'), BEST = 'dt-signs-best', N = 20;
+const root = document.getElementById('sq'), BEST = 'dt-signs-best', N = 20, NOW = 'dt-signs-now';
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const GROUP = { order: 'Signs giving orders', warn: 'Warning signs', info: 'Information signs' };
 const PR = window.PROG || { answer() {}, get: () => null, set() {} };
 let R = null;
+/* an unfinished quiz is kept on the device, so leaving the page by accident loses nothing */
+const ids = (l) => l.map((s) => s.id), signs = (l) => l.map((id) => SIGNS.find((s) => s.id === id));
+function keep() { if (R.i || R.picked >= 0) try { localStorage.setItem(NOW, JSON.stringify(Object.assign({}, R, { list: ids(R.list), miss: ids(R.miss), opts: ids(R.opts) }))); } catch (e) { /* storage full */ } }
+function unfinished() {
+  try { const s = JSON.parse(localStorage.getItem(NOW)); if (!s) return null; const q = Object.assign(s, { list: signs(s.list), miss: signs(s.miss), opts: signs(s.opts) }); return q.list.concat(q.miss, q.opts).every(Boolean) && q.list[q.i] ? q : null; } catch (e) { return null; }
+}
+const top = () => window.scrollTo(0, root.getBoundingClientRect().top + window.scrollY - 70);
 
 function options(s) {
   const same = shuffle(SIGNS.filter(x => x !== s && x.group === s.group)), other = shuffle(SIGNS.filter(x => x.group !== s.group));
@@ -16,15 +23,16 @@ function options(s) {
 function start() {
   const best = PR.get(BEST, null);
   const row = (id, icon, title, n) => `<button type="button" class="pick" id="${id}">${VIEW.icon(icon, 34)}<div><h2>${title}</h2><p>${n} signs</p></div></button>`;
-  document.body.classList.remove('testing');
-  root.innerHTML = `<div class="picks">${row('go', 'circle', 'Start the quiz', N)}${row('every', 'warn', 'Every sign', SIGNS.length)}</div>
+  document.body.classList.remove('testing'); const u = unfinished();
+  root.innerHTML = `<div class="picks">${u ? `<button type="button" class="pick" id="on">${VIEW.icon('round', 34)}<div><h2>Carry on</h2><p><span>Sign <b>${u.i + 1}</b> of ${u.list.length}</span></p></div></button>` : ''}${row('go', 'circle', 'Start the quiz', N)}${row('every', 'warn', 'Every sign', SIGNS.length)}</div>
     ${best ? `<p class="v-best"><span>Road signs quiz (best)</span> <b>${best.score} / ${N}</b></p>` : ''}`;
+  if (u) root.querySelector('#on').onclick = () => { document.body.classList.add('testing'); R = u; render(); top(); };
   root.querySelector('#go').onclick = () => begin(shuffle(SIGNS).slice(0, N));
   root.querySelector('#every').onclick = () => begin(shuffle(SIGNS));
 }
-function begin(list) { document.body.classList.add('testing'); R = { list, i: 0, ok: 0, miss: [], picked: -1, opts: options(list[0]) }; render(); root.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
+function begin(list) { document.body.classList.add('testing'); R = { list, i: 0, ok: 0, miss: [], picked: -1, opts: options(list[0]) }; render(); top(); }
 function render() {
-  const s = R.list[R.i], p = R.picked, done = p >= 0;
+  const s = R.list[R.i], p = R.picked, done = p >= 0; keep();
   root.innerHTML = `<div class="mock-bar"><span>Sign <b>${R.i + 1}</b> of ${R.list.length}</span><span>Score: ${R.ok}</span></div>
     <div class="sq-card"><div class="sq-sign">${s.svg}</div>
       <div class="quiz q mock-q"><div class="qt">What does this sign mean?</div>
@@ -37,9 +45,10 @@ function render() {
     if (ok) R.ok++; else R.miss.push(s);
     PR.answer({ lesson: 'signs', q: 'Sign: ' + s.meaning, noReview: true }, ok); render(); root.querySelector('.explain').scrollIntoView({ block: 'nearest' });
   });
-  root.querySelector('#next').onclick = () => { if (R.i < R.list.length - 1) { R.i++; R.picked = -1; R.opts = options(R.list[R.i]); render(); } else finish(); };
+  root.querySelector('#next').onclick = () => { if (R.i < R.list.length - 1) { R.i++; R.picked = -1; R.opts = options(R.list[R.i]); render(); top(); } else finish(); };
 }
 function finish() {
+  localStorage.removeItem(NOW);
   const n = R.list.length;
   if (n === N || n === SIGNS.length) { const b = PR.get(BEST, null), sc = Math.round(R.ok / n * N); if (!b || sc > b.score) PR.set(BEST, { score: sc, date: new Date().toLocaleDateString('en-GB') }); if (PR.soon) PR.soon(); }
   root.innerHTML = `<div class="mock-result ${R.ok === n ? 'pass' : ''}"><div class="big">${R.ok} / ${n}</div><div>${R.ok === n ? 'Every sign right.' : 'Have a look at the ones you missed below.'}</div></div>

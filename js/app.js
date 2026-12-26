@@ -11,7 +11,7 @@
 (function () { let L = '', c = false; try { L = (JSON.parse(localStorage.getItem('dt-settings')) || {}).lang || ''; c = /[?&]i18ncollect/.test(location.search) || !!localStorage.getItem('dt-i18n-collect'); } catch (e) { /* none */ }
   if (L || c) document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/i18n.js?v=29"><\/script>'); })();
 /* Language and settings buttons in the top bar (js/settings.js) */
-document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/settings.js?v=2"><\/script>');
+document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/settings.js?v=3"><\/script>');
 /* Accounts and progress sync (js/account.js): loaded before the page so the Progress page can show the account card */
 document.write('<script src="' + (location.pathname.indexOf('/lessons/') >= 0 ? '../' : '') + 'js/account.js?v=11"><\/script>');
 /* Voice and driving sounds in the 3D scenes (js/sound.js): before js/engine.js makes a player */

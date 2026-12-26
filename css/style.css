@@ -220,13 +220,13 @@ html.fs-on .player.fs{position:fixed;inset:0;z-index:1000;width:auto;height:auto
 /* signs quiz */
 .sq-card{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;margin:14px 0}
 .sq-sign{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;place-items:center}
-.sq-sign svg{width:100%;max-width:180px;height:auto}
+.sq-sign :is(svg,img){width:100%;max-width:180px;height:180px;object-fit:contain}
 .sq-card .mock-q{margin:0}
 .sq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:10px 0 18px}
 .sq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:.88rem}
-.sq-item svg{width:84px;height:84px;display:block;margin:0 auto 8px}
+.sq-item :is(svg,img){width:84px;height:84px;object-fit:contain;display:block;margin:0 auto 8px}
 .sq-item b{display:block}.sq-item small{display:block;color:var(--muted2);margin-top:4px}
-@media (max-width:600px){.sq-card{grid-template-columns:1fr}.sq-sign svg{max-width:150px}}
+@media (max-width:600px){.sq-card{grid-template-columns:1fr}.sq-sign :is(svg,img){max-width:150px;height:150px}}
 /* home: progress */
 .pill.done{background:#e6f4ea;color:var(--ok)}
 .prog-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:12px 0}

@@ -46,7 +46,7 @@ function crossing(W) {
   W.line([-HW, 6.6], [0, 6.6], 0.3); W.line([0, -6.6], [HW, -6.6], 0.3);
   W.text('KEEP', -LN, 13, 0, 2.2, 4.2); W.text('CLEAR', LN, -13, 180, 2.2, 4.2);
   railway(W);
-  W.sign(DT.SIGN.gate(), -HW - 1.5, 160, 0, { w: 0.9 }); for (const [z, n] of [[120, 3], [90, 2], [60, 1]]) W.sign(DT.SIGN.countdown(n), -HW - 1.5, z, 0, { w: 0.45, ph: 1.1, h: 1.4 });
+  W.sign(DT.SIGN.gate(), -HW - 1.5, 160, 0, { w: 0.9 }); for (const [z, n] of [[120, 3], [90, 2], [60, 1]]) W.sign(DT.SIGN.countdown(n, true), -HW - 1.5, z, 0, { w: 0.45, ph: 1.1, h: 1.4 });
   W.trees(70, -160, 160, -300, 300, (x, z) => Math.abs(x) > 12 && Math.abs(z) > 12, 81);
   return [halfBarrier(W, 'nb'), halfBarrier(W, 'sb')];
 }

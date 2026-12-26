@@ -143,18 +143,25 @@ DT.canvasTex = (key, w, h, draw) => {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h);
   const t = new T.CanvasTexture(cv); t.anisotropy = 4; if ('colorSpace' in t) t.colorSpace = 'srgb'; else t.encoding = T.sRGBEncoding; texCache[key] = t; return t;
 };
+/* an official sign drawing (assets/signs/<id>.svg) as a sign face; draw() is what shows until, or unless, the picture loads */
+DT.signTex = (id, draw) => {
+  const key = 'sign-' + id; if (texCache[key]) return texCache[key];
+  let cx; const t = DT.canvasTex(key, 512, 512, (c) => { cx = c; c.save(); c.scale(2, 2); draw(c); c.restore(); }), im = new Image();
+  im.onload = () => { const k = 508 / Math.max(im.width, im.height), w = im.width * k, h = im.height * k; cx.clearRect(0, 0, 512, 512); cx.drawImage(im, 256 - w / 2, 256 - h / 2, w, h); t.needsUpdate = true; document.dispatchEvent(new Event('dt-redraw')); };
+  im.src = '../assets/signs/' + id + '.svg'; return t;
+};
 function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 const SIGN = {
-  giveway: () => DT.canvasTex('giveway', 256, 256, (c) => {
+  giveway: () => DT.signTex('giveway', (c) => {
     c.fillStyle = '#d32f2f'; c.beginPath(); c.moveTo(12, 30); c.lineTo(244, 30); c.lineTo(128, 240); c.closePath(); c.fill();
     c.fillStyle = '#fff'; c.beginPath(); c.moveTo(50, 52); c.lineTo(206, 52); c.lineTo(128, 194); c.closePath(); c.fill();
     c.fillStyle = '#111'; c.font = 'bold 30px Arial'; c.textAlign = 'center'; c.fillText('GIVE', 128, 95); c.fillText('WAY', 128, 128);
   }),
-  stop: () => DT.canvasTex('stop', 256, 256, (c) => {
+  stop: () => DT.signTex('stop', (c) => {
     const o = (r, col) => { c.fillStyle = col; c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k + 0.5) * Math.PI / 4; c.lineTo(128 + r * Math.cos(a), 128 + r * Math.sin(a)); } c.closePath(); c.fill(); };
     o(124, '#fff'); o(112, '#c62828'); c.fillStyle = '#fff'; c.font = 'bold 74px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('STOP', 128, 132);
   }),
-  roundabout: () => DT.canvasTex('rbwarn', 256, 256, (c) => {
+  roundabout: () => DT.signTex('rbwarn', (c) => {
     c.fillStyle = '#d32f2f'; c.beginPath(); c.moveTo(128, 14); c.lineTo(246, 226); c.lineTo(10, 226); c.closePath(); c.fill();
     c.fillStyle = '#fff'; c.beginPath(); c.moveTo(128, 50); c.lineTo(212, 204); c.lineTo(44, 204); c.closePath(); c.fill();
     c.strokeStyle = '#111'; c.lineWidth = 9; c.fillStyle = '#111';
@@ -162,23 +169,24 @@ const SIGN = {
       const a = a0 + 1.85, x = 128 + 30 * Math.cos(a), y = 150 + 30 * Math.sin(a), tx = -Math.sin(a), ty = Math.cos(a);
       c.beginPath(); c.moveTo(x + tx * 12, y + ty * 12); c.lineTo(x - tx * 4 + Math.cos(a) * 11, y - ty * 4 + Math.sin(a) * 11); c.lineTo(x - tx * 4 - Math.cos(a) * 11, y - ty * 4 - Math.sin(a) * 11); c.closePath(); c.fill(); }
   }),
-  keepleft: () => DT.canvasTex('keepleft', 256, 256, (c) => {
+  keepleft: () => DT.signTex('keepleft', (c) => {
     c.fillStyle = '#fff'; c.beginPath(); c.arc(128, 128, 124, 0, 7); c.fill(); c.fillStyle = '#1565c0'; c.beginPath(); c.arc(128, 128, 114, 0, 7); c.fill();
     c.save(); c.translate(128, 128); c.rotate(Math.PI * 0.25); c.fillStyle = '#fff'; c.fillRect(-14, -60, 28, 70); c.beginPath(); c.moveTo(-40, 10); c.lineTo(40, 10); c.lineTo(0, 62); c.closePath(); c.fill(); c.restore();
   }),
-  speed: (n) => DT.canvasTex('spd' + n, 256, 256, (c) => {
+  speed: (n) => (n === 30 ? (d) => DT.signTex('speed30', d) : (d) => DT.canvasTex('spd' + n, 256, 256, d))((c) => {
     c.fillStyle = '#fff'; c.beginPath(); c.arc(128, 128, 124, 0, 7); c.fill(); c.strokeStyle = '#d32f2f'; c.lineWidth = 30; c.beginPath(); c.arc(128, 128, 104, 0, 7); c.stroke();
     c.fillStyle = '#111'; c.font = 'bold 104px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n), 128, 134);
   }),
-  countdown: (n) => DT.canvasTex('cd' + n, 128, 320, (c) => {
-    c.fillStyle = '#fff'; c.fillRect(0, 0, 128, 320); c.fillStyle = '#1452a8'; c.fillRect(8, 8, 112, 304);
-    c.fillStyle = '#fff'; for (let k = 0; k < n; k++) { const y = 40 + k * 90; c.beginPath(); c.moveTo(16, y + 40); c.lineTo(112, y); c.lineTo(112, y + 34); c.lineTo(16, y + 74); c.closePath(); c.fill(); }
+  /* bars slope down to the right: white on blue before a motorway exit, red on white before a level crossing */
+  countdown: (n, rail) => DT.canvasTex('cd' + n + (rail ? 'r' : ''), 128, 320, (c) => {
+    c.fillStyle = '#fff'; c.fillRect(0, 0, 128, 320); if (!rail) { c.fillStyle = '#1452a8'; c.fillRect(8, 8, 112, 304); }
+    c.fillStyle = rail ? '#d32f2f' : '#fff'; const a = rail ? 0 : 18, b = 128 - a; for (let k = 0; k < n; k++) { const y = 160 + (k - (n - 1) / 2) * 84; c.beginPath(); c.moveTo(a, y - 38); c.lineTo(b, y + 10); c.lineTo(b, y + 38); c.lineTo(a, y - 10); c.closePath(); c.fill(); }
   }),
   blueText: (txt, sub) => DT.canvasTex('bt' + txt + sub, 512, 256, (c) => {
     c.fillStyle = '#fff'; roundRect(c, 0, 0, 512, 256, 26); c.fill(); c.fillStyle = '#1452a8'; roundRect(c, 10, 10, 492, 236, 20); c.fill();
     c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = 'bold 74px Arial'; c.fillText(txt, 256, 112); if (sub) { c.font = 'bold 54px Arial'; c.fillText(sub, 256, 196); }
   }),
-  zebraPed: () => DT.canvasTex('pedwarn', 256, 256, (c) => {
+  zebraPed: () => DT.signTex('pedcross', (c) => {
     c.fillStyle = '#fff'; c.fillRect(0, 0, 256, 256); c.fillStyle = '#1565c0'; c.fillRect(8, 8, 240, 240);
     c.fillStyle = '#fff'; c.beginPath(); c.moveTo(128, 30); c.lineTo(228, 220); c.lineTo(28, 220); c.closePath(); c.fill();
     c.fillStyle = '#111'; c.beginPath(); c.arc(128, 100, 14, 0, 7); c.fill(); c.lineWidth = 12; c.strokeStyle = '#111'; c.lineCap = 'round';
@@ -921,7 +929,7 @@ class Player {
     if ('outputColorSpace' in R) R.outputColorSpace = 'srgb'; else R.outputEncoding = T.sRGBEncoding;
     R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
     R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-    this.vp.prepend(R.domElement); document.addEventListener('visibilitychange', () => { this._drawn = 0; });
+    this.vp.prepend(R.domElement); document.addEventListener('visibilitychange', () => { this._drawn = 0; }); document.addEventListener('dt-redraw', () => { this._drawn = 0; });
     R.domElement.addEventListener('webglcontextrestored', () => setTimeout(() => { if (this.env) this.setEnv(this.env); this._drawn = 0; }, 0)); // phones can take the picture's memory away (a long time in the background, or short of memory): make the reflections again
     const S = this.scene = new T.Scene(); S.fog = new T.Fog(0xd6e6f2, 220, 1700);
     this.cam = new T.PerspectiveCamera(48, 16 / 9, 0.1, 5000);

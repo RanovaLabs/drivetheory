@@ -9,12 +9,11 @@ const get = () => { try { return JSON.parse(localStorage.getItem('dt-settings'))
 const set = (k, v) => { const s = get(); s[k] = v; try { localStorage.setItem('dt-settings', JSON.stringify(s)); } catch (e) { /* storage full */ } };
 const tr = (s) => (window.DT_I18N ? DT_I18N.t(s) : s);
 const opts = (list, cur) => list.map(([v, t]) => `<option value="${v}"${String(v) === String(cur) ? ' selected' : ''}>${t}</option>`).join('');
-const inTest = () => !!document.querySelector('.mock-bar'); // a test or quiz round is under way: a reload would lose it
+const inTest = () => !!document.querySelector('.mock-bar'); // a test or quiz round is under way
 const reopen = (on) => { try { if (on) sessionStorage.setItem(REOPEN, '1'); else sessionStorage.removeItem(REOPEN); } catch (e) { /* none */ } };
 
-/* a language change shows straight away, so it reloads the page */
+/* a language change shows straight away, so it reloads the page; an unfinished test or quiz is kept (js/mock.js, js/signquiz.js) */
 function changeLang(key, value, sel, old) {
-  if (inTest() && !confirm(tr('This reloads the page and you will lose the test you are doing. Change it now?'))) { sel.value = old; return; }
   reopen(!!dlg && dlg.open);
   set(key, value); location.reload();
 }

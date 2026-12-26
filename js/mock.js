@@ -1,6 +1,7 @@
 /* Mock theory test: 50 questions in 57 minutes, pass mark 43, including a video case study (like the DVSA car theory test).
  * Also: a 10-question practice round, a case study on its own, a round of the questions you got wrong before and one of
  * the questions you saved. The time allowed can be longer (extraTime, % on top), like the extra time some people get.
+ * An unfinished test is kept on the device (dt-mock-now), so leaving the page by accident loses nothing.
  * Questions come from every lesson's quiz plus js/questions.js; case studies from js/cases.js play a clip from js/hazclips.js. */
 (function () {
 'use strict';
@@ -9,10 +10,10 @@ const show3d = (q) => ((window.SHOWME_MAP || {})[q.lesson] || {})[q.q] ? `<a cla
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saveAttr = (q) => (q.case ? '' : ` data-q="${esc(q.q)}"`); // js/save.js puts a ☆ on these; case study questions need their clip
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const BEST = 'dt-mock-best', LAST = 'dt-mock-last';
+const BEST = 'dt-mock-best', LAST = 'dt-mock-last', NOW = 'dt-mock-now', OPEN = 'dt-mock-open';
 // keep the finished test when a "See it in 3D" link is followed, so Back shows the results again
 document.addEventListener('click', (e) => {
-  if (!e.target.closest || !e.target.closest('.see3d') || !T) return;
+  if (!e.target.closest || !e.target.closest('.see3d') || !T || !T.done) return;
   try { sessionStorage.setItem(LAST, JSON.stringify(Object.assign({}, T, { qs: T.qs.map(q => Object.assign({}, q, { case: q.case ? 1 : undefined })) }))); } catch (err) { /* storage full: Back shows the start page */ }
 });
 
@@ -53,6 +54,35 @@ function showCase(c) {
 
 /* ---- screens ---- */
 let bank = [], T = null;
+/* ---- the unfinished test of each kind: kept after every answer, taken up again at the same question with the same time left ---- */
+const day = () => new Date().toDateString();
+const kept = () => { try { return JSON.parse(localStorage.getItem(NOW)) || {}; } catch (e) { return {}; } };
+const put = (k) => { try { localStorage.setItem(NOW, JSON.stringify(k)); } catch (e) { /* storage full */ } };
+const openMode = (m) => { try { if (m) sessionStorage.setItem(OPEN, m); else sessionStorage.removeItem(OPEN); } catch (e) { /* none */ } }; // the one on screen, so Back or a reload returns to it
+function keep() {
+  if (!T || T.done || !T.ans.some((a) => a >= 0)) return; // nothing to lose yet, so an older unfinished one stays
+  const k = kept(); k[T.mode] = { day: day(), qs: T.qs.map((q) => (q.case ? Object.assign({}, q, { case: q.case.title }) : q)), ans: T.ans, flag: T.flag, i: T.i, left: T.full ? Math.max(0, T.end - Date.now()) : 0 };
+  put(k);
+}
+function drop(mode) { const k = kept(); delete k[mode]; put(k); }
+function unfinished(mode) {
+  const s = kept()[mode]; if (!s || !s.qs || !s.qs.length || (mode === 'daily' && s.day !== day())) return null; // yesterday's session is over
+  const qs = s.qs.map((q) => (q.case ? Object.assign({}, q, { case: (window.CASES || []).find((c) => c.title === q.case) }) : q));
+  return qs.some((q, k) => s.qs[k].case && !q.case) ? null : Object.assign({}, s, { qs });
+}
+function resume(mode) {
+  const s = unfinished(mode); if (!s) return false;
+  if (T) clearInterval(T.timer);
+  document.body.classList.add('testing'); sessionStorage.removeItem(LAST); openMode(mode);
+  const full = mode === 'full';
+  T = { full, mode, qs: s.qs, ans: s.ans, flag: s.flag, i: s.i, end: full ? Date.now() + s.left : 0, done: false };
+  if (full) T.timer = setInterval(tick, 500);
+  render(); if (T && !T.done) window.scrollTo(0, (T.qs[T.i].case ? caseBox : root).offsetTop - 70);
+  return true;
+}
+window.addEventListener('pagehide', keep);
+document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
+window.addEventListener('pageshow', (e) => { if (e.persisted && !(T && T.done)) { if (!T || !resume(T.mode)) start(); } }); // the browser kept the page itself: the clock stood still meanwhile
 /* today's session: questions due for review first, then new ones from your weakest lessons, up to the daily goal */
 function dailyPlan() {
   const byText = new Map(); bank.forEach(q => { if (!byText.has(q.q)) byText.set(q.q, q); });
@@ -67,9 +97,10 @@ function dailyPlan() {
 function start() {
   document.body.classList.remove('testing');
   const best = JSON.parse(localStorage.getItem(BEST) || 'null'), have = new Set(bank.map(q => q.q)), nm = PR.mistakes().filter(q => have.has(q)).length, ns = PR.saved().filter(q => have.has(q)).length, xt = +PR.settings().extraTime || 0;
-  if (T) clearInterval(T.timer); T = null; showCase(null);
+  if (T) clearInterval(T.timer); T = null; showCase(null); openMode('');
   const num = (k) => (k === 1 ? '1 question' : k + ' questions');
-  const row = (mode, icon, title, what, off) => `<button type="button" class="pick" data-mode="${mode}" ${off ? 'disabled' : ''}>${VIEW.icon(icon, 34)}<div><h2>${title}</h2><p>${what.map((w) => `<span>${w}</span>`).join('')}</p></div>${(mode === 'full' ? PLAN.mock() : PLAN.left()) || off ? '' : PLAN.lock(24)}</button>`;
+  const left = {}; ['full', 'daily', 'quick', 'case', 'review', 'saved'].forEach((m) => { left[m] = unfinished(m); });
+  const row = (mode, icon, title, what, off) => { const u = left[mode]; if (u) { off = false; what = ['Carry on', `Question <b>${u.i + 1}</b> of ${u.qs.length}`]; } return `<button type="button" class="pick" data-mode="${mode}" ${off ? 'disabled' : ''}>${VIEW.icon(icon, 34)}<div><h2>${title}</h2><p>${what.map((w) => `<span>${w}</span>`).join('')}</p></div>${u || (mode === 'full' ? PLAN.mock() : PLAN.left()) || off ? '' : PLAN.lock(24)}</button>`; };
   const p = dailyPlan();
   root.innerHTML = `<div class="picks">
       ${row('full', 'clock', 'Full mock test', ['50 questions', `<b id="mins">${minutes(xt)} minutes</b>`])}
@@ -79,15 +110,18 @@ function start() {
       ${row('review', 'round', 'Review my mistakes', [num(nm)], !nm)}
       ${row('saved', 'star', 'Saved questions', [num(ns)], !ns)}
     </div>
+    ${left.full ? '<button type="button" class="go alt" id="anew" style="margin-bottom:28px">Take another mock test</button>' : ''}
     ${PLAN.free() ? `<p class="v-best"><span>Free questions left today</span> <b>${PLAN.left()}</b></p><button type="button" class="go alt" id="unlock" data-locked>${PLAN.lock(22)} <span>Unlock everything</span></button>` : ''}
     ${best ? `<p class="v-best"><span>Best mock test</span> <b>${best.score} / 50</b></p>` : ''}
     <details class="v-more"><summary>Who gets extra time?</summary><p>If you have a reading difficulty, a disability or a health condition, you can ask for more time in the real test. Say so when you book; you will need to send proof. Choose the same time here to practise with it.</p>
       <label class="xtime"><span>Time allowed</span><select id="xtime">${EXTRA.map(x => `<option value="${x}" ${x === xt ? 'selected' : ''}>${minutes(x)} minutes${x ? x === 100 ? ' (double time)' : ` (${x}% extra)` : ' (standard)'}</option>`).join('')}</select></label></details>`;
-  root.querySelector('#xtime').onchange = (e) => { PR.setSetting('extraTime', +e.target.value); root.querySelector('#mins').textContent = minutes(e.target.value) + ' minutes'; };
+  root.querySelector('#xtime').onchange = (e) => { PR.setSetting('extraTime', +e.target.value); const m = root.querySelector('#mins'); if (m) m.textContent = minutes(e.target.value) + ' minutes'; };
+  const an = root.querySelector('#anew'); if (an) an.onclick = () => begin('full', true);
   const ul = root.querySelector('#unlock'); if (ul) ul.onclick = () => PLAN.ask();
   root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => begin(b.dataset.mode));
 }
-function begin(mode) {
+function begin(mode, anew) {
+  if (!anew && resume(mode)) return;
   const full = mode === 'full';
   if (full ? !PLAN.mock() : !PLAN.left()) { if (T) start(); PLAN.ask(full ? 'mock' : 'day'); return; }
   let qs;
@@ -100,7 +134,7 @@ function begin(mode) {
   if (!qs.length) return start();
   document.body.classList.add('testing');
   const n = qs.length;
-  sessionStorage.removeItem(LAST);
+  sessionStorage.removeItem(LAST); openMode(mode);
   T = { full, mode, qs, ans: new Array(n).fill(-1), flag: new Array(n).fill(false), i: 0, end: full ? Date.now() + minutes(PR.settings().extraTime) * 60 * 1000 : 0, done: false };
   if (full) T.timer = setInterval(tick, 500);
   render(); window.scrollTo(0, (qs[0].case ? caseBox : root).offsetTop - 70);
@@ -112,6 +146,7 @@ function tick() {
 }
 function render() {
   const q = T.qs[T.i], n = T.qs.length, a = T.ans[T.i], reveal = !T.full && a >= 0;
+  keep();
   showCase(q.case);
   root.innerHTML = `
     <div class="mock-bar"><span>Question <b>${T.i + 1}</b> of ${n}</span>${T.full ? '<span class="mock-timer"></span>' : ''}
@@ -140,7 +175,7 @@ function finish(timeUp, restored) {
     const blank = T.ans.filter(a => a < 0).length, flagged = T.flag.filter(Boolean).length;
     if ((blank || flagged) && !confirm([blank && blank + ' question(s) not answered.', flagged && flagged + ' flagged.', 'Finish the test anyway?'].filter(Boolean).map((s) => (window.DT_I18N ? DT_I18N.t(s) : s)).join(' '))) return;
   }
-  document.body.classList.add('testing'); T.done = true; clearInterval(T.timer); showCase(null);
+  document.body.classList.add('testing'); T.done = true; clearInterval(T.timer); showCase(null); openMode(''); if (!restored) drop(T.mode);
   if (T.full && !restored) T.qs.forEach((q, k) => { if (T.ans[k] >= 0) PR.answer(q, T.ans[k] === q.answer); else if (!q.noReview) PR.answer(q, false); });
   const n = T.qs.length, score = T.qs.filter((q, k) => T.ans[k] === q.answer).length, pass = T.full ? score >= 43 : null;
   if (T.full && !restored) { const best = JSON.parse(localStorage.getItem(BEST) || 'null'); if (!best || score > best.score) localStorage.setItem(BEST, JSON.stringify({ score, date: new Date().toLocaleDateString('en-GB') })); if (PR.soon) PR.soon(); }
@@ -170,11 +205,15 @@ document.addEventListener('keydown', (e) => {
 
 root.innerHTML = '<p>Loading the question bank…</p>';
 DT_BANK.load().then((b) => {
+  let was = ''; try { was = sessionStorage.getItem(OPEN) || ''; } catch (e) { /* none */ } // before start() clears it
   bank = b.bank; window.MOCK = { bank, pick, dailyPlan, get state() { return T; }, begin, finish }; start();
   // back from a "See it in 3D" lesson: show the same results again
   const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], saved = sessionStorage.getItem(LAST);
   if (saved && nav && nav.type === 'back_forward') { T = Object.assign(JSON.parse(saved), { done: false, timer: 0 }); finish(true, true); }
-  else { const m = /[?&]mode=(daily|saved)\b/.exec(location.search); if (m) begin(m[1]); }
+  else {
+    if (was && nav && nav.type !== 'navigate' && resume(was)) return; // Back or a reload in the middle of a test
+    const m = /[?&]mode=(daily|saved)\b/.exec(location.search); if (m) begin(m[1]);
+  }
 })
   .catch((e) => { root.innerHTML = '<p>Sorry, the questions could not be loaded: ' + esc(e.message) + '</p>'; });
 })();

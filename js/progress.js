@@ -161,7 +161,7 @@ const P = window.PROG = {
     return out.join('\n');
   },
 
-  reset() { ['dt-lessons', 'dt-stats', 'dt-mistakes', 'dt-srs', 'dt-recent', 'dt-days', 'dt-mock-best', 'dt-hp-best', 'dt-signs-best', 'dt-hp-scores', 'dt-badges', 'dt-saved'].forEach(k => localStorage.removeItem(k)); },
+  reset() { ['dt-lessons', 'dt-stats', 'dt-mistakes', 'dt-srs', 'dt-recent', 'dt-days', 'dt-mock-best', 'dt-mock-now', 'dt-signs-now', 'dt-hp-best', 'dt-signs-best', 'dt-hp-scores', 'dt-badges', 'dt-saved'].forEach(k => localStorage.removeItem(k)); },
 };
 /* tell the learner about a new badge with a small toast */
 let timer = 0;
