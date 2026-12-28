@@ -1,4 +1,4 @@
-/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4928 of 5455 translated. */
+/* Polski (Polish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pl/. 4930 of 5457 translated. */
 window.I18N_DATA = {
 "name": "Polski (Polish)",
 "dir": "ltr",
@@ -730,6 +730,10 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "Dalej: {t0}"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"Tym razem niezaliczone — próg zaliczenia to {0}."
 ],
 [
 "{0} minutes (standard)",
@@ -5367,6 +5371,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "Jeśli kupisz „Odblokuj wszystko”",
 "Apple or Google takes the payment. We never see your card or bank details.": "Płatność przyjmuje Apple lub Google. Nigdy nie widzimy danych Twojej karty ani banku.",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "Jeśli dodatkowo się zalogujesz, nasz serwer zapisze przy Twoim koncie numer zakupu ze sklepu, aby odblokować także stronę i inne telefony. Od czasu do czasu pyta sklep, czy zakup jest nadal ważny. „Usuń moje konto” usuwa także ten numer.",
+"Points earned": "Zdobyte punkty",
 "Broken lines mean give way": "Linie przerywane oznaczają: ustąp pierwszeństwa",
 "A STOP sign means always stop": "Znak STOP zawsze oznacza zatrzymanie",
 "Enter a yellow box only if your exit is clear": "Wjeżdżaj na żółte pole tylko, gdy masz wolny wyjazd",

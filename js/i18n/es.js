@@ -1,4 +1,4 @@
-/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4928 of 5455 translated. */
+/* Español (Spanish) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/es/. 4930 of 5457 translated. */
 window.I18N_DATA = {
 "name": "Español (Spanish)",
 "dir": "ltr",
@@ -730,6 +730,10 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "Siguiente: {t0}"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"Esta vez no ha aprobado: el aprobado es {0}."
 ],
 [
 "{0} minutes (standard)",
@@ -5367,6 +5371,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "Si compras «Desbloquear todo»",
 "Apple or Google takes the payment. We never see your card or bank details.": "Apple o Google cobra el pago. Nunca vemos los datos de tu tarjeta ni de tu banco.",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "Si además inicias sesión, nuestro servidor guarda con tu cuenta el número de compra de la tienda, para que también se desbloqueen la web y tus otros teléfonos. De vez en cuando pregunta a la tienda si la compra sigue vigente. «Eliminar mi cuenta» también elimina ese número.",
+"Points earned": "Puntos obtenidos",
 "Broken lines mean give way": "Las líneas discontinuas significan ceda el paso",
 "A STOP sign means always stop": "La señal STOP siempre significa parar",
 "Enter a yellow box only if your exit is clear": "Entra en el cuadro amarillo solo si la salida está libre",

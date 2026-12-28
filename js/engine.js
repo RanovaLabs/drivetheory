@@ -999,7 +999,7 @@ class Player {
     this.renderer.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   _drag() {
     const v = this.vp; const pts = new Map();
-    v.addEventListener('pointerdown', (e) => { if (e.target.closest('button,a')) return; /* capturing the pointer would send the button's click to the picture instead */ v.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); v.style.cursor = 'grabbing'; });
+    v.addEventListener('pointerdown', (e) => { if (this.fixedCam || e.target.closest('button,a')) return; /* capturing the pointer would send the button's click to the picture instead */ v.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); v.style.cursor = 'grabbing'; });
     v.addEventListener('pointermove', (e) => {
       if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (this._pd) this._zoom(this._pd / d); this._pd = d; return; }
@@ -1009,7 +1009,7 @@ class Player {
     });
     const up = (e) => { pts.delete(e.pointerId); this._pd = null; v.style.cursor = ''; };
     v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
-    v.addEventListener('wheel', (e) => { e.preventDefault(); if (this.camMode !== 'free') this._toFree(); this._zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
+    v.addEventListener('wheel', (e) => { if (this.fixedCam) return; e.preventDefault(); if (this.camMode !== 'free') this._toFree(); this._zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
   }
   _zoom(f) { if (this.camMode !== 'free') this._toFree(); this.orbit.dist = DT.clamp(this.orbit.dist * f, 4, 600); }
   _toFree() {

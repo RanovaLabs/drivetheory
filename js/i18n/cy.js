@@ -1,4 +1,4 @@
-/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4928 of 5455 translated. */
+/* Cymraeg (Welsh) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/cy/. 4930 of 5457 translated. */
 window.I18N_DATA = {
 "name": "Cymraeg (Welsh)",
 "dir": "ltr",
@@ -730,6 +730,10 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "Nesaf: {t0}"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"Dim pasio y tro hwn — y marc pasio yw {0}."
 ],
 [
 "{0} minutes (standard)",
@@ -5367,6 +5371,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "Os ydych yn prynu “Datgloi popeth”",
 "Apple or Google takes the payment. We never see your card or bank details.": "Apple neu Google sy’n cymryd y taliad. Nid ydym byth yn gweld manylion eich cerdyn na’ch banc.",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "Os byddwch hefyd yn mewngofnodi, mae ein gweinydd yn cadw rhif pryniant y siop gyda’ch cyfrif, fel bod y wefan a’ch ffonau eraill yn datgloi hefyd. O bryd i’w gilydd mae’n gofyn i’r siop a yw’r pryniant yn dal yn ddilys. Mae “Dileu fy nghyfrif” yn dileu’r rhif hefyd.",
+"Points earned": "Pwyntiau a enillwyd",
 "Broken lines mean give way": "Mae llinellau toredig yn golygu ildio",
 "A STOP sign means always stop": "Mae arwydd STOP bob amser yn golygu stopio",
 "Enter a yellow box only if your exit is clear": "Ewch i flwch melyn dim ond os yw'ch allanfa'n glir",

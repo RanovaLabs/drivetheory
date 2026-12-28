@@ -1,4 +1,4 @@
-/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4928 of 5455 translated. */
+/* اردو (Urdu) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ur/. 4930 of 5457 translated. */
 window.I18N_DATA = {
 "name": "اردو (Urdu)",
 "dir": "rtl",
@@ -730,6 +730,10 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "اگلا: {t0}"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"اس بار پاس نہیں — پاس ہونے کے نمبر {0} ہیں۔"
 ],
 [
 "{0} minutes (standard)",
@@ -5367,6 +5371,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "اگر آپ ”سب کچھ اَن لاک کریں“ خریدتے ہیں",
 "Apple or Google takes the payment. We never see your card or bank details.": "ادائیگی Apple یا Google لیتا ہے۔ ہم کبھی آپ کے کارڈ یا بینک کی تفصیلات نہیں دیکھتے۔",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "اگر آپ سائن ان بھی کریں تو ہمارا سرور آپ کے اکاؤنٹ کے ساتھ اسٹور کا خریداری نمبر رکھتا ہے، تاکہ ویب سائٹ اور آپ کے دوسرے فون بھی اَن لاک ہو جائیں۔ کبھی کبھار یہ اسٹور سے پوچھتا ہے کہ خریداری اب بھی برقرار ہے یا نہیں۔ ”میرا اکاؤنٹ حذف کریں“ یہ نمبر بھی حذف کر دیتا ہے۔",
+"Points earned": "حاصل کردہ پوائنٹس",
 "Broken lines mean give way": "ٹوٹی ہوئی لکیروں کا مطلب ہے راستہ دیں",
 "A STOP sign means always stop": "STOP کے نشان کا مطلب ہمیشہ رکنا ہے",
 "Enter a yellow box only if your exit is clear": "پیلے باکس میں تبھی جائیں جب آگے راستہ خالی ہو",

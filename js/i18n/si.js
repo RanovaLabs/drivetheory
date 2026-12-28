@@ -1,4 +1,4 @@
-/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4355 of 5455 translated. */
+/* සිංහල (Sinhala) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/si/. 4357 of 5457 translated. */
 window.I18N_DATA = {
 "name": "සිංහල (Sinhala)",
 "dir": "ltr",
@@ -746,6 +746,10 @@ window.I18N_DATA = {
 [
 "You have saved <b>{0}</b>. They stay here until you tap the star again. <a href=\"search.html\">See the list</a>",
 "ඔබ <b>{0}</b>ක් සුරැකී ඇත. ඔබ නැවත තරුව තට්ටු කරන තුරු ඒවා මෙහි පවතී. <a href=\"search.html\">ලැයිස්තුව බලන්න</a>"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"මෙවර සමත් නැත — සමත් ලකුණ {0}යි."
 ]
 ],
 "strings": {
@@ -4820,6 +4824,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "ඔබ “සියල්ල අගුළු හරින්න” මිලදී ගන්නේ නම්",
 "Apple or Google takes the payment. We never see your card or bank details.": "ගෙවීම ලබාගන්නේ Apple හෝ Google ය. ඔබේ කාඩ්පත් හෝ බැංකු විස්තර අපි කිසිවිටෙක නොදකිමු.",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "ඔබ පුරනය ද වන්නේ නම්, වෙබ් අඩවිය සහ ඔබේ අනෙක් දුරකථන ද අගුළු හැරෙන පරිදි අපේ සේවාදායකය වෙළඳසැලේ මිලදී ගැනීමේ අංකය ඔබේ ගිණුම සමඟ තබා ගනී. මිලදී ගැනීම තවමත් වලංගු දැයි එය විටින් විට වෙළඳසැලෙන් අසයි. “මගේ ගිණුම මකන්න” එම අංකය ද මකයි.",
+"Points earned": "ලබාගත් ලකුණු",
 "Broken lines mean give way": "කැඩුණු ඉරි කියන්නේ ඉඩ දෙන්න කියන එකයි",
 "A STOP sign means always stop": "STOP සංඥාව කියන්නේ හැමවිටම නවත්වන්න",
 "Enter a yellow box only if your exit is clear": "පිටවීමේ මඟ හිස් නම් පමණක් කහ කොටුවට ඇතුල් වන්න",

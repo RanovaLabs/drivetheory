@@ -1,4 +1,4 @@
-/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4928 of 5455 translated. */
+/* Română (Romanian) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ro/. 4930 of 5457 translated. */
 window.I18N_DATA = {
 "name": "Română (Romanian)",
 "dir": "ltr",
@@ -730,6 +730,10 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "Următoarea: {t0}"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"De data aceasta nu ai promovat — punctajul de promovare este {0}."
 ],
 [
 "{0} minutes (standard)",
@@ -5367,6 +5371,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "Dacă cumperi „Deblochează tot”",
 "Apple or Google takes the payment. We never see your card or bank details.": "Apple sau Google încasează plata. Nu vedem niciodată datele cardului sau ale băncii tale.",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "Dacă te și conectezi, serverul nostru păstrează la contul tău numărul achiziției din magazin, ca să se deblocheze și site-ul, și celelalte telefoane. Din când în când întreabă magazinul dacă achiziția este încă valabilă. „Șterge-mi contul” șterge și acest număr.",
+"Points earned": "Puncte obținute",
 "Broken lines mean give way": "Liniile întrerupte înseamnă cedează trecerea",
 "A STOP sign means always stop": "Semnul STOP înseamnă întotdeauna oprire",
 "Enter a yellow box only if your exit is clear": "Intră în caseta galbenă doar dacă ieșirea e liberă",

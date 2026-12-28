@@ -1,4 +1,4 @@
-/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4928 of 5455 translated. */
+/* বাংলা (Bengali) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/bn/. 4930 of 5457 translated. */
 window.I18N_DATA = {
 "name": "বাংলা (Bengali)",
 "dir": "ltr",
@@ -730,6 +730,10 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "পরের: {t0}"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"এবার পাস হয়নি: পাস নম্বর {0}।"
 ],
 [
 "{0} minutes (standard)",
@@ -5367,6 +5371,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "আপনি “সবকিছু আনলক করুন” কিনলে",
 "Apple or Google takes the payment. We never see your card or bank details.": "পেমেন্ট নেয় Apple বা Google। আমরা কখনও আপনার কার্ড বা ব্যাংকের তথ্য দেখি না।",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "আপনি সাইন ইনও করলে আমাদের সার্ভার আপনার অ্যাকাউন্টের সঙ্গে স্টোরের ক্রয় নম্বর রাখে, যাতে ওয়েবসাইট ও আপনার অন্য ফোনও আনলক হয়। মাঝে মাঝে এটি স্টোরকে জিজ্ঞাসা করে ক্রয়টি এখনও বহাল আছে কি না। “আমার অ্যাকাউন্ট মুছে ফেলুন” এই নম্বরটিও মুছে দেয়।",
+"Points earned": "অর্জিত পয়েন্ট",
 "Broken lines mean give way": "ভাঙা দাগ মানে পথ ছেড়ে দিন",
 "A STOP sign means always stop": "STOP সাইন মানে সবসময় থামুন",
 "Enter a yellow box only if your exit is clear": "বের হওয়ার পথ খালি থাকলেই হলুদ বক্সে ঢুকুন",

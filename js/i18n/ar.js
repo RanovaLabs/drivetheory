@@ -1,4 +1,4 @@
-/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4928 of 5455 translated. */
+/* العربية (Arabic) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/ar/. 4930 of 5457 translated. */
 window.I18N_DATA = {
 "name": "العربية (Arabic)",
 "dir": "rtl",
@@ -730,6 +730,10 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "التالي: {t0}"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"لم تنجح هذه المرة، فعلامة النجاح هي {0}."
 ],
 [
 "{0} minutes (standard)",
@@ -5367,6 +5371,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "إذا اشتريت «افتح كل شيء»",
 "Apple or Google takes the payment. We never see your card or bank details.": "تتولى Apple أو Google الدفع. لا نرى أبدًا بيانات بطاقتك أو مصرفك.",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "إذا سجّلت الدخول أيضًا، يحفظ خادمنا رقم الشراء من المتجر مع حسابك، ليُفتح المحتوى على الموقع وعلى هواتفك الأخرى كذلك. ومن حين لآخر يسأل المتجر هل ما زال الشراء ساريًا. و«احذف حسابي» يحذف هذا الرقم أيضًا.",
+"Points earned": "النقاط المكتسبة",
 "Broken lines mean give way": "الخطوط المتقطعة تعني أعطِ الأولوية",
 "A STOP sign means always stop": "علامة STOP تعني التوقف دائمًا",
 "Enter a yellow box only if your exit is clear": "ادخل المربع الأصفر فقط إذا كان مخرجك خاليًا",

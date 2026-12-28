@@ -1,4 +1,4 @@
-/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4928 of 5455 translated. */
+/* ਪੰਜਾਬੀ (Punjabi) strings for js/i18n.js, made by tools/i18n/build.py from tools/i18n/pa/. 4930 of 5457 translated. */
 window.I18N_DATA = {
 "name": "ਪੰਜਾਬੀ (Punjabi)",
 "dir": "ltr",
@@ -730,6 +730,10 @@ window.I18N_DATA = {
 [
 "Next: {t0}",
 "ਅਗਲਾ: {t0}"
+],
+[
+"Not a pass this time — the pass mark is {0}.",
+"ਇਸ ਵਾਰ ਪਾਸ ਨਹੀਂ — ਪਾਸ ਹੋਣ ਲਈ ਅੰਕ {0} ਹਨ।"
 ],
 [
 "{0} minutes (standard)",
@@ -5367,6 +5371,7 @@ window.I18N_DATA = {
 "If you buy “Unlock everything”": "ਜੇ ਤੁਸੀਂ “ਸਭ ਕੁਝ ਅਨਲਾਕ ਕਰੋ” ਖਰੀਦਦੇ ਹੋ",
 "Apple or Google takes the payment. We never see your card or bank details.": "ਭੁਗਤਾਨ Apple ਜਾਂ Google ਲੈਂਦਾ ਹੈ। ਅਸੀਂ ਕਦੇ ਵੀ ਤੁਹਾਡੇ ਕਾਰਡ ਜਾਂ ਬੈਂਕ ਦੇ ਵੇਰਵੇ ਨਹੀਂ ਦੇਖਦੇ।",
 "If you also sign in, our server keeps the store’s purchase number with your account, so that the website and your other phones unlock too. Now and then it asks the store whether the purchase still stands. “Delete my account” deletes the number too.": "ਜੇ ਤੁਸੀਂ ਸਾਈਨ ਇਨ ਵੀ ਕਰਦੇ ਹੋ, ਤਾਂ ਸਾਡਾ ਸਰਵਰ ਤੁਹਾਡੇ ਖਾਤੇ ਨਾਲ ਸਟੋਰ ਦਾ ਖਰੀਦ ਨੰਬਰ ਰੱਖਦਾ ਹੈ, ਤਾਂ ਜੋ ਵੈੱਬਸਾਈਟ ਅਤੇ ਤੁਹਾਡੇ ਹੋਰ ਫ਼ੋਨ ਵੀ ਅਨਲਾਕ ਹੋ ਜਾਣ। ਕਦੇ-ਕਦੇ ਇਹ ਸਟੋਰ ਤੋਂ ਪੁੱਛਦਾ ਹੈ ਕਿ ਖਰੀਦ ਅਜੇ ਵੀ ਕਾਇਮ ਹੈ ਜਾਂ ਨਹੀਂ। “ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ” ਇਹ ਨੰਬਰ ਵੀ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।",
+"Points earned": "ਮਿਲੇ ਅੰਕ",
 "Broken lines mean give way": "ਟੁੱਟੀਆਂ ਲਾਈਨਾਂ ਦਾ ਮਤਲਬ ਹੈ ਰਾਹ ਦਿਓ",
 "A STOP sign means always stop": "STOP ਸਾਈਨ ਦਾ ਮਤਲਬ ਹਮੇਸ਼ਾ ਰੁਕਣਾ ਹੈ",
 "Enter a yellow box only if your exit is clear": "ਪੀਲੇ ਬਾਕਸ ਵਿੱਚ ਤਾਂ ਹੀ ਜਾਓ ਜੇ ਅੱਗੇ ਰਾਹ ਖਾਲੀ ਹੋਵੇ",

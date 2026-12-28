@@ -199,11 +199,14 @@ html.fs-on .player.fs{position:fixed;inset:0;z-index:1000;width:auto;height:auto
 @media (max-width:600px){.mock-start{grid-template-columns:1fr}}
 /* ---------- hazard perception practice ---------- */
 .hp .tabs,.hp .camsel,.hp .scen-sum,.hp .hint,.hp .opts{display:none!important}
+.hp .viewport{cursor:default}.hp:not(.hp-test):not(.fs) .viewport{touch-action:pan-y pinch-zoom} /* the view can't be moved, so a swipe over it scrolls the page */
 .hp .stagebox{grid-template-columns:1fr}
 .hp.hp-test .controls{display:none}
 .hp.hp-test .viewport{cursor:crosshair}
 .hp.hp-idle .viewport{filter:saturate(.6) brightness(.85)}
 .hp-over{position:absolute;inset:0;display:none;place-items:center;font-size:5rem;font-weight:800;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none}
+.hp-pts{display:grid;justify-items:center;gap:4px;padding:16px 28px;border-radius:18px;background:rgba(15,22,35,.8);text-shadow:none;font-size:1rem;font-weight:600}.hp-pts b{font-size:3rem;line-height:1;font-weight:800}
+#total{scroll-margin-top:84px}#total>div .i18n-tr{text-align:center}.hp-each{list-style:none;margin:14px auto 0;padding:0;max-width:440px;text-align:left}.hp-each li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid rgba(128,128,128,.3)}.hp-each b{white-space:nowrap}
 .hp-bar{position:relative;height:30px;margin:8px 12px;background:#eef1f6;border-radius:8px;overflow:visible}
 .hp-bar .flag{position:absolute;top:2px;transform:translateX(-50%);color:var(--bad);font-size:1.2rem;line-height:1}
 .hp-bar .band{position:absolute;top:0;bottom:0}
@@ -435,6 +438,7 @@ html.dark .acct-chip{background:#2f6fd0}
 .set-head h2{margin:0;font-size:1.15rem}
 .set-dlg .settings{border:0;margin:0}
 .set-dlg select,.set-dlg input{font-size:16px;width:100%;box-sizing:border-box;min-height:40px}
+.set-dlg input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
 button.link{background:none;border:0;padding:0;font:inherit;color:var(--brand);text-decoration:underline;cursor:pointer;text-align:start}
 /* small screens: if the name doesn't fit beside the buttons it drops out and the L badge stays */
 @media (max-width:600px){
