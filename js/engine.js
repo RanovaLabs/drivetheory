@@ -914,7 +914,7 @@ class Player {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.isFull) this.full(false); });
     const ctr = el('div', 'controls');
     this.playBtn = el('button', '', '▶ Play'); this.playBtn.onclick = () => this.toggle();
-    const rep = el('button', 'sec', '↺ Replay'); rep.onclick = () => { this.seek(0); this.play(); };
+    const rep = el('button', 'sec', '↺ Replay'); rep.onclick = () => { this.seek(0); this.play(); }; this.repBtn = rep;
     this.slider = el('input'); this.slider.type = 'range'; this.slider.min = 0; this.slider.max = 1000; this.slider.value = 0;
     this.slider.oninput = () => { this.seek(this.slider.value / 1000 * this.dur); };
     this.timeEl = el('span', 'time', '0.0 s');
@@ -1068,6 +1068,7 @@ class Player {
   seek(t) { if (this.sound) this.sound.seek(); this._drawn = 0; this.t = DT.clamp(t, 0, this.dur); this.snap = true; this._apply(); this._camera(0); this.renderer.render(this.scene, this.cam); }
   _apply() {
     if (!this.world) return; this.world.update(this.t, this.rt); if (this.sc.update) this.sc.update(this.t, this.rt);
+    const end = !this.playing && this.t >= this.dur - 0.01; if (end !== this._end) { this._end = end; this.repBtn.style.display = end ? 'none' : ''; if (!this.playing) this.playBtn.textContent = end ? '↺ Again' : '▶ Play'; } // at the end Again does the same as Replay
     this.slider.value = Math.round(this.t / this.dur * 1000); this.timeEl.textContent = this.t.toFixed(1) + ' / ' + this.dur.toFixed(0) + ' s';
     let cur = -1; this.steps.forEach((s, i) => { if (s.t <= this.t + 1e-6) cur = i; });
     this.steps.forEach((s, i) => { s.li.classList.toggle('on', i === cur); s.li.classList.toggle('done', i < cur); });

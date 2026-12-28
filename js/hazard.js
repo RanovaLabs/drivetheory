@@ -69,7 +69,7 @@ setInterval(() => { if (run && run.state === 'play' && !P.playing && P.t >= P.du
 /* Again and Replay are a new try at the clip, with scoring; "Watch again" and "Watch from above" only show it */
 const retry = () => { if (run && run.state === 'review') start(run.id); }, playPause = P.playBtn.onclick;
 P.playBtn.onclick = () => { if (!P.playing && P.t >= P.dur - 0.01) retry(); else playPause(); };
-P.playBtn.nextElementSibling.onclick = retry;
+P.repBtn.onclick = retry;
 
 /* ---- review replays: notes pop up as the hazard starts and at each of your clicks ---- */
 let review = null, toastT = 0;
